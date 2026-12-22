@@ -1,0 +1,68 @@
+{
+  "task_type": "classification",
+  "target_column": "fire_occurred",
+  "feature_columns": [
+    "elevation",
+    "slope",
+    "aspect_sin",
+    "aspect_cos",
+    "fuel_load",
+    "moisture",
+    "dist_to_road",
+    "temp_c",
+    "humidity_pct",
+    "wind_speed_ms"
+  ],
+  "dropped_leakage_columns": [],
+  "schema_harmonization": {
+    "timestamp": "timestamp",
+    "elevation": "elevation",
+    "slope": "slope",
+    "fuel_load": "fuel_load",
+    "moisture": "moisture",
+    "dist_to_road": "dist_to_road",
+    "temp_c": "temp_c",
+    "humidity_pct": "humidity_pct",
+    "wind_speed_ms": "wind_speed_ms"
+  },
+  "split_method": "temporal_80_20",
+  "train_rows": 2412,
+  "test_rows": 603,
+  "best_model": "baseline_logreg",
+  "engine": "HistGradientBoosting (sklearn)",
+  "model_comparison": {
+    "baseline_logreg": {
+      "f1": 0.6528,
+      "recall": 0.6352,
+      "roc_auc": 0.6634,
+      "pr_auc": 0.4209,
+      "brier_score": 0.2276
+    },
+    "random_forest": {
+      "f1": 0.652,
+      "recall": 0.6385,
+      "roc_auc": 0.6523,
+      "pr_auc": 0.4205,
+      "brier_score": 0.22
+    },
+    "boosted_trees": {
+      "f1": 0.6236,
+      "recall": 0.6086,
+      "roc_auc": 0.604,
+      "pr_auc": 0.3884,
+      "brier_score": 0.2317
+    }
+  },
+  "feature_importance": {
+    "fuel_load": 0.2821,
+    "slope": 0.1028,
+    "moisture": 0.0956,
+    "elevation": 0.0847,
+    "dist_to_road": 0.0788,
+    "temp_c": 0.0758,
+    "wind_speed_ms": 0.0725,
+    "aspect_sin": 0.0721,
+    "aspect_cos": 0.071,
+    "humidity_pct": 0.0646
+  }
+}

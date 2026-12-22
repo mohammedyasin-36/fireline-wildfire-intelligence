@@ -1,0 +1,105 @@
+{
+  "generated_at_utc": "2026-12-22T07:47:31+00:00",
+  "all_15_redteam_experiments_passed": true,
+  "experiments_count": 15,
+  "passed_count": 15,
+  "experiments": {
+    "1_sudden_wind_direction_reversal": {
+      "mean_col_steady_east": 40.27,
+      "mean_col_after_west_reversal": 30.514,
+      "passed": true
+    },
+    "2_high_speed_wind": {
+      "burned_ha_1_5_ms": 208,
+      "burned_ha_22_0_ms": 327,
+      "passed": true
+    },
+    "3_very_low_fuel_moisture": {
+      "burned_ha_moist_0_05": 467,
+      "burned_ha_moist_0_35": 111,
+      "passed": true
+    },
+    "4_high_fuel_moisture": {
+      "burned_ha_moist_0_92": 11,
+      "burned_ha_moist_0_35": 111,
+      "passed": true
+    },
+    "5_missing_sensor_regions": {
+      "patch_obs_coverage_max": 0.0,
+      "patch_max_p_affected": 0.9996,
+      "patch_max_p_new6": 0.5698,
+      "passed": true
+    },
+    "6_contradictory_sensor_observations": {
+      "disagreement_concordant": 0.015,
+      "disagreement_conflicting": 0.46,
+      "obs_reliability_concordant": 0.811,
+      "obs_reliability_conflicting": 0.1791,
+      "p_burning_concordant": 0.192,
+      "p_burning_conflicting": 0.0512,
+      "passed": true
+    },
+    "7_delayed_observations": {
+      "probe_cell": "C0796",
+      "max_diff_at_cutoff_30_all_modes": 0.0,
+      "max_diff_at_cutoff_34_before_available_all_modes": 0.0,
+      "delayed_packet_entered_at_cutoff_35": true,
+      "p_burning_before_vs_after_35": [
+        0.2248,
+        0.3499
+      ],
+      "passed": true
+    },
+    "8_unobserved_fire_front_regions": {
+      "max_new6_outer_mode_c": 0.5901,
+      "max_new6_outer_mode_d": 0.6098,
+      "passed": true
+    },
+    "9_non_burnable_terrain": {
+      "rock_cell_count": 206,
+      "max_prob_or_hazard_on_rock": 0.0,
+      "passed": true
+    },
+    "10_fire_near_grid_boundaries": {
+      "final_burned_ha": 254,
+      "invariant_violations": 0,
+      "valid_cell_states": true,
+      "passed": true
+    },
+    "11_isolated_ignition": {
+      "outside_barrier_ignitions": 0,
+      "inside_burned": 8,
+      "passed": true
+    },
+    "12_multiple_simultaneous_ignition_points": {
+      "burned_ha_1_ignition": 220,
+      "burned_ha_3_ignitions": 652,
+      "passed": true
+    },
+    "13_existing_burned_regions": {
+      "preburned_cells_preserved_count": 27,
+      "preburned_cells_never_reverted": true,
+      "ignitions_across_scar_patch": 30,
+      "invariant_violations": 0,
+      "passed": true
+    },
+    "14_fireline_propagation_under_active_suppression": {
+      "uncontained_burned_ha": 629,
+      "suppressed_burned_ha": 305,
+      "firebreak_cells_ignited": 0,
+      "passed": true
+    },
+    "15_long_simulation_stability": {
+      "steps": 100,
+      "phys_final_burned_ha": 3791,
+      "phys_final_burning_cells": 32,
+      "hyb_final_burned_ha": 2741,
+      "hyb_final_burning_cells": 117,
+      "monotonic_affected_area_phys": true,
+      "monotonic_affected_area_hyb": true,
+      "phys_invariant_violations": 0,
+      "hyb_invariant_violations": 0,
+      "passed": true
+    }
+  }
+}

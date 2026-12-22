@@ -1,0 +1,32 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local virtual environments (install pinned requirements.txt on Python 3.12.10)
+.venv/
+venv/
+env/
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Local runtime database & SQLite sidecars (schema auto-initialises on startup)
+data/fireline.db
+*.db-wal
+*.db-shm
+
+# Local backups, logs & temp files
+backups/
+*.log
+*.tmp
+
+# Generated nested archives (preserve official dataset ZIP inside docs/)
+*.zip
+!docs/new_released_official_original_datasets/PS1_THE_BLACKOUT_Wind_Shift_Datasets.zip

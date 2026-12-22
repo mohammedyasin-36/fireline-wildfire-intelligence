@@ -1,0 +1,119 @@
+{
+  "1_causal_future_packet_corruption_invariance": {
+    "CAL01_t30": {
+      "future_thermal_corrupted": 11881,
+      "future_weather_corrupted": 784,
+      "all_4_targets_bit_identical": true
+    },
+    "BLIND01_t30": {
+      "future_thermal_corrupted": 11728,
+      "future_weather_corrupted": 787,
+      "all_4_targets_bit_identical": true
+    },
+    "BLIND01_t54": {
+      "future_thermal_corrupted": 5855,
+      "future_weather_corrupted": 405,
+      "all_4_targets_bit_identical": true
+    },
+    "CAL01_t18": {
+      "future_thermal_corrupted": 14784,
+      "future_weather_corrupted": 957,
+      "all_4_targets_bit_identical": true
+    }
+  },
+  "2_missing_observation_regions": {
+    "blackout_12x12_border_missing_mean_p_affected": 0.8452,
+    "far_isolated_unobserved_mean_p_burning": 0.00962,
+    "far_isolated_unobserved_mean_obs_reliability": 0.0,
+    "far_isolated_unobserved_mean_obs_uncertainty": 1.0,
+    "passed": true
+  },
+  "3_delayed_sensor_packets": {
+    "packet_av_34_at_cutoff_30_mean_burning": 0.00056,
+    "packet_av_34_at_cutoff_34_mean_burning": 0.00056,
+    "packet_av_34_at_cutoff_34_mean_affected": 0.73894,
+    "passed": true
+  },
+  "4_contradictory_sensor_sources": {
+    "mean_sensor_disagreement": 0.5798,
+    "mean_obs_reliability": 0.2122,
+    "mean_obs_uncertainty": 0.7878,
+    "passed": true
+  },
+  "5_sudden_wind_shift_rotation": {
+    "east_wind_east_sector_new6": 0.1113,
+    "east_wind_west_sector_new6": 0.0541,
+    "west_wind_west_sector_new6": 0.094,
+    "west_wind_east_sector_new6": 0.0919,
+    "passed": true
+  },
+  "6_moisture_sensitivity_low_vs_high": {
+    "low_moisture_0_08_sum_new6": 156.09,
+    "high_moisture_0_75_sum_new6": 139.98,
+    "low_moisture_mean_trans_base": 0.3241,
+    "high_moisture_mean_trans_base": 0.0284,
+    "passed": true
+  },
+  "7_non_burnable_rock_invariant": {
+    "rock_cell_count": 206,
+    "max_prob_across_all_4_targets_under_extreme_heat": 0.0,
+    "passed": true
+  },
+  "8_frontier_vs_burned_interior_and_horizon_semantics": {
+    "burned_interior_mean_new3": 0.0365,
+    "burned_interior_mean_new6": 0.058,
+    "active_frontier_mean_new3": 0.083,
+    "active_frontier_mean_new6": 0.1759,
+    "horizon_monotonicity_violations_new6_lt_new3": 0,
+    "passed": true
+  },
+  "9_cutoff_progression_cal01": {
+    "18": {
+      "expected_burning": 98.8,
+      "expected_affected": 148.3,
+      "expected_new3": 62.2,
+      "expected_new6": 152.1
+    },
+    "30": {
+      "expected_burning": 205.8,
+      "expected_affected": 578.2,
+      "expected_new3": 129.7,
+      "expected_new6": 283.7
+    },
+    "42": {
+      "expected_burning": 276.3,
+      "expected_affected": 1124.4,
+      "expected_new3": 172.0,
+      "expected_new6": 360.5
+    },
+    "54": {
+      "expected_burning": 212.0,
+      "expected_affected": 1600.1,
+      "expected_new3": 177.3,
+      "expected_new6": 359.9
+    },
+    "66": {
+      "expected_burning": 319.5,
+      "expected_affected": 2145.2,
+      "expected_new3": 187.5,
+      "expected_new6": 364.9
+    }
+  },
+  "runtime_seconds": 120.54,
+  "artifact_sizes_bytes": {
+    "model_affected_now.joblib": 3111851,
+    "model_burning_now.joblib": 8043,
+    "model_new_affected_3.joblib": 2388971,
+    "model_new_affected_6.joblib": 2867531,
+    "transition_model.joblib": 5063132
+  },
+  "software_versions": {
+    "python": "3.12.10",
+    "os": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.9.0",
+    "joblib": "1.6.0"
+  }
+}

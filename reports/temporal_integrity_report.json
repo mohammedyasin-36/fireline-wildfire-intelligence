@@ -1,0 +1,149 @@
+{
+  "thermal_packets": {
+    "unique_packets": 59179,
+    "sorted_on_disk_by_available_step": false,
+    "sorted_on_disk_by_event_step": false,
+    "available_lt_event_violations": 0,
+    "delayed_packets_count": 45690,
+    "delayed_packets_pct": 77.21,
+    "mean_latency_steps": 2.59,
+    "max_latency_steps": 12
+  },
+  "weather_packets": {
+    "unique_packets": 3916,
+    "sorted_on_disk_by_available_step": false,
+    "available_lt_event_violations": 0,
+    "delayed_packets_count": 2668,
+    "delayed_packets_pct": 68.13,
+    "mean_latency_steps": 2.2,
+    "max_latency_steps": 12
+  },
+  "checkpoint_coverage": {
+    "CAL01": {
+      "18": {
+        "eligible_thermal_packets": 4550,
+        "eligible_unique_cells": 2126,
+        "same_step_cells_observed": 100,
+        "same_step_coverage_pct": 2.44,
+        "future_packets_held_out": 14784,
+        "eligible_weather_packets": 293
+      },
+      "30": {
+        "eligible_thermal_packets": 7184,
+        "eligible_unique_cells": 2558,
+        "same_step_cells_observed": 72,
+        "same_step_coverage_pct": 1.76,
+        "future_packets_held_out": 11881,
+        "eligible_weather_packets": 434
+      },
+      "42": {
+        "eligible_thermal_packets": 9748,
+        "eligible_unique_cells": 2802,
+        "same_step_cells_observed": 98,
+        "same_step_coverage_pct": 2.39,
+        "future_packets_held_out": 9066,
+        "eligible_weather_packets": 578
+      },
+      "54": {
+        "eligible_thermal_packets": 12634,
+        "eligible_unique_cells": 3061,
+        "same_step_cells_observed": 108,
+        "same_step_coverage_pct": 2.64,
+        "future_packets_held_out": 5911,
+        "eligible_weather_packets": 749
+      },
+      "66": {
+        "eligible_thermal_packets": 15665,
+        "eligible_unique_cells": 3277,
+        "same_step_cells_observed": 120,
+        "same_step_coverage_pct": 2.93,
+        "future_packets_held_out": 2604,
+        "eligible_weather_packets": 943
+      }
+    },
+    "BLIND01": {
+      "18": {
+        "eligible_thermal_packets": 4542,
+        "eligible_unique_cells": 2164,
+        "same_step_cells_observed": 102,
+        "same_step_coverage_pct": 2.49,
+        "future_packets_held_out": 14735,
+        "eligible_weather_packets": 286
+      },
+      "30": {
+        "eligible_thermal_packets": 7289,
+        "eligible_unique_cells": 2579,
+        "same_step_cells_observed": 95,
+        "same_step_coverage_pct": 2.32,
+        "future_packets_held_out": 11728,
+        "eligible_weather_packets": 433
+      },
+      "42": {
+        "eligible_thermal_packets": 9756,
+        "eligible_unique_cells": 2805,
+        "same_step_cells_observed": 87,
+        "same_step_coverage_pct": 2.12,
+        "future_packets_held_out": 9025,
+        "eligible_weather_packets": 576
+      },
+      "54": {
+        "eligible_thermal_packets": 12652,
+        "eligible_unique_cells": 3069,
+        "same_step_cells_observed": 114,
+        "same_step_coverage_pct": 2.78,
+        "future_packets_held_out": 5855,
+        "eligible_weather_packets": 744
+      },
+      "66": {
+        "eligible_thermal_packets": 15652,
+        "eligible_unique_cells": 3253,
+        "same_step_cells_observed": 107,
+        "same_step_coverage_pct": 2.61,
+        "future_packets_held_out": 2603,
+        "eligible_weather_packets": 933
+      }
+    },
+    "BLIND02": {
+      "18": {
+        "eligible_thermal_packets": 4554,
+        "eligible_unique_cells": 2132,
+        "same_step_cells_observed": 109,
+        "same_step_coverage_pct": 2.66,
+        "future_packets_held_out": 14768,
+        "eligible_weather_packets": 270
+      },
+      "30": {
+        "eligible_thermal_packets": 7294,
+        "eligible_unique_cells": 2555,
+        "same_step_cells_observed": 75,
+        "same_step_coverage_pct": 1.83,
+        "future_packets_held_out": 11766,
+        "eligible_weather_packets": 416
+      },
+      "42": {
+        "eligible_thermal_packets": 9813,
+        "eligible_unique_cells": 2774,
+        "same_step_cells_observed": 109,
+        "same_step_coverage_pct": 2.66,
+        "future_packets_held_out": 9012,
+        "eligible_weather_packets": 561
+      },
+      "54": {
+        "eligible_thermal_packets": 12688,
+        "eligible_unique_cells": 3016,
+        "same_step_cells_observed": 119,
+        "same_step_coverage_pct": 2.91,
+        "future_packets_held_out": 5872,
+        "eligible_weather_packets": 734
+      },
+      "66": {
+        "eligible_thermal_packets": 15695,
+        "eligible_unique_cells": 3230,
+        "same_step_cells_observed": 113,
+        "same_step_coverage_pct": 2.76,
+        "future_packets_held_out": 2635,
+        "eligible_weather_packets": 944
+      }
+    }
+  }
+}

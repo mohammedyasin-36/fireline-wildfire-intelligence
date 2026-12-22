@@ -1,0 +1,54 @@
+{
+  "processed_dir": "C:\\Users\\ADMINSTRATOR\\Downloads\\fireline_elite_solution\\fireline_system\\data\\blackout\\processed",
+  "data_quality_csv": "C:\\Users\\ADMINSTRATOR\\Downloads\\fireline_elite_solution\\fireline_system\\reports\\data_quality_report.csv",
+  "terrain": {
+    "raw_rows": 4186,
+    "clean_cells": 4096,
+    "duplicates_removed": 90,
+    "elevation_ft_converted": 186,
+    "fuel_sentinels_cleaned": 71,
+    "moisture_sentinels_cleaned": 0,
+    "fuel_nans_imputed": 70,
+    "moisture_nans_imputed": 130,
+    "burnable_cells": 3890,
+    "non_burnable_rock_cells": 206
+  },
+  "core_weather": {
+    "raw_rows": 1571,
+    "duplicates_removed": 35,
+    "unique_rows": 1536,
+    "kmh_converted_to_ms": 794,
+    "missing_speed_rows": 75,
+    "invalid_speed_rejected": 0,
+    "invalid_dir_rejected": 0,
+    "invalid_temp_rejected": 0,
+    "invalid_hum_rejected": 0,
+    "valid_rows": 1461
+  },
+  "historical_transitions": {
+    "raw_rows": 12120,
+    "duplicates_removed": 120,
+    "unique_rows": 12000,
+    "moisture_nans_imputed": 300,
+    "valid_rows": 12000
+  },
+  "weather_packets": {
+    "raw_rows": 4087,
+    "duplicates_removed": 171,
+    "kmh_converted_to_ms": 1972,
+    "invalid_wind_speed_rejected": 351,
+    "invalid_wind_dir_rejected": 343,
+    "invalid_temp_rejected": 248,
+    "invalid_humidity_rejected": 315,
+    "valid_wind_vector_rows": 3255
+  },
+  "thermal_packets": {
+    "raw_rows": 60533,
+    "duplicates_removed": 1354,
+    "pct_converted_to_fraction": 27162,
+    "invalid_or_missing_values_rejected": 5012,
+    "valid_packets": 54167,
+    "mean_latency_steps": 2.59,
+    "max_latency_steps": 12
+  }
+}

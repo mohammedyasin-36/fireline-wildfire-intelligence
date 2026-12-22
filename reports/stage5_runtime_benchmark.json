@@ -1,0 +1,43 @@
+{
+  "generated_at_utc": "2026-12-22T07:49:47+00:00",
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.9.0",
+    "gpu_required": false,
+    "offline_execution": true
+  },
+  "single_ca_step_ms": 0.3499,
+  "single_trajectory_30m_3_steps_ms": 3.79,
+  "single_trajectory_60m_6_steps_ms": 7.122,
+  "full_100_step_physics_only_ms": 122.42,
+  "full_100_step_hybrid_physics_ml_ms": 152.56,
+  "checkpoint_ensemble_n36_by_mode": {
+    "physics_only": {
+      "checkpoint_t30_plus_60m_forecast_ms": 2494.36,
+      "tracemalloc_current_mb": 0.298,
+      "tracemalloc_peak_mb": 7.916
+    },
+    "ml_only": {
+      "checkpoint_t30_plus_60m_forecast_ms": 1977.0,
+      "tracemalloc_current_mb": 3.022,
+      "tracemalloc_peak_mb": 8.078
+    },
+    "hybrid_physics_ml": {
+      "checkpoint_t30_plus_60m_forecast_ms": 4594.44,
+      "tracemalloc_current_mb": 3.132,
+      "tracemalloc_peak_mb": 10.989
+    },
+    "sensor_assimilated_hybrid": {
+      "checkpoint_t30_plus_60m_forecast_ms": 4379.52,
+      "tracemalloc_current_mb": 3.13,
+      "tracemalloc_peak_mb": 11.485
+    }
+  },
+  "overhead_decomposition": {
+    "ml_inference_overhead_ms": 1977.0,
+    "mode_c_overhead_vs_physics_plus_ml_ms": 2100.08,
+    "mode_d_sensor_plus_ml_overhead_vs_physics_ms": 1885.16
+  }
+}

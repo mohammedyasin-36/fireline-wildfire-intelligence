@@ -1,0 +1,1414 @@
+{
+  "generated_at_utc": "2026-12-21T17:20:03+00:00",
+  "calibration_policy": "Calibrated strictly using nested LeaveOneGroupOut OOF inside CAL01 [18, 30, 42] (or GroupKFold(5) for Model B). CAL01 [54, 66] never accessed for calibration.",
+  "known_limitation": "CAL01 has only 3 fit checkpoints [18, 30, 42], so isotonic regression over 3 checkpoints can step-overfit threshold plateaus compared with parametric sigmoid (Platt) calibration.",
+  "model_b_transition_calibration": {
+    "simple_heuristic_baseline": {
+      "uncalibrated": {
+        "log_loss": 0.46356,
+        "brier": 0.14007,
+        "ece": 0.05365,
+        "bins": [
+          {
+            "bin": "[0.0, 0.1)",
+            "count": 5914,
+            "mean_pred_prob": 0.0234,
+            "observed_pos_rate": 0.0829,
+            "abs_gap": 0.0595
+          },
+          {
+            "bin": "[0.1, 0.2)",
+            "count": 2059,
+            "mean_pred_prob": 0.1479,
+            "observed_pos_rate": 0.2006,
+            "abs_gap": 0.0527
+          },
+          {
+            "bin": "[0.2, 0.3)",
+            "count": 1950,
+            "mean_pred_prob": 0.2489,
+            "observed_pos_rate": 0.2656,
+            "abs_gap": 0.0167
+          },
+          {
+            "bin": "[0.3, 0.4)",
+            "count": 1404,
+            "mean_pred_prob": 0.3445,
+            "observed_pos_rate": 0.3746,
+            "abs_gap": 0.0301
+          },
+          {
+            "bin": "[0.4, 0.5)",
+            "count": 579,
+            "mean_pred_prob": 0.4387,
+            "observed_pos_rate": 0.5872,
+            "abs_gap": 0.1485
+          },
+          {
+            "bin": "[0.5, 0.6)",
+            "count": 91,
+            "mean_pred_prob": 0.5308,
+            "observed_pos_rate": 0.7692,
+            "abs_gap": 0.2384
+          },
+          {
+            "bin": "[0.6, 0.7)",
+            "count": 3,
+            "mean_pred_prob": 0.608,
+            "observed_pos_rate": 1.0,
+            "abs_gap": 0.392
+          }
+        ]
+      }
+    },
+    "logistic_regression": {
+      "uncalibrated": {
+        "log_loss": 0.37092,
+        "brier": 0.11645,
+        "ece": 0.00713,
+        "bins": [
+          {
+            "bin": "[0.0, 0.1)",
+            "count": 5484,
+            "mean_pred_prob": 0.0425,
+            "observed_pos_rate": 0.045,
+            "abs_gap": 0.0025
+          },
+          {
+            "bin": "[0.1, 0.2)",
+            "count": 2273,
+            "mean_pred_prob": 0.1454,
+            "observed_pos_rate": 0.1421,
+            "abs_gap": 0.0033
+          },
+          {
+            "bin": "[0.2, 0.3)",
+            "count": 1370,
+            "mean_pred_prob": 0.2465,
+            "observed_pos_rate": 0.2431,
+            "abs_gap": 0.0034
+          },
+          {
+            "bin": "[0.3, 0.4)",
+            "count": 943,
+            "mean_pred_prob": 0.3459,
+            "observed_pos_rate": 0.3234,
+            "abs_gap": 0.0224
+          },
+          {
+            "bin": "[0.4, 0.5)",
+            "count": 621,
+            "mean_pred_prob": 0.4464,
+            "observed_pos_rate": 0.4767,
+            "abs_gap": 0.0302
+          },
+          {
+            "bin": "[0.5, 0.6)",
+            "count": 519,
+            "mean_pred_prob": 0.5488,
+            "observed_pos_rate": 0.5376,
+            "abs_gap": 0.0113
+          },
+          {
+            "bin": "[0.6, 0.7)",
+            "count": 362,
+            "mean_pred_prob": 0.6452,
+            "observed_pos_rate": 0.663,
+            "abs_gap": 0.0178
+          },
+          {
+            "bin": "[0.7, 0.8)",
+            "count": 270,
+            "mean_pred_prob": 0.7475,
+            "observed_pos_rate": 0.7407,
+            "abs_gap": 0.0067
+          },
+          {
+            "bin": "[0.8, 0.9)",
+            "count": 132,
+            "mean_pred_prob": 0.8443,
+            "observed_pos_rate": 0.8712,
+            "abs_gap": 0.0269
+          },
+          {
+            "bin": "[0.9, 1.0]",
+            "count": 26,
+            "mean_pred_prob": 0.9159,
+            "observed_pos_rate": 0.8462,
+            "abs_gap": 0.0698
+          }
+        ]
+      },
+      "sigmoid": {
+        "log_loss": 0.37092,
+        "brier": 0.11646,
+        "ece": 0.00714,
+        "bins": [
+          {
+            "bin": "[0.0, 0.1)",
+            "count": 5470,
+            "mean_pred_prob": 0.0429,
+            "observed_pos_rate": 0.0448,
+            "abs_gap": 0.0019
+          },
+          {
+            "bin": "[0.1, 0.2)",
+            "count": 2278,
+            "mean_pred_prob": 0.1456,
+            "observed_pos_rate": 0.1418,
+            "abs_gap": 0.0038
+          },
+          {
+            "bin": "[0.2, 0.3)",
+            "count": 1386,
+            "mean_pred_prob": 0.2465,
+            "observed_pos_rate": 0.2439,
+            "abs_gap": 0.0026
+          },
+          {
+            "bin": "[0.3, 0.4)",
+            "count": 944,
+            "mean_pred_prob": 0.346,
+            "observed_pos_rate": 0.3252,
+            "abs_gap": 0.0208
+          },
+          {
+            "bin": "[0.4, 0.5)",
+            "count": 627,
+            "mean_pred_prob": 0.4467,
+            "observed_pos_rate": 0.4753,
+            "abs_gap": 0.0286
+          },
+          {
+            "bin": "[0.5, 0.6)",
+            "count": 510,
+            "mean_pred_prob": 0.5484,
+            "observed_pos_rate": 0.5392,
+            "abs_gap": 0.0092
+          },
+          {
+            "bin": "[0.6, 0.7)",
+            "count": 366,
+            "mean_pred_prob": 0.6445,
+            "observed_pos_rate": 0.6721,
+            "abs_gap": 0.0277
+          },
+          {
+            "bin": "[0.7, 0.8)",
+            "count": 264,
+            "mean_pred_prob": 0.7467,
+            "observed_pos_rate": 0.7273,
+            "abs_gap": 0.0194
+          },
+          {
+            "bin": "[0.8, 0.9)",
+            "count": 132,
+            "mean_pred_prob": 0.8439,
+            "observed_pos_rate": 0.8788,
+            "abs_gap": 0.0349
+          },
+          {
+            "bin": "[0.9, 1.0]",
+            "count": 23,
+            "mean_pred_prob": 0.9159,
+            "observed_pos_rate": 0.8696,
+            "abs_gap": 0.0464
+          }
+        ]
+      },
+      "isotonic": {
+        "log_loss": 0.37381,
+        "brier": 0.11662,
+        "ece": 0.00418,
+        "bins": [
+          {
+            "bin": "[0.0, 0.1)",
+            "count": 5184,
+            "mean_pred_prob": 0.0393,
+            "observed_pos_rate": 0.0417,
+            "abs_gap": 0.0024
+          },
+          {
+            "bin": "[0.1, 0.2)",
+            "count": 2586,
+            "mean_pred_prob": 0.1401,
+            "observed_pos_rate": 0.1415,
+            "abs_gap": 0.0014
+          },
+          {
+            "bin": "[0.2, 0.3)",
+            "count": 1675,
+            "mean_pred_prob": 0.2447,
+            "observed_pos_rate": 0.243,
+            "abs_gap": 0.0018
+          },
+          {
+            "bin": "[0.3, 0.4)",
+            "count": 535,
+            "mean_pred_prob": 0.3393,
+            "observed_pos_rate": 0.3327,
+            "abs_gap": 0.0066
+          },
+          {
+            "bin": "[0.4, 0.5)",
+            "count": 706,
+            "mean_pred_prob": 0.464,
+            "observed_pos_rate": 0.4646,
+            "abs_gap": 0.0005
+          },
+          {
+            "bin": "[0.5, 0.6)",
+            "count": 505,
+            "mean_pred_prob": 0.5443,
+            "observed_pos_rate": 0.5604,
+            "abs_gap": 0.0161
+          },
+          {
+            "bin": "[0.6, 0.7)",
+            "count": 302,
+            "mean_pred_prob": 0.6568,
+            "observed_pos_rate": 0.6391,
+            "abs_gap": 0.0177
+          },
+          {
+            "bin": "[0.7, 0.8)",
+            "count": 270,
+            "mean_pred_prob": 0.7344,
+            "observed_pos_rate": 0.7333,
+            "abs_gap": 0.001
+          },
+          {
+            "bin": "[0.8, 0.9)",
+            "count": 161,
+            "mean_pred_prob": 0.8312,
+            "observed_pos_rate": 0.764,
+            "abs_gap": 0.0672
+          },
+          {
+            "bin": "[0.9, 1.0]",
+            "count": 76,
+            "mean_pred_prob": 0.9325,
+            "observed_pos_rate": 0.8947,
+            "abs_gap": 0.0377
+          }
+        ]
+      }
+    },
+    "random_forest": {
+      "uncalibrated": {
+        "log_loss": 0.37917,
+        "brier": 0.11907,
+        "ece": 0.01647,
+        "bins": [
+          {
+            "bin": "[0.0, 0.1)",
+            "count": 4751,
+            "mean_pred_prob": 0.0501,
+            "observed_pos_rate": 0.0415,
+            "abs_gap": 0.0086
+          },
+          {
+            "bin": "[0.1, 0.2)",
+            "count": 2897,
+            "mean_pred_prob": 0.1448,
+            "observed_pos_rate": 0.1301,
+            "abs_gap": 0.0147
+          },
+          {
+            "bin": "[0.2, 0.3)",
+            "count": 1618,
+            "mean_pred_prob": 0.2455,
+            "observed_pos_rate": 0.2386,
+            "abs_gap": 0.0069
+          },
+          {
+            "bin": "[0.3, 0.4)",
+            "count": 987,
+            "mean_pred_prob": 0.3468,
+            "observed_pos_rate": 0.3536,
+            "abs_gap": 0.0068
+          },
+          {
+            "bin": "[0.4, 0.5)",
+            "count": 707,
+            "mean_pred_prob": 0.4452,
+            "observed_pos_rate": 0.4781,
+            "abs_gap": 0.0329
+          },
+          {
+            "bin": "[0.5, 0.6)",
+            "count": 529,
+            "mean_pred_prob": 0.5465,
+            "observed_pos_rate": 0.6314,
+            "abs_gap": 0.0849
+          },
+          {
+            "bin": "[0.6, 0.7)",
+            "count": 322,
+            "mean_pred_prob": 0.6443,
+            "observed_pos_rate": 0.6863,
+            "abs_gap": 0.042
+          },
+          {
+            "bin": "[0.7, 0.8)",
+            "count": 155,
+            "mean_pred_prob": 0.743,
+            "observed_pos_rate": 0.8323,
+            "abs_gap": 0.0893
+          },
+          {
+            "bin": "[0.8, 0.9)",
+            "count": 34,
+            "mean_pred_prob": 0.8255,
+            "observed_pos_rate": 0.8529,
+            "abs_gap": 0.0274
+          }
+        ]
+      },
+      "sigmoid": {
+        "log_loss": 0.3814,
+        "brier": 0.11877,
+        "ece": 0.02579,
+        "bins": [
+          {
+            "bin": "[0.0, 0.1)",
+            "count": 5715,
+            "mean_pred_prob": 0.0678,
+            "observed_pos_rate": 0.0497,
+            "abs_gap": 0.0181
+          },
+          {
+            "bin": "[0.1, 0.2)",
+            "count": 2807,
+            "mean_pred_prob": 0.1397,
+            "observed_pos_rate": 0.1717,
+            "abs_gap": 0.032
+          },
+          {
+            "bin": "[0.2, 0.3)",
+            "count": 1083,
+            "mean_pred_prob": 0.2454,
+            "observed_pos_rate": 0.2678,
+            "abs_gap": 0.0224
+          },
+          {
+            "bin": "[0.3, 0.4)",
+            "count": 621,
+            "mean_pred_prob": 0.3464,
+            "observed_pos_rate": 0.3704,
+            "abs_gap": 0.024
+          },
+          {
+            "bin": "[0.4, 0.5)",
+            "count": 498,
+            "mean_pred_prob": 0.4465,
+            "observed_pos_rate": 0.498,
+            "abs_gap": 0.0515
+          },
+          {
+            "bin": "[0.5, 0.6)",
+            "count": 363,
+            "mean_pred_prob": 0.5481,
+            "observed_pos_rate": 0.5124,
+            "abs_gap": 0.0357
+          },
+          {
+            "bin": "[0.6, 0.7)",
+            "count": 349,
+            "mean_pred_prob": 0.65,
+            "observed_pos_rate": 0.6476,
+            "abs_gap": 0.0025
+          },
+          {
+            "bin": "[0.7, 0.8)",
+            "count": 285,
+            "mean_pred_prob": 0.7456,
+            "observed_pos_rate": 0.6596,
+            "abs_gap": 0.0859
+          },
+          {
+            "bin": "[0.8, 0.9)",
+            "count": 233,
+            "mean_pred_prob": 0.8465,
+            "observed_pos_rate": 0.7983,
+            "abs_gap": 0.0482
+          },
+          {
+            "bin": "[0.9, 1.0]",
+            "count": 46,
+            "mean_pred_prob": 0.9129,
+            "observed_pos_rate": 0.8696,
+            "abs_gap": 0.0433
+          }
+        ]
+      },
+      "isotonic": {
+        "log_loss": 0.37867,
+        "brier": 0.11819,
+        "ece": 0.00328,
+        "bins": [
+          {
+            "bin": "[0.0, 0.1)",
+            "count": 5352,
+            "mean_pred_prob": 0.0448,
+            "observed_pos_rate": 0.0458,
+            "abs_gap": 0.001
+          },
+          {
+            "bin": "[0.1, 0.2)",
+            "count": 2354,
+            "mean_pred_prob": 0.1428,
+            "observed_pos_rate": 0.1415,
+            "abs_gap": 0.0013
+          },
+          {
+            "bin": "[0.2, 0.3)",
+            "count": 1662,
+            "mean_pred_prob": 0.2438,
+            "observed_pos_rate": 0.2431,
+            "abs_gap": 0.0007
+          },
+          {
+            "bin": "[0.3, 0.4)",
+            "count": 746,
+            "mean_pred_prob": 0.3445,
+            "observed_pos_rate": 0.3485,
+            "abs_gap": 0.0041
+          },
+          {
+            "bin": "[0.4, 0.5)",
+            "count": 561,
+            "mean_pred_prob": 0.4516,
+            "observed_pos_rate": 0.4706,
+            "abs_gap": 0.019
+          },
+          {
+            "bin": "[0.5, 0.6)",
+            "count": 535,
+            "mean_pred_prob": 0.5507,
+            "observed_pos_rate": 0.5364,
+            "abs_gap": 0.0142
+          },
+          {
+            "bin": "[0.6, 0.7)",
+            "count": 421,
+            "mean_pred_prob": 0.6472,
+            "observed_pos_rate": 0.6532,
+            "abs_gap": 0.006
+          },
+          {
+            "bin": "[0.7, 0.8)",
+            "count": 180,
+            "mean_pred_prob": 0.7451,
+            "observed_pos_rate": 0.7444,
+            "abs_gap": 0.0007
+          },
+          {
+            "bin": "[0.8, 0.9)",
+            "count": 151,
+            "mean_pred_prob": 0.8474,
+            "observed_pos_rate": 0.8411,
+            "abs_gap": 0.0063
+          },
+          {
+            "bin": "[0.9, 1.0]",
+            "count": 38,
+            "mean_pred_prob": 0.9439,
+            "observed_pos_rate": 0.8158,
+            "abs_gap": 0.1281
+          }
+        ]
+      }
+    }
+  },
+  "model_a_target_calibration": {
+    "burning_now": {
+      "fit_oof_18_30_42_comparison": {
+        "logistic_regression": {
+          "uncalibrated": {
+            "log_loss": 0.18777,
+            "brier": 0.05395,
+            "ece": 0.04609,
+            "roc_auc": 0.877,
+            "pr_auc": 0.2501,
+            "fit_selected_threshold": 0.3,
+            "oof_f1": 0.3117
+          },
+          "sigmoid": {
+            "log_loss": 0.15502,
+            "brier": 0.04358,
+            "ece": 0.0063,
+            "roc_auc": 0.877,
+            "pr_auc": 0.2501,
+            "fit_selected_threshold": 0.175,
+            "oof_f1": 0.3084
+          },
+          "isotonic": {
+            "log_loss": 0.19146,
+            "brier": 0.04912,
+            "ece": 0.02852,
+            "roc_auc": 0.7788,
+            "pr_auc": 0.1926,
+            "fit_selected_threshold": 0.25,
+            "oof_f1": 0.278
+          },
+          "nested_sigmoid": {
+            "log_loss": 0.18487,
+            "brier": 0.04927,
+            "ece": 0.03414,
+            "roc_auc": 0.8083,
+            "pr_auc": 0.2041,
+            "fit_selected_threshold": 0.3,
+            "oof_f1": 0.2775
+          }
+        },
+        "random_forest": {
+          "uncalibrated": {
+            "log_loss": 0.17046,
+            "brier": 0.04835,
+            "ece": 0.03295,
+            "roc_auc": 0.8569,
+            "pr_auc": 0.2078,
+            "fit_selected_threshold": 0.225,
+            "oof_f1": 0.2988
+          },
+          "sigmoid": {
+            "log_loss": 0.15849,
+            "brier": 0.0444,
+            "ece": 0.00594,
+            "roc_auc": 0.8569,
+            "pr_auc": 0.2078,
+            "fit_selected_threshold": 0.225,
+            "oof_f1": 0.2967
+          },
+          "isotonic": {
+            "log_loss": 0.18969,
+            "brier": 0.04894,
+            "ece": 0.03371,
+            "roc_auc": 0.8095,
+            "pr_auc": 0.158,
+            "fit_selected_threshold": 0.225,
+            "oof_f1": 0.2619
+          },
+          "nested_sigmoid": {
+            "log_loss": 0.16785,
+            "brier": 0.04708,
+            "ece": 0.01884,
+            "roc_auc": 0.8513,
+            "pr_auc": 0.1933,
+            "fit_selected_threshold": 0.325,
+            "oof_f1": 0.2819
+          }
+        }
+      },
+      "selected_calibration": {
+        "method": "sigmoid",
+        "cv_strategy": "LeaveOneGroupOut(cutoff_step) over [18, 30, 42]",
+        "fit_oof_log_loss": 0.15502,
+        "fit_oof_brier": 0.04358,
+        "fit_oof_ece": 0.0063
+      },
+      "holdout_54_66_reliability_diagrams": {
+        "logistic_regression_sigmoid": {
+          "ece": 0.03463,
+          "brier": 0.08012,
+          "log_loss": 0.27441,
+          "bins": [
+            {
+              "bin": "[0.0, 0.1)",
+              "count": 6515,
+              "mean_pred_prob": 0.0332,
+              "observed_pos_rate": 0.0513,
+              "abs_gap": 0.018
+            },
+            {
+              "bin": "[0.1, 0.2)",
+              "count": 1092,
+              "mean_pred_prob": 0.1396,
+              "observed_pos_rate": 0.2427,
+              "abs_gap": 0.1031
+            },
+            {
+              "bin": "[0.2, 0.3)",
+              "count": 418,
+              "mean_pred_prob": 0.2437,
+              "observed_pos_rate": 0.3565,
+              "abs_gap": 0.1128
+            },
+            {
+              "bin": "[0.3, 0.4)",
+              "count": 128,
+              "mean_pred_prob": 0.3371,
+              "observed_pos_rate": 0.3125,
+              "abs_gap": 0.0246
+            },
+            {
+              "bin": "[0.4, 0.5)",
+              "count": 34,
+              "mean_pred_prob": 0.4348,
+              "observed_pos_rate": 0.3529,
+              "abs_gap": 0.0819
+            },
+            {
+              "bin": "[0.5, 0.6)",
+              "count": 5,
+              "mean_pred_prob": 0.5327,
+              "observed_pos_rate": 0.4,
+              "abs_gap": 0.1327
+            }
+          ]
+        },
+        "random_forest_sigmoid": {
+          "ece": 0.03786,
+          "brier": 0.08061,
+          "log_loss": 0.27544,
+          "bins": [
+            {
+              "bin": "[0.0, 0.1)",
+              "count": 6477,
+              "mean_pred_prob": 0.031,
+              "observed_pos_rate": 0.0499,
+              "abs_gap": 0.0189
+            },
+            {
+              "bin": "[0.1, 0.2)",
+              "count": 1248,
+              "mean_pred_prob": 0.1465,
+              "observed_pos_rate": 0.2492,
+              "abs_gap": 0.1027
+            },
+            {
+              "bin": "[0.2, 0.3)",
+              "count": 467,
+              "mean_pred_prob": 0.2315,
+              "observed_pos_rate": 0.3597,
+              "abs_gap": 0.1282
+            }
+          ]
+        },
+        "selected_stage4_coherent_engine": {
+          "ece": 0.03463,
+          "brier": 0.08012,
+          "log_loss": 0.27441,
+          "bins": [
+            {
+              "bin": "[0.0, 0.1)",
+              "count": 6515,
+              "mean_pred_prob": 0.0332,
+              "observed_pos_rate": 0.0513,
+              "abs_gap": 0.018
+            },
+            {
+              "bin": "[0.1, 0.2)",
+              "count": 1092,
+              "mean_pred_prob": 0.1396,
+              "observed_pos_rate": 0.2427,
+              "abs_gap": 0.1031
+            },
+            {
+              "bin": "[0.2, 0.3)",
+              "count": 418,
+              "mean_pred_prob": 0.2437,
+              "observed_pos_rate": 0.3565,
+              "abs_gap": 0.1128
+            },
+            {
+              "bin": "[0.3, 0.4)",
+              "count": 128,
+              "mean_pred_prob": 0.3371,
+              "observed_pos_rate": 0.3125,
+              "abs_gap": 0.0246
+            },
+            {
+              "bin": "[0.4, 0.5)",
+              "count": 34,
+              "mean_pred_prob": 0.4348,
+              "observed_pos_rate": 0.3529,
+              "abs_gap": 0.0819
+            },
+            {
+              "bin": "[0.5, 0.6)",
+              "count": 5,
+              "mean_pred_prob": 0.5327,
+              "observed_pos_rate": 0.4,
+              "abs_gap": 0.1327
+            }
+          ]
+        }
+      }
+    },
+    "affected_now": {
+      "fit_oof_18_30_42_comparison": {
+        "logistic_regression": {
+          "uncalibrated": {
+            "log_loss": 0.27395,
+            "brier": 0.0712,
+            "ece": 0.0599,
+            "roc_auc": 0.9515,
+            "pr_auc": 0.8217,
+            "fit_selected_threshold": 0.125,
+            "oof_f1": 0.7324
+          },
+          "sigmoid": {
+            "log_loss": 0.1974,
+            "brier": 0.06032,
+            "ece": 0.01774,
+            "roc_auc": 0.9515,
+            "pr_auc": 0.8217,
+            "fit_selected_threshold": 0.225,
+            "oof_f1": 0.7328
+          },
+          "isotonic": {
+            "log_loss": 0.24526,
+            "brier": 0.07823,
+            "ece": 0.06665,
+            "roc_auc": 0.9527,
+            "pr_auc": 0.8107,
+            "fit_selected_threshold": 0.25,
+            "oof_f1": 0.8082
+          },
+          "nested_sigmoid": {
+            "log_loss": 0.25067,
+            "brier": 0.08403,
+            "ece": 0.07592,
+            "roc_auc": 0.9591,
+            "pr_auc": 0.8353,
+            "fit_selected_threshold": 0.2,
+            "oof_f1": 0.8031
+          }
+        },
+        "random_forest": {
+          "uncalibrated": {
+            "log_loss": 0.19008,
+            "brier": 0.05845,
+            "ece": 0.029,
+            "roc_auc": 0.9608,
+            "pr_auc": 0.8189,
+            "fit_selected_threshold": 0.625,
+            "oof_f1": 0.7876
+          },
+          "sigmoid": {
+            "log_loss": 0.18338,
+            "brier": 0.05503,
+            "ece": 0.02057,
+            "roc_auc": 0.9608,
+            "pr_auc": 0.8189,
+            "fit_selected_threshold": 0.5,
+            "oof_f1": 0.7866
+          },
+          "isotonic": {
+            "log_loss": 0.24313,
+            "brier": 0.0768,
+            "ece": 0.04772,
+            "roc_auc": 0.9309,
+            "pr_auc": 0.6613,
+            "fit_selected_threshold": 0.65,
+            "oof_f1": 0.7336
+          },
+          "nested_sigmoid": {
+            "log_loss": 0.25771,
+            "brier": 0.08005,
+            "ece": 0.04921,
+            "roc_auc": 0.929,
+            "pr_auc": 0.6722,
+            "fit_selected_threshold": 0.4,
+            "oof_f1": 0.7118
+          }
+        }
+      },
+      "selected_calibration": {
+        "method": "sigmoid",
+        "cv_strategy": "LeaveOneGroupOut(cutoff_step) over [18, 30, 42]",
+        "fit_oof_log_loss": 0.18338,
+        "fit_oof_brier": 0.05503,
+        "fit_oof_ece": 0.02057
+      },
+      "holdout_54_66_reliability_diagrams": {
+        "logistic_regression_sigmoid": {
+          "ece": 0.09419,
+          "brier": 0.12741,
+          "log_loss": 0.40197,
+          "bins": [
+            {
+              "bin": "[0.0, 0.1)",
+              "count": 1818,
+              "mean_pred_prob": 0.0318,
+              "observed_pos_rate": 0.0611,
+              "abs_gap": 0.0292
+            },
+            {
+              "bin": "[0.1, 0.2)",
+              "count": 474,
+              "mean_pred_prob": 0.1481,
+              "observed_pos_rate": 0.2384,
+              "abs_gap": 0.0903
+            },
+            {
+              "bin": "[0.2, 0.3)",
+              "count": 381,
+              "mean_pred_prob": 0.2508,
+              "observed_pos_rate": 0.4541,
+              "abs_gap": 0.2033
+            },
+            {
+              "bin": "[0.3, 0.4)",
+              "count": 404,
+              "mean_pred_prob": 0.3492,
+              "observed_pos_rate": 0.4975,
+              "abs_gap": 0.1484
+            },
+            {
+              "bin": "[0.4, 0.5)",
+              "count": 445,
+              "mean_pred_prob": 0.4502,
+              "observed_pos_rate": 0.618,
+              "abs_gap": 0.1678
+            },
+            {
+              "bin": "[0.5, 0.6)",
+              "count": 523,
+              "mean_pred_prob": 0.5523,
+              "observed_pos_rate": 0.6979,
+              "abs_gap": 0.1456
+            },
+            {
+              "bin": "[0.6, 0.7)",
+              "count": 763,
+              "mean_pred_prob": 0.6553,
+              "observed_pos_rate": 0.8008,
+              "abs_gap": 0.1455
+            },
+            {
+              "bin": "[0.7, 0.8)",
+              "count": 1120,
+              "mean_pred_prob": 0.751,
+              "observed_pos_rate": 0.8929,
+              "abs_gap": 0.1418
+            },
+            {
+              "bin": "[0.8, 0.9)",
+              "count": 1257,
+              "mean_pred_prob": 0.8493,
+              "observed_pos_rate": 0.9077,
+              "abs_gap": 0.0584
+            },
+            {
+              "bin": "[0.9, 1.0]",
+              "count": 1007,
+              "mean_pred_prob": 0.9392,
+              "observed_pos_rate": 0.9831,
+              "abs_gap": 0.0439
+            }
+          ]
+        },
+        "random_forest_sigmoid": {
+          "ece": 0.15913,
+          "brier": 0.1428,
+          "log_loss": 0.49715,
+          "bins": [
+            {
+              "bin": "[0.0, 0.1)",
+              "count": 2639,
+              "mean_pred_prob": 0.0165,
+              "observed_pos_rate": 0.1448,
+              "abs_gap": 0.1283
+            },
+            {
+              "bin": "[0.1, 0.2)",
+              "count": 413,
+              "mean_pred_prob": 0.1457,
+              "observed_pos_rate": 0.4092,
+              "abs_gap": 0.2635
+            },
+            {
+              "bin": "[0.2, 0.3)",
+              "count": 313,
+              "mean_pred_prob": 0.2518,
+              "observed_pos_rate": 0.492,
+              "abs_gap": 0.2402
+            },
+            {
+              "bin": "[0.3, 0.4)",
+              "count": 194,
+              "mean_pred_prob": 0.3453,
+              "observed_pos_rate": 0.5722,
+              "abs_gap": 0.2269
+            },
+            {
+              "bin": "[0.4, 0.5)",
+              "count": 171,
+              "mean_pred_prob": 0.4506,
+              "observed_pos_rate": 0.6433,
+              "abs_gap": 0.1927
+            },
+            {
+              "bin": "[0.5, 0.6)",
+              "count": 198,
+              "mean_pred_prob": 0.5546,
+              "observed_pos_rate": 0.6566,
+              "abs_gap": 0.102
+            },
+            {
+              "bin": "[0.6, 0.7)",
+              "count": 1066,
+              "mean_pred_prob": 0.6646,
+              "observed_pos_rate": 0.894,
+              "abs_gap": 0.2294
+            },
+            {
+              "bin": "[0.7, 0.8)",
+              "count": 1800,
+              "mean_pred_prob": 0.7487,
+              "observed_pos_rate": 0.9356,
+              "abs_gap": 0.1868
+            },
+            {
+              "bin": "[0.8, 0.9)",
+              "count": 1170,
+              "mean_pred_prob": 0.8429,
+              "observed_pos_rate": 0.9248,
+              "abs_gap": 0.0819
+            },
+            {
+              "bin": "[0.9, 1.0]",
+              "count": 228,
+              "mean_pred_prob": 0.9312,
+              "observed_pos_rate": 0.8991,
+              "abs_gap": 0.032
+            }
+          ]
+        },
+        "selected_stage4_coherent_engine": {
+          "ece": 0.1525,
+          "brier": 0.14165,
+          "log_loss": 0.47359,
+          "bins": [
+            {
+              "bin": "[0.0, 0.1)",
+              "count": 2525,
+              "mean_pred_prob": 0.0316,
+              "observed_pos_rate": 0.141,
+              "abs_gap": 0.1094
+            },
+            {
+              "bin": "[0.1, 0.2)",
+              "count": 510,
+              "mean_pred_prob": 0.1437,
+              "observed_pos_rate": 0.3608,
+              "abs_gap": 0.2171
+            },
+            {
+              "bin": "[0.2, 0.3)",
+              "count": 323,
+              "mean_pred_prob": 0.2511,
+              "observed_pos_rate": 0.5046,
+              "abs_gap": 0.2535
+            },
+            {
+              "bin": "[0.3, 0.4)",
+              "count": 198,
+              "mean_pred_prob": 0.3449,
+              "observed_pos_rate": 0.5606,
+              "abs_gap": 0.2157
+            },
+            {
+              "bin": "[0.4, 0.5)",
+              "count": 173,
+              "mean_pred_prob": 0.4498,
+              "observed_pos_rate": 0.6416,
+              "abs_gap": 0.1918
+            },
+            {
+              "bin": "[0.5, 0.6)",
+              "count": 199,
+              "mean_pred_prob": 0.5544,
+              "observed_pos_rate": 0.6583,
+              "abs_gap": 0.1039
+            },
+            {
+              "bin": "[0.6, 0.7)",
+              "count": 1066,
+              "mean_pred_prob": 0.6646,
+              "observed_pos_rate": 0.894,
+              "abs_gap": 0.2294
+            },
+            {
+              "bin": "[0.7, 0.8)",
+              "count": 1800,
+              "mean_pred_prob": 0.7487,
+              "observed_pos_rate": 0.9356,
+              "abs_gap": 0.1868
+            },
+            {
+              "bin": "[0.8, 0.9)",
+              "count": 1170,
+              "mean_pred_prob": 0.8429,
+              "observed_pos_rate": 0.9248,
+              "abs_gap": 0.0819
+            },
+            {
+              "bin": "[0.9, 1.0]",
+              "count": 228,
+              "mean_pred_prob": 0.9312,
+              "observed_pos_rate": 0.8991,
+              "abs_gap": 0.032
+            }
+          ]
+        }
+      }
+    },
+    "new_affected_3": {
+      "fit_oof_18_30_42_comparison": {
+        "logistic_regression": {
+          "uncalibrated": {
+            "log_loss": 0.22301,
+            "brier": 0.06374,
+            "ece": 0.07224,
+            "roc_auc": 0.8008,
+            "pr_auc": 0.1199,
+            "fit_selected_threshold": 0.65,
+            "oof_f1": 0.1849
+          },
+          "sigmoid": {
+            "log_loss": 0.13264,
+            "brier": 0.03236,
+            "ece": 0.00711,
+            "roc_auc": 0.8008,
+            "pr_auc": 0.1199,
+            "fit_selected_threshold": 0.15,
+            "oof_f1": 0.1887
+          },
+          "isotonic": {
+            "log_loss": 0.14162,
+            "brier": 0.03449,
+            "ece": 0.01812,
+            "roc_auc": 0.7676,
+            "pr_auc": 0.0925,
+            "fit_selected_threshold": 0.2,
+            "oof_f1": 0.1813
+          },
+          "nested_sigmoid": {
+            "log_loss": 0.16352,
+            "brier": 0.04357,
+            "ece": 0.03979,
+            "roc_auc": 0.7811,
+            "pr_auc": 0.1142,
+            "fit_selected_threshold": 0.475,
+            "oof_f1": 0.19
+          }
+        },
+        "random_forest": {
+          "uncalibrated": {
+            "log_loss": 0.13476,
+            "brier": 0.03412,
+            "ece": 0.01951,
+            "roc_auc": 0.7993,
+            "pr_auc": 0.0799,
+            "fit_selected_threshold": 0.05,
+            "oof_f1": 0.1571
+          },
+          "sigmoid": {
+            "log_loss": 0.1303,
+            "brier": 0.03274,
+            "ece": 0.00902,
+            "roc_auc": 0.7993,
+            "pr_auc": 0.0799,
+            "fit_selected_threshold": 0.05,
+            "oof_f1": 0.1667
+          },
+          "isotonic": {
+            "log_loss": 0.14262,
+            "brier": 0.03528,
+            "ece": 0.01744,
+            "roc_auc": 0.7778,
+            "pr_auc": 0.0751,
+            "fit_selected_threshold": 0.05,
+            "oof_f1": 0.1574
+          },
+          "nested_sigmoid": {
+            "log_loss": 0.14334,
+            "brier": 0.03535,
+            "ece": 0.01419,
+            "roc_auc": 0.793,
+            "pr_auc": 0.0764,
+            "fit_selected_threshold": 0.05,
+            "oof_f1": 0.1473
+          }
+        }
+      },
+      "selected_calibration": {
+        "method": "sigmoid",
+        "cv_strategy": "LeaveOneGroupOut(cutoff_step) over [18, 30, 42]",
+        "fit_oof_log_loss": 0.1303,
+        "fit_oof_brier": 0.03274,
+        "fit_oof_ece": 0.00902
+      },
+      "holdout_54_66_reliability_diagrams": {
+        "logistic_regression_sigmoid": {
+          "ece": 0.02282,
+          "brier": 0.05241,
+          "log_loss": 0.20154,
+          "bins": [
+            {
+              "bin": "[0.0, 0.1)",
+              "count": 8129,
+              "mean_pred_prob": 0.0337,
+              "observed_pos_rate": 0.0556,
+              "abs_gap": 0.0219
+            },
+            {
+              "bin": "[0.1, 0.2)",
+              "count": 63,
+              "mean_pred_prob": 0.1103,
+              "observed_pos_rate": 0.254,
+              "abs_gap": 0.1436
+            }
+          ]
+        },
+        "random_forest_sigmoid": {
+          "ece": 0.01262,
+          "brier": 0.05134,
+          "log_loss": 0.19649,
+          "bins": [
+            {
+              "bin": "[0.0, 0.1)",
+              "count": 7337,
+              "mean_pred_prob": 0.0353,
+              "observed_pos_rate": 0.042,
+              "abs_gap": 0.0067
+            },
+            {
+              "bin": "[0.1, 0.2)",
+              "count": 854,
+              "mean_pred_prob": 0.1238,
+              "observed_pos_rate": 0.1874,
+              "abs_gap": 0.0636
+            },
+            {
+              "bin": "[0.2, 0.3)",
+              "count": 1,
+              "mean_pred_prob": 0.2012,
+              "observed_pos_rate": 0.0,
+              "abs_gap": 0.2012
+            }
+          ]
+        },
+        "selected_stage4_coherent_engine": {
+          "ece": 0.01265,
+          "brier": 0.05134,
+          "log_loss": 0.19652,
+          "bins": [
+            {
+              "bin": "[0.0, 0.1)",
+              "count": 7337,
+              "mean_pred_prob": 0.0353,
+              "observed_pos_rate": 0.042,
+              "abs_gap": 0.0067
+            },
+            {
+              "bin": "[0.1, 0.2)",
+              "count": 854,
+              "mean_pred_prob": 0.1238,
+              "observed_pos_rate": 0.1874,
+              "abs_gap": 0.0636
+            },
+            {
+              "bin": "[0.2, 0.3)",
+              "count": 1,
+              "mean_pred_prob": 0.2012,
+              "observed_pos_rate": 0.0,
+              "abs_gap": 0.2012
+            }
+          ]
+        }
+      }
+    },
+    "new_affected_6": {
+      "fit_oof_18_30_42_comparison": {
+        "logistic_regression": {
+          "uncalibrated": {
+            "log_loss": 0.34485,
+            "brier": 0.0987,
+            "ece": 0.09765,
+            "roc_auc": 0.7932,
+            "pr_auc": 0.2181,
+            "fit_selected_threshold": 0.05,
+            "oof_f1": 0.2603
+          },
+          "sigmoid": {
+            "log_loss": 0.21707,
+            "brier": 0.06028,
+            "ece": 0.00977,
+            "roc_auc": 0.7932,
+            "pr_auc": 0.2181,
+            "fit_selected_threshold": 0.1,
+            "oof_f1": 0.2581
+          },
+          "isotonic": {
+            "log_loss": 0.23067,
+            "brier": 0.06482,
+            "ece": 0.03276,
+            "roc_auc": 0.7611,
+            "pr_auc": 0.1572,
+            "fit_selected_threshold": 0.075,
+            "oof_f1": 0.2257
+          },
+          "nested_sigmoid": {
+            "log_loss": 0.24999,
+            "brier": 0.07383,
+            "ece": 0.0539,
+            "roc_auc": 0.7841,
+            "pr_auc": 0.2105,
+            "fit_selected_threshold": 0.475,
+            "oof_f1": 0.2576
+          }
+        },
+        "random_forest": {
+          "uncalibrated": {
+            "log_loss": 0.21499,
+            "brier": 0.06257,
+            "ece": 0.03192,
+            "roc_auc": 0.8145,
+            "pr_auc": 0.1821,
+            "fit_selected_threshold": 0.1,
+            "oof_f1": 0.294
+          },
+          "sigmoid": {
+            "log_loss": 0.21085,
+            "brier": 0.06073,
+            "ece": 0.02167,
+            "roc_auc": 0.8145,
+            "pr_auc": 0.1821,
+            "fit_selected_threshold": 0.1,
+            "oof_f1": 0.2936
+          },
+          "isotonic": {
+            "log_loss": 0.22533,
+            "brier": 0.06446,
+            "ece": 0.0463,
+            "roc_auc": 0.8185,
+            "pr_auc": 0.1732,
+            "fit_selected_threshold": 0.1,
+            "oof_f1": 0.3197
+          },
+          "nested_sigmoid": {
+            "log_loss": 0.22437,
+            "brier": 0.06373,
+            "ece": 0.04289,
+            "roc_auc": 0.8224,
+            "pr_auc": 0.1828,
+            "fit_selected_threshold": 0.1,
+            "oof_f1": 0.3108
+          }
+        }
+      },
+      "selected_calibration": {
+        "method": "sigmoid",
+        "cv_strategy": "LeaveOneGroupOut(cutoff_step) over [18, 30, 42]",
+        "fit_oof_log_loss": 0.21085,
+        "fit_oof_brier": 0.06073,
+        "fit_oof_ece": 0.02167
+      },
+      "holdout_54_66_reliability_diagrams": {
+        "logistic_regression_sigmoid": {
+          "ece": 0.03238,
+          "brier": 0.08533,
+          "log_loss": 0.29016,
+          "bins": [
+            {
+              "bin": "[0.0, 0.1)",
+              "count": 6425,
+              "mean_pred_prob": 0.0513,
+              "observed_pos_rate": 0.0562,
+              "abs_gap": 0.0049
+            },
+            {
+              "bin": "[0.1, 0.2)",
+              "count": 1716,
+              "mean_pred_prob": 0.1314,
+              "observed_pos_rate": 0.2593,
+              "abs_gap": 0.1279
+            },
+            {
+              "bin": "[0.2, 0.3)",
+              "count": 51,
+              "mean_pred_prob": 0.2123,
+              "observed_pos_rate": 0.4902,
+              "abs_gap": 0.2779
+            }
+          ]
+        },
+        "random_forest_sigmoid": {
+          "ece": 0.01439,
+          "brier": 0.08135,
+          "log_loss": 0.27818,
+          "bins": [
+            {
+              "bin": "[0.0, 0.1)",
+              "count": 5667,
+              "mean_pred_prob": 0.0464,
+              "observed_pos_rate": 0.0454,
+              "abs_gap": 0.0011
+            },
+            {
+              "bin": "[0.1, 0.2)",
+              "count": 1555,
+              "mean_pred_prob": 0.1429,
+              "observed_pos_rate": 0.1563,
+              "abs_gap": 0.0134
+            },
+            {
+              "bin": "[0.2, 0.3)",
+              "count": 869,
+              "mean_pred_prob": 0.2389,
+              "observed_pos_rate": 0.328,
+              "abs_gap": 0.089
+            },
+            {
+              "bin": "[0.3, 0.4)",
+              "count": 101,
+              "mean_pred_prob": 0.3197,
+              "observed_pos_rate": 0.4554,
+              "abs_gap": 0.1357
+            }
+          ]
+        },
+        "selected_stage4_coherent_engine": {
+          "ece": 0.01437,
+          "brier": 0.08136,
+          "log_loss": 0.27832,
+          "bins": [
+            {
+              "bin": "[0.0, 0.1)",
+              "count": 5668,
+              "mean_pred_prob": 0.0464,
+              "observed_pos_rate": 0.0453,
+              "abs_gap": 0.001
+            },
+            {
+              "bin": "[0.1, 0.2)",
+              "count": 1554,
+              "mean_pred_prob": 0.1429,
+              "observed_pos_rate": 0.1564,
+              "abs_gap": 0.0134
+            },
+            {
+              "bin": "[0.2, 0.3)",
+              "count": 869,
+              "mean_pred_prob": 0.2389,
+              "observed_pos_rate": 0.328,
+              "abs_gap": 0.089
+            },
+            {
+              "bin": "[0.3, 0.4)",
+              "count": 101,
+              "mean_pred_prob": 0.3197,
+              "observed_pos_rate": 0.4554,
+              "abs_gap": 0.1357
+            }
+          ]
+        }
+      }
+    }
+  }
+}

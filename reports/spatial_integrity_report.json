@@ -1,0 +1,38 @@
+{
+  "expected_grid": [
+    64,
+    64
+  ],
+  "expected_cell_count": 4096,
+  "actual_clean_cells": 4096,
+  "unique_cell_ids_exact_match": true,
+  "missing_cell_ids_count": 0,
+  "missing_cell_ids_sample": [],
+  "extra_cell_ids_count": 0,
+  "x_m_mapping_exact": true,
+  "y_m_mapping_exact": true,
+  "all_thermal_packet_cell_ids_valid": true,
+  "rock_cells_count": 206,
+  "burnable_cells_count": 3890,
+  "rock_matches_calibration_truth_burnable_0": true,
+  "blind_predictions_rock_cells_strictly_zero": true,
+  "init_ignition_cell_C2015": {
+    "row": 31,
+    "col": 31,
+    "x_m": 3100,
+    "y_m": 3100,
+    "burnable": true
+  },
+  "terrain_audit": {
+    "raw_rows": 4186,
+    "clean_cells": 4096,
+    "duplicates_removed": 90,
+    "elevation_ft_converted": 186,
+    "fuel_sentinels_cleaned": 71,
+    "moisture_sentinels_cleaned": 0,
+    "fuel_nans_imputed": 70,
+    "moisture_nans_imputed": 130,
+    "burnable_cells": 3890,
+    "non_burnable_rock_cells": 206
+  }
+}

@@ -1,0 +1,728 @@
+{
+  "terrain.csv": {
+    "relative_path": "core_reference/terrain.csv",
+    "size_bytes": 183777,
+    "disk_sha256": "8429997840ac8ef97a2fe3c2a8e53d4553e62d5b45076f6bb939e1f9296e73ca",
+    "zip_sha256": "8429997840ac8ef97a2fe3c2a8e53d4553e62d5b45076f6bb939e1f9296e73ca",
+    "zip_hash_match": true,
+    "rows": 4186,
+    "exact_duplicate_rows": 90,
+    "columns": {
+      "cell_id": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 4096,
+        "sample_values": [
+          "C0198",
+          "C2867",
+          "C1493",
+          "C0575",
+          "C3105",
+          "C3403",
+          "C1826",
+          "C3825"
+        ]
+      },
+      "x_m": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 0.0,
+        "max": 6300.0,
+        "sentinel_neg999_count": 0
+      },
+      "y_m": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 0.0,
+        "max": 6300.0,
+        "sentinel_neg999_count": 0
+      },
+      "elevation": {
+        "dtype": "float64",
+        "null_count": 0,
+        "min": 1482.14,
+        "max": 7657.119668,
+        "sentinel_neg999_count": 0
+      },
+      "elevation_unit": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 2,
+        "sample_values": [
+          "m",
+          "ft"
+        ]
+      },
+      "fuel_density": {
+        "dtype": "float64",
+        "null_count": 0,
+        "min": -999.0,
+        "max": 1.0,
+        "sentinel_neg999_count": 71
+      },
+      "fuel_moisture": {
+        "dtype": "float64",
+        "null_count": 134,
+        "min": 0.08,
+        "max": 0.4,
+        "sentinel_neg999_count": 0
+      },
+      "land_cover": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 4,
+        "sample_values": [
+          "forest",
+          "grass",
+          "shrub",
+          "rock"
+        ]
+      }
+    }
+  },
+  "weather.csv": {
+    "relative_path": "core_reference/weather.csv",
+    "size_bytes": 70857,
+    "disk_sha256": "0754c27a5d2428b8646ae12b848071268e60338eb886f53a8ae46dabf18233ab",
+    "zip_sha256": "0754c27a5d2428b8646ae12b848071268e60338eb886f53a8ae46dabf18233ab",
+    "zip_hash_match": true,
+    "rows": 1571,
+    "exact_duplicate_rows": 35,
+    "columns": {
+      "station_id": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 64,
+        "sample_values": [
+          "S59",
+          "S11",
+          "S46",
+          "S37",
+          "S31",
+          "S14",
+          "S57",
+          "S41"
+        ]
+      },
+      "hour": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 0.0,
+        "max": 23.0,
+        "sentinel_neg999_count": 0
+      },
+      "x_m": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 350.0,
+        "max": 5950.0,
+        "sentinel_neg999_count": 0
+      },
+      "y_m": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 350.0,
+        "max": 5950.0,
+        "sentinel_neg999_count": 0
+      },
+      "wind_speed": {
+        "dtype": "float64",
+        "null_count": 75,
+        "min": 3.102,
+        "max": 34.837,
+        "sentinel_neg999_count": 0
+      },
+      "speed_unit": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 2,
+        "sample_values": [
+          "km/h",
+          "m/s"
+        ]
+      },
+      "wind_from_deg": {
+        "dtype": "float64",
+        "null_count": 0,
+        "min": 40.88,
+        "max": 146.65,
+        "sentinel_neg999_count": 0
+      },
+      "temp_c": {
+        "dtype": "float64",
+        "null_count": 0,
+        "min": 14.85,
+        "max": 29.44,
+        "sentinel_neg999_count": 0
+      },
+      "humidity_pct": {
+        "dtype": "float64",
+        "null_count": 0,
+        "min": 15.4,
+        "max": 69.87,
+        "sentinel_neg999_count": 0
+      }
+    }
+  },
+  "historical_transitions.csv": {
+    "relative_path": "core_reference/historical_transitions.csv",
+    "size_bytes": 422732,
+    "disk_sha256": "6d9e1701bd7a789b891dc5e61c5715a72f71d27877876ae40f7bffce459e3744",
+    "zip_sha256": "6d9e1701bd7a789b891dc5e61c5715a72f71d27877876ae40f7bffce459e3744",
+    "zip_hash_match": true,
+    "rows": 12120,
+    "exact_duplicate_rows": 120,
+    "columns": {
+      "scenario_id": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 0.0,
+        "max": 119.0,
+        "sentinel_neg999_count": 0
+      },
+      "fuel_density": {
+        "dtype": "float64",
+        "null_count": 0,
+        "min": 0.05,
+        "max": 1.0,
+        "sentinel_neg999_count": 0
+      },
+      "moisture": {
+        "dtype": "float64",
+        "null_count": 303,
+        "min": 0.05,
+        "max": 0.5,
+        "sentinel_neg999_count": 0
+      },
+      "slope_deg": {
+        "dtype": "float64",
+        "null_count": 0,
+        "min": -30.0,
+        "max": 29.99,
+        "sentinel_neg999_count": 0
+      },
+      "wind_toward_target_ms": {
+        "dtype": "float64",
+        "null_count": 0,
+        "min": -12.0,
+        "max": 12.0,
+        "sentinel_neg999_count": 0
+      },
+      "distance_m": {
+        "dtype": "float64",
+        "null_count": 0,
+        "min": 100.0,
+        "max": 141.42,
+        "sentinel_neg999_count": 0
+      },
+      "ignited_next_step": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 0.0,
+        "max": 1.0,
+        "sentinel_neg999_count": 0
+      }
+    }
+  },
+  "resources.csv": {
+    "relative_path": "core_reference/resources.csv",
+    "size_bytes": 169,
+    "disk_sha256": "97c6b4686413ea65eed007c21b7bf5c688ba43d4c2e9709f4e134b7fab1e3d7b",
+    "zip_sha256": "97c6b4686413ea65eed007c21b7bf5c688ba43d4c2e9709f4e134b7fab1e3d7b",
+    "zip_hash_match": true,
+    "rows": 6,
+    "exact_duplicate_rows": 0,
+    "columns": {
+      "unit_id": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 6,
+        "sample_values": [
+          "U1",
+          "U2",
+          "U3",
+          "U4",
+          "U5",
+          "U6"
+        ]
+      },
+      "start_cell": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 6,
+        "sample_values": [
+          "C0000",
+          "C0063",
+          "C4032",
+          "C4095",
+          "C0032",
+          "C2048"
+        ]
+      },
+      "speed_m_per_min": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 60.0,
+        "max": 100.0,
+        "sentinel_neg999_count": 0
+      },
+      "capacity_cells": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 6.0,
+        "max": 14.0,
+        "sentinel_neg999_count": 0
+      },
+      "cooldown_min": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 25.0,
+        "max": 50.0,
+        "sentinel_neg999_count": 0
+      }
+    }
+  },
+  "scenario_catalog.csv": {
+    "relative_path": "scenario_catalog.csv",
+    "size_bytes": 148,
+    "disk_sha256": "540100748f91166cc35e2cc0b4a731c93c2ec1f11d9a56a948f528502fc9f166",
+    "zip_sha256": "540100748f91166cc35e2cc0b4a731c93c2ec1f11d9a56a948f528502fc9f166",
+    "zip_hash_match": true,
+    "rows": 3,
+    "exact_duplicate_rows": 0,
+    "columns": {
+      "scenario_id": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 3,
+        "sample_values": [
+          "CAL01",
+          "BLIND01",
+          "BLIND02"
+        ]
+      },
+      "split": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 2,
+        "sample_values": [
+          "calibration",
+          "blind"
+        ]
+      },
+      "initial_step": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 0.0,
+        "max": 0.0,
+        "sentinel_neg999_count": 0
+      },
+      "last_truth_step": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 72.0,
+        "max": 72.0,
+        "sentinel_neg999_count": 0
+      },
+      "initial_ignition_cell": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 1,
+        "sample_values": [
+          "C2015"
+        ]
+      }
+    }
+  },
+  "sensor_sources.csv": {
+    "relative_path": "sensor_sources.csv",
+    "size_bytes": 409,
+    "disk_sha256": "89c02ed44e4312fccf2f9d032e92047094d2f8caa26d962314a6f44cbb246975",
+    "zip_sha256": "89c02ed44e4312fccf2f9d032e92047094d2f8caa26d962314a6f44cbb246975",
+    "zip_hash_match": true,
+    "rows": 4,
+    "exact_duplicate_rows": 0,
+    "columns": {
+      "source_id": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 4,
+        "sample_values": [
+          "DRONE_A",
+          "DRONE_B",
+          "SAT_A",
+          "GROUND_A"
+        ]
+      },
+      "sensor_type": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 3,
+        "sample_values": [
+          "mobile infrared",
+          "remote infrared",
+          "fixed heat nodes"
+        ]
+      },
+      "thermal_units": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 1,
+        "sample_values": [
+          "fraction or pct"
+        ]
+      },
+      "description": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 4,
+        "sample_values": [
+          "Mobile regional sampling; gaps and sensor artifacts possible",
+          "Independent mobile sampler; can conflict with DRONE_A",
+          "Broad-area sampling, variable latency",
+          "Fixed grid anchors, sparse spatial coverage"
+        ]
+      }
+    }
+  },
+  "checkpoints.csv": {
+    "relative_path": "checkpoints.csv",
+    "size_bytes": 363,
+    "disk_sha256": "822e009f9234b89cec03f8d5c046615c6830458cf98e1792b0cfb9ce3937db77",
+    "zip_sha256": "822e009f9234b89cec03f8d5c046615c6830458cf98e1792b0cfb9ce3937db77",
+    "zip_hash_match": true,
+    "rows": 15,
+    "exact_duplicate_rows": 0,
+    "columns": {
+      "scenario_id": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 3,
+        "sample_values": [
+          "CAL01",
+          "BLIND01",
+          "BLIND02"
+        ]
+      },
+      "cutoff_step": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 18.0,
+        "max": 66.0,
+        "sentinel_neg999_count": 0
+      },
+      "cutoff_minute": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 180.0,
+        "max": 660.0,
+        "sentinel_neg999_count": 0
+      },
+      "forecast_horizon_steps_1": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 3.0,
+        "max": 3.0,
+        "sentinel_neg999_count": 0
+      },
+      "forecast_horizon_steps_2": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 6.0,
+        "max": 6.0,
+        "sentinel_neg999_count": 0
+      }
+    }
+  },
+  "calibration_truth.csv": {
+    "relative_path": "calibration_truth.csv",
+    "size_bytes": 512096,
+    "disk_sha256": "714e413e4e30ccad68e75dfad3582c51ed493f14183b1fc38169b50d390a41fa",
+    "zip_sha256": "714e413e4e30ccad68e75dfad3582c51ed493f14183b1fc38169b50d390a41fa",
+    "zip_hash_match": true,
+    "rows": 20480,
+    "exact_duplicate_rows": 0,
+    "columns": {
+      "scenario_id": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 1,
+        "sample_values": [
+          "CAL01"
+        ]
+      },
+      "cutoff_step": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 18.0,
+        "max": 66.0,
+        "sentinel_neg999_count": 0
+      },
+      "cell_id": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 4096,
+        "sample_values": [
+          "C0000",
+          "C0001",
+          "C0002",
+          "C0003",
+          "C0004",
+          "C0005",
+          "C0006",
+          "C0007"
+        ]
+      },
+      "burning_now": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 0.0,
+        "max": 1.0,
+        "sentinel_neg999_count": 0
+      },
+      "affected_now": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 0.0,
+        "max": 1.0,
+        "sentinel_neg999_count": 0
+      },
+      "new_affected_3": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 0.0,
+        "max": 1.0,
+        "sentinel_neg999_count": 0
+      },
+      "new_affected_6": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 0.0,
+        "max": 1.0,
+        "sentinel_neg999_count": 0
+      },
+      "burnable": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 0.0,
+        "max": 1.0,
+        "sentinel_neg999_count": 0
+      }
+    }
+  },
+  "thermal_packets.csv": {
+    "relative_path": "thermal_packets.csv",
+    "size_bytes": 3693413,
+    "disk_sha256": "1ab771d23b1eb62fd5d2da2c8622960797a455d2cf562829a221edbd40bf8071",
+    "zip_sha256": "1ab771d23b1eb62fd5d2da2c8622960797a455d2cf562829a221edbd40bf8071",
+    "zip_hash_match": true,
+    "rows": 60533,
+    "exact_duplicate_rows": 1354,
+    "columns": {
+      "scenario_id": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 3,
+        "sample_values": [
+          "CAL01",
+          "BLIND01",
+          "BLIND02"
+        ]
+      },
+      "packet_id": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 59179,
+        "sample_values": [
+          "CAL01-T018036",
+          "CAL01-T014062",
+          "CAL01-T010712",
+          "CAL01-T003030",
+          "CAL01-T007902",
+          "CAL01-T013786",
+          "CAL01-T014696",
+          "CAL01-T015859"
+        ]
+      },
+      "source_id": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 4,
+        "sample_values": [
+          "GROUND_A",
+          "DRONE_B",
+          "DRONE_A",
+          "SAT_A"
+        ]
+      },
+      "cell_id": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 4031,
+        "sample_values": [
+          "C1637",
+          "C1869",
+          "C2863",
+          "C2885",
+          "C1751",
+          "C1123",
+          "C0105",
+          "C3178"
+        ]
+      },
+      "event_step": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 0.0,
+        "max": 72.0,
+        "sentinel_neg999_count": 0
+      },
+      "available_step": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 0.0,
+        "max": 84.0,
+        "sentinel_neg999_count": 0
+      },
+      "thermal_value": {
+        "dtype": "float64",
+        "null_count": 1977,
+        "min": -999.0,
+        "max": 190.0,
+        "sentinel_neg999_count": 2102
+      },
+      "thermal_unit": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 2,
+        "sample_values": [
+          "pct",
+          "fraction"
+        ]
+      },
+      "quality_hint": {
+        "dtype": "float64",
+        "null_count": 0,
+        "min": 0.0,
+        "max": 1.0,
+        "sentinel_neg999_count": 0
+      }
+    }
+  },
+  "weather_packets.csv": {
+    "relative_path": "weather_packets.csv",
+    "size_bytes": 298769,
+    "disk_sha256": "038e5ea616394e53b2ee4a2889aa9b0b0474c5372277e16fe5e4cb5815347464",
+    "zip_sha256": "038e5ea616394e53b2ee4a2889aa9b0b0474c5372277e16fe5e4cb5815347464",
+    "zip_hash_match": true,
+    "rows": 4087,
+    "exact_duplicate_rows": 171,
+    "columns": {
+      "scenario_id": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 3,
+        "sample_values": [
+          "CAL01",
+          "BLIND01",
+          "BLIND02"
+        ]
+      },
+      "packet_id": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 3916,
+        "sample_values": [
+          "CAL01-W00682",
+          "CAL01-W00460",
+          "CAL01-W00816",
+          "CAL01-W00855",
+          "CAL01-W00265",
+          "CAL01-W00522",
+          "CAL01-W00010",
+          "CAL01-W00032"
+        ]
+      },
+      "station_id": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 64,
+        "sample_values": [
+          "S23",
+          "S22",
+          "S16",
+          "S10",
+          "S29",
+          "S62",
+          "S11",
+          "S34"
+        ]
+      },
+      "event_step": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 0.0,
+        "max": 72.0,
+        "sentinel_neg999_count": 0
+      },
+      "available_step": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 0.0,
+        "max": 84.0,
+        "sentinel_neg999_count": 0
+      },
+      "x_m": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 350.0,
+        "max": 5950.0,
+        "sentinel_neg999_count": 0
+      },
+      "y_m": {
+        "dtype": "int64",
+        "null_count": 0,
+        "min": 350.0,
+        "max": 5950.0,
+        "sentinel_neg999_count": 0
+      },
+      "wind_speed": {
+        "dtype": "float64",
+        "null_count": 189,
+        "min": -999.0,
+        "max": 342.0,
+        "sentinel_neg999_count": 54
+      },
+      "speed_unit": {
+        "dtype": "str",
+        "null_count": 0,
+        "unique_count": 2,
+        "sample_values": [
+          "m/s",
+          "km/h"
+        ]
+      },
+      "wind_from_deg": {
+        "dtype": "float64",
+        "null_count": 166,
+        "min": -999.0,
+        "max": 721.0,
+        "sentinel_neg999_count": 58
+      },
+      "temp_c": {
+        "dtype": "float64",
+        "null_count": 202,
+        "min": -999.0,
+        "max": 33.924,
+        "sentinel_neg999_count": 59
+      },
+      "humidity_pct": {
+        "dtype": "float64",
+        "null_count": 164,
+        "min": -999.0,
+        "max": 145.0,
+        "sentinel_neg999_count": 63
+      }
+    }
+  }
+}

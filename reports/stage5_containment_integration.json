@@ -1,0 +1,390 @@
+{
+  "generated_at_utc": "2026-12-22T07:49:32+00:00",
+  "resources_contract": [
+    {
+      "unit_id": "U1",
+      "start_cell": "C0000",
+      "speed_m_per_min": 90,
+      "capacity_cells": 8,
+      "cooldown_min": 30
+    },
+    {
+      "unit_id": "U2",
+      "start_cell": "C0063",
+      "speed_m_per_min": 80,
+      "capacity_cells": 10,
+      "cooldown_min": 40
+    },
+    {
+      "unit_id": "U3",
+      "start_cell": "C4032",
+      "speed_m_per_min": 70,
+      "capacity_cells": 12,
+      "cooldown_min": 45
+    },
+    {
+      "unit_id": "U4",
+      "start_cell": "C4095",
+      "speed_m_per_min": 100,
+      "capacity_cells": 6,
+      "cooldown_min": 25
+    },
+    {
+      "unit_id": "U5",
+      "start_cell": "C0032",
+      "speed_m_per_min": 60,
+      "capacity_cells": 14,
+      "cooldown_min": 50
+    },
+    {
+      "unit_id": "U6",
+      "start_cell": "C2048",
+      "speed_m_per_min": 85,
+      "capacity_cells": 9,
+      "cooldown_min": 35
+    }
+  ],
+  "algorithm_note": "Existing Hungarian 6-unit containment preserved without redesign; strategies differ strictly by forecast guidance feed under identical causal conditions.",
+  "results": {
+    "intervention_step_0": {
+      "CAL01": {
+        "none": {
+          "burned_area_ha": 3519,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 0.0,
+          "cells_suppressed": 0,
+          "hectares_saved_vs_none": 0,
+          "ha_saved_per_km_traveled": 0.0
+        },
+        "greedy": {
+          "burned_area_ha": 14,
+          "containment_time_min": 70,
+          "contained": true,
+          "unit_travel_km": 23.51,
+          "cells_suppressed": 14,
+          "hectares_saved_vs_none": 3505,
+          "ha_saved_per_km_traveled": 149.09
+        },
+        "optimised_mas_baseline": {
+          "burned_area_ha": 8,
+          "containment_time_min": 60,
+          "contained": true,
+          "unit_travel_km": 14.5,
+          "cells_suppressed": 8,
+          "hectares_saved_vs_none": 3511,
+          "ha_saved_per_km_traveled": 242.14
+        },
+        "physics_only_mas": {
+          "burned_area_ha": 8,
+          "containment_time_min": 60,
+          "contained": true,
+          "unit_travel_km": 14.5,
+          "cells_suppressed": 8,
+          "hectares_saved_vs_none": 3511,
+          "ha_saved_per_km_traveled": 242.14
+        },
+        "hybrid_physics_ml_mas": {
+          "burned_area_ha": 8,
+          "containment_time_min": 60,
+          "contained": true,
+          "unit_travel_km": 14.5,
+          "cells_suppressed": 8,
+          "hectares_saved_vs_none": 3511,
+          "ha_saved_per_km_traveled": 242.14
+        },
+        "sensor_assimilated_hybrid_mas": {
+          "burned_area_ha": 8,
+          "containment_time_min": 60,
+          "contained": true,
+          "unit_travel_km": 14.5,
+          "cells_suppressed": 8,
+          "hectares_saved_vs_none": 3511,
+          "ha_saved_per_km_traveled": 242.14
+        }
+      },
+      "BLIND01": {
+        "none": {
+          "burned_area_ha": 3468,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 0.0,
+          "cells_suppressed": 0,
+          "hectares_saved_vs_none": 0,
+          "ha_saved_per_km_traveled": 0.0
+        },
+        "greedy": {
+          "burned_area_ha": 14,
+          "containment_time_min": 70,
+          "contained": true,
+          "unit_travel_km": 23.51,
+          "cells_suppressed": 14,
+          "hectares_saved_vs_none": 3454,
+          "ha_saved_per_km_traveled": 146.92
+        },
+        "optimised_mas_baseline": {
+          "burned_area_ha": 8,
+          "containment_time_min": 60,
+          "contained": true,
+          "unit_travel_km": 14.5,
+          "cells_suppressed": 8,
+          "hectares_saved_vs_none": 3460,
+          "ha_saved_per_km_traveled": 238.62
+        },
+        "physics_only_mas": {
+          "burned_area_ha": 8,
+          "containment_time_min": 60,
+          "contained": true,
+          "unit_travel_km": 14.5,
+          "cells_suppressed": 8,
+          "hectares_saved_vs_none": 3460,
+          "ha_saved_per_km_traveled": 238.62
+        },
+        "hybrid_physics_ml_mas": {
+          "burned_area_ha": 8,
+          "containment_time_min": 60,
+          "contained": true,
+          "unit_travel_km": 14.5,
+          "cells_suppressed": 8,
+          "hectares_saved_vs_none": 3460,
+          "ha_saved_per_km_traveled": 238.62
+        },
+        "sensor_assimilated_hybrid_mas": {
+          "burned_area_ha": 8,
+          "containment_time_min": 60,
+          "contained": true,
+          "unit_travel_km": 14.5,
+          "cells_suppressed": 8,
+          "hectares_saved_vs_none": 3460,
+          "ha_saved_per_km_traveled": 238.62
+        }
+      },
+      "BLIND02": {
+        "none": {
+          "burned_area_ha": 3507,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 0.0,
+          "cells_suppressed": 0,
+          "hectares_saved_vs_none": 0,
+          "ha_saved_per_km_traveled": 0.0
+        },
+        "greedy": {
+          "burned_area_ha": 14,
+          "containment_time_min": 70,
+          "contained": true,
+          "unit_travel_km": 23.51,
+          "cells_suppressed": 14,
+          "hectares_saved_vs_none": 3493,
+          "ha_saved_per_km_traveled": 148.58
+        },
+        "optimised_mas_baseline": {
+          "burned_area_ha": 8,
+          "containment_time_min": 60,
+          "contained": true,
+          "unit_travel_km": 14.5,
+          "cells_suppressed": 8,
+          "hectares_saved_vs_none": 3499,
+          "ha_saved_per_km_traveled": 241.31
+        },
+        "physics_only_mas": {
+          "burned_area_ha": 8,
+          "containment_time_min": 60,
+          "contained": true,
+          "unit_travel_km": 14.5,
+          "cells_suppressed": 8,
+          "hectares_saved_vs_none": 3499,
+          "ha_saved_per_km_traveled": 241.31
+        },
+        "hybrid_physics_ml_mas": {
+          "burned_area_ha": 8,
+          "containment_time_min": 60,
+          "contained": true,
+          "unit_travel_km": 14.5,
+          "cells_suppressed": 8,
+          "hectares_saved_vs_none": 3499,
+          "ha_saved_per_km_traveled": 241.31
+        },
+        "sensor_assimilated_hybrid_mas": {
+          "burned_area_ha": 8,
+          "containment_time_min": 60,
+          "contained": true,
+          "unit_travel_km": 14.5,
+          "cells_suppressed": 8,
+          "hectares_saved_vs_none": 3499,
+          "ha_saved_per_km_traveled": 241.31
+        }
+      }
+    },
+    "intervention_step_18": {
+      "CAL01": {
+        "none": {
+          "burned_area_ha": 3519,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 0.0,
+          "cells_suppressed": 0,
+          "hectares_saved_vs_none": 0,
+          "ha_saved_per_km_traveled": 0.0
+        },
+        "greedy": {
+          "burned_area_ha": 2265,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 56.3,
+          "cells_suppressed": 435,
+          "hectares_saved_vs_none": 1254,
+          "ha_saved_per_km_traveled": 22.27
+        },
+        "optimised_mas_baseline": {
+          "burned_area_ha": 1465,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 77.79,
+          "cells_suppressed": 459,
+          "hectares_saved_vs_none": 2054,
+          "ha_saved_per_km_traveled": 26.4
+        },
+        "physics_only_mas": {
+          "burned_area_ha": 2414,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 65.79,
+          "cells_suppressed": 457,
+          "hectares_saved_vs_none": 1105,
+          "ha_saved_per_km_traveled": 16.8
+        },
+        "hybrid_physics_ml_mas": {
+          "burned_area_ha": 2528,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 53.17,
+          "cells_suppressed": 488,
+          "hectares_saved_vs_none": 991,
+          "ha_saved_per_km_traveled": 18.64
+        },
+        "sensor_assimilated_hybrid_mas": {
+          "burned_area_ha": 2879,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 53.57,
+          "cells_suppressed": 480,
+          "hectares_saved_vs_none": 640,
+          "ha_saved_per_km_traveled": 11.95
+        }
+      },
+      "BLIND01": {
+        "none": {
+          "burned_area_ha": 3468,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 0.0,
+          "cells_suppressed": 0,
+          "hectares_saved_vs_none": 0,
+          "ha_saved_per_km_traveled": 0.0
+        },
+        "greedy": {
+          "burned_area_ha": 2990,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 51.94,
+          "cells_suppressed": 453,
+          "hectares_saved_vs_none": 478,
+          "ha_saved_per_km_traveled": 9.2
+        },
+        "optimised_mas_baseline": {
+          "burned_area_ha": 2661,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 50.27,
+          "cells_suppressed": 505,
+          "hectares_saved_vs_none": 807,
+          "ha_saved_per_km_traveled": 16.05
+        },
+        "physics_only_mas": {
+          "burned_area_ha": 2565,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 51.09,
+          "cells_suppressed": 493,
+          "hectares_saved_vs_none": 903,
+          "ha_saved_per_km_traveled": 17.67
+        },
+        "hybrid_physics_ml_mas": {
+          "burned_area_ha": 2450,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 55.81,
+          "cells_suppressed": 487,
+          "hectares_saved_vs_none": 1018,
+          "ha_saved_per_km_traveled": 18.24
+        },
+        "sensor_assimilated_hybrid_mas": {
+          "burned_area_ha": 2222,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 64.44,
+          "cells_suppressed": 461,
+          "hectares_saved_vs_none": 1246,
+          "ha_saved_per_km_traveled": 19.34
+        }
+      },
+      "BLIND02": {
+        "none": {
+          "burned_area_ha": 3507,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 0.0,
+          "cells_suppressed": 0,
+          "hectares_saved_vs_none": 0,
+          "ha_saved_per_km_traveled": 0.0
+        },
+        "greedy": {
+          "burned_area_ha": 2977,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 51.78,
+          "cells_suppressed": 435,
+          "hectares_saved_vs_none": 530,
+          "ha_saved_per_km_traveled": 10.24
+        },
+        "optimised_mas_baseline": {
+          "burned_area_ha": 2468,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 62.2,
+          "cells_suppressed": 464,
+          "hectares_saved_vs_none": 1039,
+          "ha_saved_per_km_traveled": 16.7
+        },
+        "physics_only_mas": {
+          "burned_area_ha": 2789,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 54.66,
+          "cells_suppressed": 497,
+          "hectares_saved_vs_none": 718,
+          "ha_saved_per_km_traveled": 13.14
+        },
+        "hybrid_physics_ml_mas": {
+          "burned_area_ha": 2786,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 54.68,
+          "cells_suppressed": 490,
+          "hectares_saved_vs_none": 721,
+          "ha_saved_per_km_traveled": 13.19
+        },
+        "sensor_assimilated_hybrid_mas": {
+          "burned_area_ha": 2600,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 53.61,
+          "cells_suppressed": 499,
+          "hectares_saved_vs_none": 907,
+          "ha_saved_per_km_traveled": 16.92
+        }
+      }
+    }
+  }
+}

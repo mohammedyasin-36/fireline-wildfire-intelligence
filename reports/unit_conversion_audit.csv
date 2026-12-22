@@ -1,0 +1,5 @@
+dataset,column,raw_unit_counts,rows_converted,conversion_formula,raw_min,raw_max,converted_min,converted_max,sample_source_row_idx
+terrain.csv,elevation,m:4000|ft:186,186,elevation * 0.3048 -> meters,1482.14,7657.12,1482.14,2343.32,3|30|31|34|47
+weather.csv,wind_speed,km/h:815|m/s:756,815,wind_speed / 3.6 -> m/s,3.102,34.837,3.012,9.867,0|1|2|8|9
+thermal_packets.csv,thermal_value,fraction:32755|pct:27778,27778,thermal_value / 100.0 -> normalized fraction,-999.0,190.0,-999.0,1.9,0|3|6|10|12
+weather_packets.csv,wind_speed,km/h:2063|m/s:2024,2063,wind_speed / 3.6 -> m/s,-999.0,342.0,-999.0,95.0,5|7|8|12|13

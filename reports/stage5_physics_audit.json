@@ -1,0 +1,128 @@
+{
+  "generated_at_utc": "2026-12-22T07:47:08+00:00",
+  "stage": "Stage 5 Pre-Implementation Physics & Architecture Audit",
+  "backup_location": "backups\\pre_stage5_20261221_172913",
+  "baseline_sha256": {
+    "config.py": "4ac2c8f4b661edaf565893b3ca3e43246b15fe552bad0ded0651513aeac7eb11",
+    "core/sim.py": "5450b4a09163dbddcb7def81e8297bec87d2c2015f85060400dc787b812c58c7",
+    "core/blackout_pipeline.py": "49b736b7c3ce0e44050b76325663fca1e82554656c582765d1a6c04fd2a0e865",
+    "core/perception.py": "be325e25df5805ef7022d104ad4fbd8f9cc3970ba6f8e09cfc0e1b020afc8566",
+    "core/agents.py": "d121cc272f1539d76323407a85cb78717236b7722f34d27aa4f703bebe85909c",
+    "state_estimation/sensor_fusion.py": "20d87230a027e80bbb09cac44ee4d489b146936d53c7ff33f52c042091c39c36",
+    "state_estimation/reliability.py": "182c717366a9d3b6930a61b57614e64387f0f0e296ca85301109439c6c07f79a",
+    "state_estimation/state_estimator.py": "c394b4aee00894acd5199aafc0fd949007fab0bb4d1c9f4cacd9cb4e77b497a0",
+    "predictive/transition_model.py": "5800acf20bdc78147d42995789743b8aff95458a4ef1c33612af0898af6b1dfe",
+    "predictive/features.py": "1faef3683dbad1686148de39fd369d0cb4fe21a89f5f020344014d7bef83e787",
+    "predictive/engine.py": "8ef39b06a2cd7dc92162d3b46588e8b38ca2345127e7bf3e29cb1d01f9eb67cd",
+    "predictive/evaluate.py": "15696df5c622eb3b03af668460a53801cc03923f3a714d5455b1a746ab79fe27",
+    "predictive/integration.py": "051e4338468a1bff7516e60359e6642ccc499ec05b21243fc23b6fef6ab93727"
+  },
+  "simulation_contract": {
+    "grid_rows": 64,
+    "grid_cols": 64,
+    "total_cells": 4096,
+    "cell_size_m": 100.0,
+    "cell_area_ha": 1.0,
+    "dt_minutes": 10.0,
+    "initial_ignition_cell_official": "C2015",
+    "initial_ignition_rc": [
+      31,
+      31
+    ],
+    "n_official_firefighting_units": 6,
+    "terrain_summary": {
+      "elev_min_m": 1482.14,
+      "elev_max_m": 2343.32,
+      "slope_max_deg": 34.22,
+      "burnable_cells": 3890,
+      "non_burnable_rock_cells": 206,
+      "fuel_range": [
+        0.1,
+        1.0
+      ],
+      "moisture_range": [
+        0.08,
+        0.4
+      ]
+    }
+  },
+  "existing_physics_engines": {
+    "engine_1_interactive_sim": {
+      "module": "core/sim.py",
+      "classes_and_functions": [
+        "FireSimulator",
+        "compute_terrain_wind_field",
+        "run_ember_analysis"
+      ],
+      "scientific_status": "Heuristic/semi-empirical simulation approximation (Rothermel slope/wind multipliers + Albini-inspired gamma ember spotting).",
+      "wind_convention": "Mathematical angle: 0 deg = East (+dc), 90 deg = North (-dr); base_dr = -sin(rad), base_dc = cos(rad). Supports Venturi ridge speedup, contour channeling, and daytime anabatic upslope lift.",
+      "equations": {
+        "base_spread": "p_base = 0.23 * temp_factor * hum_factor * fuel * (1 - 0.85 * clip(moisture + 0.72 * water_retardant, 0, 0.98))",
+        "slope_multiplier": "p_slope = exp(2.3 * arctan((elev_dst - elev_src) / (100 * dist_f)))",
+        "wind_multiplier": "p_wind = exp(0.055 * wind_spd) * exp(0.115 * wind_spd * (cos_theta - 1.0))",
+        "pairwise_prob": "p_cell = clip(p_base[dst] * p_slope * p_wind / dist_f, 0, 0.95)",
+        "spotting": "Enabled for wind >= 4.5 m/s; gamma(2.2, 0.32 * local_spd / 3.0) distance in [1.5, 9.0] cells, p_spot <= 0.22 * receptivity",
+        "burnout": "burn_intensity decays by 0.24 / clip(fuel + 0.35, 0.4, 1.35) per 10-min step (~3-5 ticks)",
+        "byram_intensity_proxy": "I = burn_intensity * fuel * (1 - 0.65*moisture) * (450 + 380*local_wind_ms) kW/m (heuristic proxy)"
+      },
+      "verified_capabilities": [
+        "Handles arbitrary dynamic ignition, firebreak cut (state=4), water drop cooling (state -> unburned when cooled) & retardant persistence",
+        "Models ambient temperature (temp_c) and humidity_pct effects explicitly",
+        "Avoids crossing rock/water zero-fuel cells"
+      ],
+      "known_limitations": [
+        "Heuristic physical constants (0.23, 2.3, 0.055, 0.115) are not fitted to empirical wildfire spread experiments",
+        "Uses mathematical wind-toward angle (0=East), which differs from THE BLACKOUT weather_packets wind_from_deg convention"
+      ]
+    },
+    "engine_2_blackout_ca": {
+      "module": "core/blackout_pipeline.py",
+      "functions": [
+        "train_transition_model",
+        "reconstruct_causal_wind",
+        "_precompute_neighbor_probs",
+        "run_scenario_checkpoint",
+        "run_six_unit_containment_benchmark"
+      ],
+      "scientific_status": "Data-fitted logistic neighbor transition Cellular Automaton + Monte Carlo ensemble (36 particles) trained on official historical_transitions.csv (12,000 dedup pairs, 120 scenarios) and calibrated on CAL01 fit cutoffs [18, 30, 42] ONLY.",
+      "wind_convention": "Meteorological FROM angle (wind_from_deg): verified projection w_dc = -sin(rad), w_dr = -cos(rad); w_proj = speed_ms * ((dr*w_dr + dc*w_dc)/(dist/100)).",
+      "fitted_logistic_transition_model": {
+        "intercept": -1.18633,
+        "coefficients": {
+          "fuel_density": 3.06548,
+          "moisture": -4.92027,
+          "slope_deg": 0.04524,
+          "wind_toward_target_ms": 0.12153,
+          "distance_m": -0.00882
+        },
+        "cv_performance_groupkfold5": {},
+        "stage4b_model_id": "stage4_transition:logistic_regression:uncalibrated"
+      },
+      "ca_parameters": {
+        "burn_life_ticks": 7,
+        "burn_life_jitter": "choice([-1, 0, 0, 1])",
+        "spread_prob_scale": 0.88,
+        "particle_spread_jitter": "clip(N(1.0, 0.08), 0.80, 1.22)",
+        "tuning_provenance": "CAL01 fit_cutoffs=[18, 30, 42] ONLY; [54, 66] strictly excluded.",
+        "bayesian_assimilation_in_legacy": "Post-hoc tempered Gaussian LLR adjustment applied at cutoff posterior (w_lik = 0.34 if prior_aff>0.01 else 0.14)."
+      },
+      "verified_capabilities": [
+        "Strict causal packet filtering: available_step <= cutoff_step AND event_step <= cutoff_step",
+        "Distinguishes upwind/crosswind/downwind seamlessly via signed w_proj",
+        "Captures upslope vs downslope via signed arctan((elev_dst - elev_src)/dist) in degrees",
+        "Preserves rock burnability invariant and future monotonicity (new6 >= new3, new_k <= 1 - affected)",
+        "Integrates 6 official firefighting units U1..U6 via linear_sum_assignment"
+      ],
+      "missing_or_incomplete_mechanisms": [
+        "Legacy _precompute_neighbor_probs omits ambient temp_c and humidity_pct because historical_transitions.csv has only 5 features",
+        "run_scenario_checkpoint always evolves from fixed single ignition (C2015); cannot simulate arbitrary mid-fire states, multi-ignition, pre-burned scars, or active suppression barriers directly",
+        "Legacy Bayesian assimilation occurs AFTER forward MC steps 0..cutoff+6 finish, so newly observed flank ignitions do not feed forward dynamically into 30m/60m propagation particles",
+        "No explicit uncertainty-weighted coupling between Stage 3 reliability, Stage 4 calibrated ML forecasts, and Stage 5 physical propagation without double-counting sensors"
+      ]
+    }
+  },
+  "duplicated_functionality_and_integration_plan": {
+    "duplication_identified": "Both core/sim.py and core/blackout_pipeline.py implement vectorized 8-neighbor Moore CA spread and wind projection with slightly different wind conventions (math 0=E vs meteorological wind_from_deg). Core modules are preserved untouched to avoid breaking tests.",
+    "stage5_design_decision": "Implement simulation/hybrid_engine.py wrapping core/blackout_pipeline CA operators + Stage 3 HiddenStateEstimator/reliability + Stage 4 PredictiveEngine with an explicit WindConvention adapter and four unified selectable modes: Mode A (physics_only), Mode B (ml_only), Mode C (hybrid_physics_ml), Mode D (sensor_assimilated_hybrid)."
+  }
+}

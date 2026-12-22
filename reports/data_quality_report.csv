@@ -1,0 +1,11 @@
+data_source,total_rows,duplicate_rows,missing_values,invalid_values,unit_conversions,rejected_observations,valid_observations
+core_reference/terrain.csv,4186,90,130,71,186,71,4096
+core_reference/weather.csv,1571,35,75,0,794,75,1461
+core_reference/historical_transitions.csv,12120,120,300,0,0,0,12000
+thermal_packets.csv,60533,1354,1923,3089,27162,5012,54167
+weather_packets.csv,4087,171,685,572,1972,661,3255
+core_reference/resources.csv,6,0,0,0,0,0,6
+scenario_catalog.csv,3,0,0,0,0,0,3
+sensor_sources.csv,4,0,0,0,0,0,4
+checkpoints.csv,15,0,0,0,0,0,15
+calibration_truth.csv,20480,0,0,0,0,0,20480

@@ -1,0 +1,43 @@
+# FIRELINE & THE BLACKOUT — Frozen Platform Configuration (Stage 11)
+project:
+  name: "FIRELINE — Autonomous Wildfire Simulation & Containment Intelligence"
+  mission: "OOTY HACKS 2026 — PS1 & 12th-Hour Bonus Mission THE BLACKOUT"
+  offline_first: true
+  gpu_required: false
+
+grid:
+  rows: 64
+  cols: 64
+  cell_size_m: 100.0
+  cell_area_ha: 1.0
+  dt_minutes: 10.0
+  initial_ignition_cell: "C2015"
+  initial_ignition_rc: [31, 31]
+
+resources:
+  source: "data/blackout/core_reference/resources.csv"
+  unit_count: 6
+  constraints_immutable: true
+
+blackout:
+  fit_scenario: "CAL01"
+  fit_cutoffs: [18, 30, 42]
+  holdout_cutoffs: [54, 66]
+  blind_scenarios: ["BLIND01", "BLIND02"]
+  all_checkpoints: [18, 30, 42, 54, 66]
+  strict_causality: "available_step <= cutoff_step AND event_step <= cutoff_step"
+
+optimisation:
+  objective: "J = w1*A + w2*T + w3*R + w4*D"
+  balanced_default_weights:
+    w1_area: 1.0
+    w2_time: 0.25
+    w3_resource: 0.50
+    w4_distance: 4.0
+
+runtime:
+  verified_python: "3.12.10"
+  verified_scikit_learn: "1.9.0"
+  database: "data/fireline.db"
+  server_host: "127.0.0.1"
+  server_port: 8000

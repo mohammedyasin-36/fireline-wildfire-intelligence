@@ -1,0 +1,51 @@
+{
+  "causal_invariance_checks": {
+    "test_cutoff_step": 30,
+    "wind_invariant_to_future_corruption": true,
+    "predictions_invariant_to_future_corruption": true,
+    "delayed_packet_blocked_before_available_step": true,
+    "delayed_packet_eligible_at_available_step": true
+  },
+  "blind_truth_isolation": {
+    "calibration_truth_scenarios": [
+      "CAL01"
+    ],
+    "blind_scenarios_present_in_truth": [],
+    "blind_truth_accessed_for_tuning_or_training": false
+  },
+  "intra_cal01_calibration_leakage_audit": {
+    "status": "REMEDIATED_STRICT_HOLDOUT",
+    "calibrate_sensor_likelihood_fit_cutoffs": [
+      18,
+      30,
+      42
+    ],
+    "tune_burn_life_and_scale_fit_cutoffs": [
+      18,
+      30,
+      42
+    ],
+    "strict_holdout_cutoffs": [
+      54,
+      66
+    ],
+    "holdout_separation_implemented": true,
+    "details": "Both calibrate_sensor_likelihood() and _tune_burn_life_and_scale() fit strictly on CAL01 cutoffs [18, 30, 42]. Checkpoints [54, 66] are strictly held out and scored separately."
+  },
+  "historical_transitions_duplicate_audit": {
+    "status": "REMEDIATED_DEDUP_GROUP_CV",
+    "raw_rows": 12120,
+    "exact_duplicate_rows": 120,
+    "unique_rows": 12000,
+    "train_transition_model_deduplicates": true,
+    "cv_method": "GroupKFold(n_splits=5, group=scenario_id)",
+    "details": "train_transition_model() deduplicates the 120 exact duplicates (12,000 unique rows), compares raw vs deduplicated under GroupKFold(scenario_id), and fits the model on deduplicated rows."
+  },
+  "thermal_upper_threshold_discrepancy": {
+    "status": "REMEDIATED_STRICT_0_1_BOUND",
+    "current_code_threshold": 1.0,
+    "expected_normalized_upper_bound": 1.0,
+    "official_rows_in_1_0_to_1_2": 0,
+    "details": "clean_thermal_packets() enforces strict [0.0, 1.0] normalized bounds (values > 1.0 rejected)."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "grid_shape": [
+    64,
+    64
+  ],
+  "cell_size_m": 100.0,
+  "data_origin": "OFFICIAL_PS1_TERRAIN",
+  "spatial_nan_fixes": {
+    "elevation": 0,
+    "slope": 0,
+    "aspect_sin": 0,
+    "aspect_cos": 0,
+    "fuel": 0,
+    "moisture": 0,
+    "roads": 0,
+    "water": 0,
+    "asset_value": 0,
+    "dist_to_road": 0,
+    "fuel_dryness": 0
+  },
+  "tabular_source": "REAL_WEATHER + SYNTHETIC_LABELS",
+  "tabular_rows_before": 3015,
+  "tabular_rows_after": 3015,
+  "duplicates_removed": 0,
+  "missing_values_imputed": 0,
+  "schema_harmonization": {
+    "timestamp": "timestamp",
+    "elevation": "elevation",
+    "slope": "slope",
+    "fuel_load": "fuel_load",
+    "moisture": "moisture",
+    "dist_to_road": "dist_to_road",
+    "temp_c": "temp_c",
+    "humidity_pct": "humidity_pct",
+    "wind_speed_ms": "wind_speed_ms"
+  },
+  "columns": [
+    "timestamp",
+    "elevation",
+    "slope",
+    "aspect_sin",
+    "aspect_cos",
+    "fuel_load",
+    "moisture",
+    "dist_to_road",
+    "temp_c",
+    "humidity_pct",
+    "wind_speed_ms",
+    "fire_occurred"
+  ]
+}

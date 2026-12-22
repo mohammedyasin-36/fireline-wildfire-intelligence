@@ -1,0 +1,3040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIRELINE — Wildfire Intelligence &amp; Response System</title>
+<style>
+  :root {
+    --bg: #080D12;
+    --header: #0D141C;
+    --sidebar: #0D141C;
+    --panel: #111B25;
+    --panel-dark: #080D12;
+    --elevated: #162330;
+    --border: #263545;
+    --border-strong: rgba(0, 200, 255, 0.42);
+    --text: #F5F7FA;
+    --text-sec: #9AA9B8;
+    --muted: #6F8092;
+    --blue: #0066FF;
+    --blue-hover: #0052CC;
+    --cyan: #00A6FF;
+    --aqua: #00C8FF;
+    --teal: #00D9A6;
+    --green: #00E664;
+    --bright-green: #7CFC44;
+    --gray-btn: #1B2734;
+    --gray-hover: #243547;
+    --yellow: #FFB020;
+    --yellow-hover: #E59A12;
+    --red: #FF3B4D;
+    --red-hover: #DC2638;
+    --amber: #FFB020;
+    --brand-grad: linear-gradient(90deg, #0066FF, #00A6FF, #00C8FF, #00D9A6, #00E664, #7CFC44);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+  body { display: flex; flex-direction: column; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #070B12; }
+  ::-webkit-scrollbar-thumb { background: rgba(167,178,194,0.22); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(0,200,255,0.45); }
+
+  /* Command header bar */
+  header {
+    position: relative;
+    height: 46px; min-height: 46px;
+    background: var(--header);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 0 16px; font-size: 11px; color: var(--text-sec);
+    user-select: none;
+  }
+  header::after {
+    content: '';
+    position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+    background: var(--brand-grad);
+    opacity: 0.72;
+    pointer-events: none;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-mark {
+    width: 24px; height: 24px; border-radius: 5px; flex-shrink: 0;
+    background: var(--brand-grad);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand-mark svg { width: 14px; height: 14px; display: block; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+  .brand-title { font-size: 12.5px; font-weight: 800; letter-spacing: 1.4px; color: #FFFFFF; }
+  .brand-sub { font-size: 9.5px; color: var(--muted); letter-spacing: 0.25px; white-space: nowrap; }
+  .mode-tabs { display: flex; background: var(--panel-dark); border: 1px solid var(--border); border-radius: 7px; padding: 2px; gap: 2px; }
+  .mode-tab {
+    background: transparent; border: none; color: var(--text-sec); font-size: 11px; font-weight: 600;
+    padding: 6px 12px; border-radius: 5px; cursor: pointer; transition: background 0.16s, color 0.16s;
+    white-space: nowrap;
+  }
+  .mode-tab.active { background: var(--blue); color: #FFFFFF; }
+  .mode-tab:hover:not(.active) { color: #FFFFFF; background: var(--elevated); }
+  .header-right { display: flex; align-items: center; gap: 8px; font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; flex-shrink: 0; }
+  .origin-tag { font-size: 9.5px; color: var(--text-sec); background: var(--panel); padding: 3px 7px; border-radius: 4px; border: 1px solid var(--border); }
+  .clock { font-size: 11px; color: var(--cyan); font-weight: 600; letter-spacing: 0.5px; font-variant-numeric: tabular-nums; }
+
+  /* Concise engineering overview header inside Operations Console */
+  .hero-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px; padding: 12px; margin-bottom: 10px;
+  }
+  .hero-title { font-size: 13.5px; font-weight: 700; line-height: 1.25; color: #FFFFFF; margin-bottom: 5px; }
+  .hero-copy { font-size: 10.8px; color: var(--text-sec); line-height: 1.48; margin-bottom: 9px; }
+  .hero-actions { display: flex; gap: 6px; }
+  .btn-grad {
+    background: var(--blue); color: #FFFFFF; font-weight: 600; font-size: 11px;
+    border: none; border-radius: 4px; padding: 7px 10px; cursor: pointer; width: 100%;
+  }
+  .btn-grad:hover { background: var(--blue-hover); }
+  .btn-outline {
+    background: transparent; color: #E2E8F0; font-weight: 700; font-size: 10.2px;
+    border: 1px solid var(--border); border-radius: 5px; padding: 8px 8px; cursor: pointer;
+  }
+  .btn-outline:hover { background: var(--elevated); border-color: var(--border-strong); }
+
+  /* Main split layout (~65% 3D map, ~35% sidebar) */
+  .main { display: flex; flex: 1; min-height: 0; overflow: hidden; }
+
+  /* Left 3D viewport */
+  .viewport {
+    position: relative; flex: 1 1 65%; min-width: 0;
+    background: #05070B;
+    overflow: hidden;
+  }
+  #glCanvas, #fallbackCanvas {
+    width: 100%; height: 100%; display: block;
+    cursor: grab;
+  }
+  #glCanvas:active { cursor: grabbing; }
+  #glCanvas.picking { cursor: crosshair; }
+
+  /* Floating map controls matching screenshot */
+  .map-btn-tl {
+    position: absolute; top: 12px; left: 12px; z-index: 5;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .map-chip {
+    background: rgba(255,255,255,0.92); color: #1f2937; border: none;
+    border-radius: 6px; padding: 6px 9px; font-size: 11px; font-weight: 700;
+    cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.45);
+    display: flex; align-items: center; gap: 5px;
+  }
+  .map-chip:hover { background: #fff; }
+  .map-chip.dark { background: rgba(20,22,26,0.85); color: #f3f4f6; border: 1px solid rgba(255,255,255,0.16); backdrop-filter: blur(4px); }
+
+  .map-btn-tr {
+    position: absolute; top: 12px; right: 12px; z-index: 5;
+    display: flex; gap: 6px; align-items: center;
+  }
+  .icon-btn {
+    width: 30px; height: 30px; border-radius: 50%; border: none;
+    background: rgba(255,255,255,0.92); color: #1f2937; font-size: 14px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    transition: transform 0.1s, background 0.15s;
+  }
+  .icon-btn:hover { background: #fff; transform: scale(1.06); }
+
+  .map-btn-br {
+    position: absolute; bottom: 12px; right: 12px; z-index: 5;
+    display: flex; gap: 6px;
+  }
+  .fs-btn {
+    width: 28px; height: 28px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(18,20,24,0.8); color: #f3f4f6; font-size: 13px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .fs-btn:hover { background: rgba(45,48,56,0.95); }
+
+  .attribution {
+    position: absolute; bottom: 10px; left: 12px; z-index: 5;
+    display: flex; flex-direction: column; gap: 4px; pointer-events: none;
+  }
+  .attrib-line {
+    font-size: 10px; color: rgba(240,244,248,0.85);
+    text-shadow: 0 1px 4px rgba(0,0,0,0.95);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .engine-mark {
+    font-weight: 800; letter-spacing: 0.9px; font-size: 11px; color: #fff;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .engine-badge {
+    display: inline-block; width: 14px; height: 14px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #60a5fa, #1d4ed8 65%, #0f172a);
+    border: 1px solid rgba(255,255,255,0.7);
+  }
+  .ramp-bar {
+    display: flex; align-items: center; gap: 6px; font-size: 9.5px; color: #e5e7eb;
+    background: rgba(12,14,18,0.72); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 4px; padding: 3px 7px; width: fit-content; backdrop-filter: blur(4px);
+  }
+  .ramp-grad-ember { width: 64px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #991b1b, #ef4444, #f97316, #fde047); }
+  .ramp-grad-wind { width: 64px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #22c55e, #f59e0b, #ef4444); }
+
+  /* Active status toast on map */
+  .map-toast {
+    position: absolute; top: 52px; left: 50%; transform: translateX(-50%); z-index: 6;
+    background: rgba(17,24,39,0.92); color: #f8fafc; border: 1px solid #3b82f6;
+    border-radius: 20px; padding: 5px 14px; font-size: 11.5px; font-weight: 600;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.5); display: none; pointer-events: none;
+  }
+
+  /* Hover tooltip */
+  .hover-tip {
+    position: absolute; z-index: 8; pointer-events: none; display: none;
+    background: rgba(14,16,20,0.92); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 5px; padding: 6px 9px; font-size: 10.5px; line-height: 1.45;
+    color: #f3f4f6; font-family: ui-monospace, Consolas, monospace;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.6); min-width: 155px;
+  }
+
+  /* Right sidebar matching screenshot */
+  .sidebar {
+    flex: 0 0 420px; width: 420px; max-width: 44vw;
+    background: var(--sidebar);
+    border-left: 1px solid #2e3036;
+    display: flex; flex-direction: column;
+    overflow-y: auto;
+  }
+  .sb-section {
+    padding: 16px 16px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sb-title {
+    font-size: 15px; font-weight: 600; color: #f3f4f6; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .sb-label { font-size: 12px; color: #e5e7eb; margin-bottom: 5px; display: block; font-weight: 500; }
+
+  .control-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+    align-items: end;
+  }
+  input[type="date"] {
+    width: 100%; background: #f3f4f6; color: #111827;
+    border: none; border-radius: 4px; padding: 7px 9px;
+    font-size: 12px; font-weight: 500; outline: none;
+  }
+  input[type="date"]:focus { box-shadow: 0 0 0 2px var(--blue); }
+
+  .btn {
+    border: none; border-radius: 4px; padding: 8px 10px;
+    font-size: 12px; font-weight: 600; color: #fff; cursor: pointer;
+    transition: background 0.14s, transform 0.06s;
+    text-align: center;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-blue { background: var(--blue); }
+  .btn-blue:hover { background: var(--blue-hover); }
+  .btn-gray { background: var(--gray-btn); }
+  .btn-gray:hover { background: var(--gray-hover); }
+  .btn-yellow { background: var(--yellow); color: #111827; font-weight: 700; }
+  .btn-yellow:hover { background: var(--yellow-hover); }
+  .btn-red { background: var(--red); }
+  .btn-red:hover { background: var(--red-hover); }
+  .btn-sm { padding: 5px 10px; font-size: 11px; border-radius: 4px; }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  .status-row {
+    margin-top: 10px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; color: var(--muted);
+  }
+  .pill-status { color: #93c5fd; font-weight: 600; }
+
+  /* Subtle collapsible physics params inside Ember panel */
+  details.params-box {
+    margin-top: 10px; background: #191a1d; border: 1px solid #2e3036;
+    border-radius: 5px; padding: 6px 10px;
+  }
+  details.params-box summary {
+    font-size: 11px; font-weight: 600; color: #9ca3af; cursor: pointer;
+    list-style: none; display: flex; justify-content: space-between; align-items: center;
+  }
+  details.params-box summary::after { content: '▾'; font-size: 11px; }
+  details.params-box[open] summary::after { content: '▴'; }
+  .params-inner { margin-top: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+  .slider-row { font-size: 11px; }
+  .slider-row label { display: flex; justify-content: space-between; color: #cbd5e1; margin-bottom: 2px; }
+  input[type="range"] { width: 100%; accent-color: var(--blue); height: 4px; }
+
+  /* Outputs table matching screenshot exactly */
+  .outputs-section { flex: 1; padding: 14px 16px 18px; display: flex; flex-direction: column; min-height: 220px; }
+  .outputs-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .outputs-table thead th {
+    color: #f3f4f6; font-weight: 600; font-size: 11.5px;
+    text-align: center; padding: 6px 4px 10px; border-bottom: 1px solid #35373e;
+  }
+  .outputs-table thead th:first-child { text-align: left; }
+  .outputs-table tbody tr.run-row td {
+    padding: 9px 4px; text-align: center; vertical-align: middle;
+    border-bottom: 1px solid #2c2e34;
+  }
+  .outputs-table tbody tr.run-row td.fire-name {
+    text-align: left; font-weight: 500; color: #e5e7eb;
+    max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: 11px;
+  }
+  .outputs-table tbody tr.run-row:hover { background: rgba(255,255,255,0.03); }
+  .processing-txt { color: #f59e0b; font-style: italic; font-weight: 600; font-size: 11px; }
+
+  /* Expanded overlay checklist accordion matching screenshot */
+  .overlay-row td {
+    background: #1a1b1e;
+    padding: 8px 10px 10px !important;
+    border-bottom: 1px solid #34373e;
+  }
+  .overlay-list { display: flex; flex-direction: column; gap: 6px; }
+  .overlay-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 10.8px; color: #d1d5db; cursor: pointer;
+    font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    user-select: none;
+  }
+  .overlay-item input[type="checkbox"] {
+    width: 13px; height: 13px; accent-color: var(--blue); cursor: pointer;
+  }
+  .ov-swatch { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+  .ov-label { flex: 1; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* Live Containment mode panel */
+  .card { background: #191a1d; border: 1px solid #2e3036; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; }
+  .card h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: #9ca3af; margin-bottom: 8px; }
+  .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .kpi { background: #222429; padding: 7px 9px; border-radius: 4px; border: 1px solid #30333b; }
+  .kpi .lbl { font-size: 9.5px; color: #9ca3af; text-transform: uppercase; }
+  .kpi .val { font-size: 15px; font-weight: 700; margin-top: 2px; }
+  select, input[type="text"], input[type="file"] {
+    background: #23252a; color: #f3f4f6; border: 1px solid #3c4048;
+    border-radius: 4px; padding: 6px 8px; font-size: 11.5px; width: 100%;
+  }
+  .btn-row { display: flex; gap: 6px; align-items: center; }
+  .bench-table { width: 100%; border-collapse: collapse; font-size: 10.5px; margin-top: 6px; }
+  .bench-table th, .bench-table td { padding: 4px 3px; border-bottom: 1px solid #2e3036; text-align: left; }
+  .bench-table th { color: #9ca3af; }
+  .small-note { font-size: 10.5px; color: #9ca3af; line-height: 1.4; }
+
+  /* Metrics Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(0,0,0,0.68); backdrop-filter: blur(3px);
+    display: none; align-items: center; justify-content: center; padding: 18px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #1f2024; border: 1px solid #3c4048; border-radius: 8px;
+    width: 100%; max-width: 560px; box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+    overflow: hidden;
+  }
+  .modal-header {
+    padding: 12px 16px; background: #16171a; border-bottom: 1px solid #2e3036;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .modal-header h2 { font-size: 14px; font-weight: 700; color: #f3f4f6; }
+  .modal-close { background: transparent; border: none; color: #9ca3af; font-size: 20px; cursor: pointer; }
+  .modal-close:hover { color: #fff; }
+  .modal-body { padding: 14px 16px 16px; }
+  .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .m-tile { background: #18191c; border: 1px solid #2e3036; border-radius: 5px; padding: 8px 10px; }
+  .m-tile .k { font-size: 10px; color: #9ca3af; }
+  .m-tile .v { font-size: 16px; font-weight: 700; color: #f8fafc; margin-top: 2px; }
+  .diff-badge {
+    display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 10.5px; font-weight: 700;
+  }
+  .diff-Extreme { background: #7f1d1d; color: #fca5a5; }
+  .diff-High { background: #78350f; color: #fcd34d; }
+  .diff-Moderate { background: #14532d; color: #86efac; }
+  .chart-box { background: #151619; border: 1px solid #2c2e35; border-radius: 6px; padding: 10px; }
+
+  /* Help popover */
+  .help-pop {
+    position: absolute; top: 48px; right: 12px; z-index: 10; display: none;
+    background: rgba(20,22,26,0.95); border: 1px solid #3c4048; border-radius: 6px;
+    padding: 10px 12px; font-size: 11px; line-height: 1.55; color: #e5e7eb; width: 230px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.65);
+  }
+  .help-pop.open { display: block; }
+
+  .sub-tabs { display: flex; gap: 4px; margin-bottom: 10px; background: #141518; padding: 3px; border-radius: 5px; border: 1px solid #2b2d33; }
+  .sub-tab {
+    flex: 1; border: none; background: transparent; color: #9ca3af; font-size: 10px; font-weight: 700;
+    padding: 5px 4px; border-radius: 4px; cursor: pointer; text-align: center;
+  }
+  .sub-tab.active { background: var(--blue); color: #fff; }
+  .kpi .val { font-variant-numeric: tabular-nums; }
+
+  /* Left icon navigation rail */
+  .nav-rail {
+    width: 50px; min-width: 50px;
+    background: var(--header);
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 10px 0; gap: 6px; z-index: 4;
+  }
+  .rail-btn {
+    position: relative; width: 36px; height: 36px; border-radius: 6px;
+    border: 1px solid transparent; background: transparent;
+    color: var(--text-sec); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.14s, color 0.14s, border-color 0.14s;
+  }
+  .rail-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .rail-btn:hover { background: var(--elevated); color: var(--text); }
+  .rail-btn.active { background: rgba(0, 102, 255, 0.18); border-color: rgba(0, 166, 255, 0.45); color: #FFFFFF; }
+  .rail-btn.active::before {
+    content: ''; position: absolute; left: -7px; top: 8px; bottom: 8px; width: 3px;
+    border-radius: 0 3px 3px 0; background: var(--brand-grad);
+  }
+  .rail-sep { width: 22px; height: 1px; background: var(--border); margin: 4px 0; }
+  .sec-tag {
+    font-size: 9.5px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase;
+    color: var(--text-sec); margin: 12px 0 6px;
+  }
+  .btn-del-ghost {
+    background: transparent; color: #F87171; border: 1px solid rgba(255, 59, 77, 0.35);
+    padding: 4px 8px; font-size: 10.5px; border-radius: 4px; font-weight: 600; cursor: pointer;
+  }
+  .btn-del-ghost:hover { background: rgba(255, 59, 77, 0.16); border-color: var(--red); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+  @media (max-width: 1180px) {
+    .brand-sub { display: none; }
+  }
+  @media (max-width: 980px) {
+    .main { flex-direction: column; }
+    .nav-rail { width: 100%; min-width: 0; height: 46px; flex-direction: row; justify-content: center; border-right: none; border-bottom: 1px solid var(--border); padding: 0 8px; }
+    .rail-btn.active::before { display: none; }
+    .rail-sep { width: 1px; height: 22px; margin: 0 4px; }
+    .viewport { flex: 0 0 52vh; }
+    .sidebar { width: 100%; max-width: 100%; flex: 1; border-left: none; border-top: 1px solid var(--border); }
+    .mode-tab { padding: 5px 8px; font-size: 10px; }
+    .origin-tag { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#05070B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2L4 7v10l8 5 8-5V7l-8-5z"/>
+        <path d="M12 8v8M8.5 12h7"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <span class="brand-title">FIRELINE</span>
+      <span class="brand-sub">Wildfire Intelligence &amp; Response System</span>
+    </div>
+  </div>
+  <div class="mode-tabs" role="tablist" aria-label="Workspace Views">
+    <button class="mode-tab active" id="tabEmber" onclick="switchMode('ember')">Ember Spread Model</button>
+    <button class="mode-tab" id="tabLive" onclick="switchMode('live')">Live Containment</button>
+    <button class="mode-tab" id="tabBlackout" onclick="switchMode('blackout')">THE BLACKOUT</button>
+    <button class="mode-tab" id="tabMission" onclick="switchMode('mission')">Operations Console</button>
+  </div>
+  <div class="header-right">
+    <span class="origin-tag" id="dataOriginBadge">DEM: LOADING</span>
+    <span class="clock" id="liveClock">00:00:00</span>
+  </div>
+</header>
+
+<div class="main">
+  <!-- LEFT ICON NAVIGATION RAIL -->
+  <nav class="nav-rail" aria-label="Primary sections">
+    <button class="rail-btn active" id="railEmber" onclick="switchMode('ember')" title="Ember Spread Model" aria-label="Ember Spread Model">
+      <svg viewBox="0 0 24 24"><path d="M12 3c2 3 5 5.5 5 10a5 5 0 1 1-10 0c0-2 1-4 2-5.5 0 2 1.2 3 2.2 2.5C12.2 9 12 6 12 3z"/></svg>
+    </button>
+    <button class="rail-btn" id="railLive" onclick="switchMode('live')" title="Live Containment Simulation" aria-label="Live Containment Simulation">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></svg>
+    </button>
+    <div class="rail-sep"></div>
+    <button class="rail-btn" id="railBlackout" onclick="switchMode('blackout')" title="THE BLACKOUT Sensor Fusion &amp; Forecasts" aria-label="THE BLACKOUT">
+      <svg viewBox="0 0 24 24"><path d="M4 14l4-4 4 4 4-6 4 6"/><path d="M3 19h18"/></svg>
+    </button>
+    <button class="rail-btn" id="railMission" onclick="switchMode('mission')" title="Operations Console (Resources &amp; Comparisons)" aria-label="Operations Console">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    </button>
+  </nav>
+
+  <!-- LEFT 3D TERRAIN VIEWPORT -->
+  <div class="viewport" id="viewportWrap">
+    <canvas id="glCanvas"></canvas>
+    <canvas id="fallbackCanvas" style="display:none;"></canvas>
+
+    <div class="map-btn-tl">
+      <button class="map-chip dark" id="basemapBtn" onclick="cycleBasemap()" title="Switch Terrain Texture">
+        Layer: <span id="basemapLbl">Satellite</span>
+      </button>
+    </div>
+
+    <div class="map-btn-tr">
+      <button class="icon-btn" title="Jump to Active Hotspot" onclick="focusHotspot()">⌕</button>
+      <button class="icon-btn" title="Reset 3D View" onclick="resetCamera()">⌂</button>
+      <button class="icon-btn" title="Controls Help" onclick="toggleHelp()">?</button>
+    </div>
+
+    <div class="help-pop" id="helpPop">
+      <b>3D Navigation</b><br>
+      • <b>Left-drag</b>: Orbit terrain<br>
+      • <b>Right-drag / Shift+drag</b>: Pan<br>
+      • <b>Scroll wheel</b>: Zoom in/out<br>
+      • <b>Shift+Click</b> (Ember mode): Pin custom hotspot<br>
+      • <b>Click</b> (Live mode): Apply tool (Firebreak / Water / Ignite)<br>
+      • <b>⌂</b>: Reset angled vista
+    </div>
+
+    <div class="map-toast" id="mapToast"></div>
+    <div class="hover-tip" id="hoverTip"></div>
+
+    <div class="attribution">
+      <div class="ramp-bar" aria-label="Map Legend">
+        <span style="width:7px;height:7px;border-radius:50%;background:#FFB020;display:inline-block;"></span><span>Active Burning</span>
+        <span style="margin-left:5px;">Ember Spread</span><span class="ramp-grad-ember"></span>
+        <span style="margin-left:5px;width:9px;height:2px;background:#fde047;display:inline-block;"></span><span>Perimeter</span>
+        <span style="margin-left:5px;">Wind (60m)</span><span class="ramp-grad-wind"></span>
+      </div>
+      <div class="attrib-line">
+        <span class="engine-mark"><span class="engine-badge"></span>FIRELINE 3D</span>
+        <span id="engineOriginLine">Engine A (Interactive) • 64×64 DEM • 100m/cell • Semi-Empirical Wind &amp; Ember Proxy (Unvalidated Physics)</span>
+      </div>
+    </div>
+
+    <div class="map-btn-br">
+      <button class="fs-btn" title="Toggle Fullscreen" onclick="toggleFullscreen()">⛶</button>
+    </div>
+  </div>
+
+  <!-- RIGHT DARK CHARCOAL SIDEBAR -->
+  <div class="sidebar">
+    <!-- EMBER SPREAD MODEL MODE (mirrors screenshot exactly) -->
+    <div id="emberPanel" style="display:flex; flex-direction:column; flex:1;">
+      <div class="sb-section">
+        <div class="sb-title" style="margin-bottom:4px;">
+          <span>Ember Spread Model</span>
+          <span id="hotspotBadge" style="font-size:10.5px;color:#FFB020;font-weight:600;"></span>
+        </div>
+        <div class="small-note" style="margin-bottom:8px;font-size:9.5px;color:#9AA9B8;">Engine A: Interactive Semi-Empirical Simulator (official PS1 terrain.csv DEM)</div>
+
+        <div class="sec-tag" style="margin-top:4px;">1. Simulation Configuration</div>
+        <div class="control-grid" style="grid-template-columns:1fr;">
+          <div>
+            <label class="sb-label" for="startDate">Simulation Date</label>
+            <input type="date" id="startDate" value="2026-12-20">
+          </div>
+        </div>
+        <div class="status-row" style="margin-top:6px;">
+          <span id="areaStatus">Viewing Area: Full 6.4×6.4 km</span>
+        </div>
+
+        <div class="sec-tag">2. Simulation Actions</div>
+        <div class="control-grid">
+          <button class="btn btn-blue" id="btnRun" onclick="runEmberAnalysisUI()" style="grid-column:span 2;">Run Analysis</button>
+          <button class="btn btn-gray" id="btnViirs" onclick="getViirsHotspots()" title="Generates offline physics-based simulated hotspots (no live NASA FIRMS API key configured)">Simulate Hotspots</button>
+          <button class="btn btn-gray" id="btnPin" onclick="togglePinMode()">Pin Hotspot</button>
+          <button class="btn btn-gray" id="btnArea" onclick="toggleViewingAreaMode()">Set Viewing Area</button>
+          <button class="btn btn-gray" onclick="clearMap()">Clear Map</button>
+        </div>
+
+        <div class="sec-tag">3. Environmental Conditions</div>
+        <div class="status-row" style="margin-top:0;margin-bottom:6px;">
+          <span class="pill-status" id="windLiveReadout">Wind: 8.5 m/s @ 45°</span>
+        </div>
+
+        <details class="params-box">
+          <summary>Adjust Wind, Temperature &amp; Humidity</summary>
+          <div class="params-inner">
+            <div class="slider-row">
+              <label><span>Wind Speed</span><span id="eLblWind">8.5 m/s</span></label>
+              <input type="range" id="eWindSpd" min="1" max="24" step="0.5" value="8.5" oninput="syncWeather({wind_speed_ms:+this.value})">
+            </div>
+            <div class="slider-row">
+              <label><span>Wind Dir</span><span id="eLblDir">45°</span></label>
+              <input type="range" id="eWindDir" min="0" max="360" step="5" value="45" oninput="syncWeather({wind_dir_deg:+this.value})">
+            </div>
+            <div class="slider-row">
+              <label><span>Temp</span><span id="eLblTemp">31°C</span></label>
+              <input type="range" id="eTemp" min="12" max="45" step="1" value="31" oninput="syncWeather({temp_c:+this.value})">
+            </div>
+            <div class="slider-row">
+              <label><span>Humidity</span><span id="eLblHum">28%</span></label>
+              <input type="range" id="eHum" min="8" max="90" step="2" value="28" oninput="syncWeather({humidity_pct:+this.value})">
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="outputs-section">
+        <div class="sb-title" style="margin-bottom:8px;">
+          <span>4. Simulation History</span>
+          <span style="font-size:10.5px;color:#9AA9B8;" id="runsCount">0 runs</span>
+        </div>
+
+        <table class="outputs-table">
+          <thead>
+            <tr>
+              <th>Fire Name</th>
+              <th>Overlays</th>
+              <th>Metrics</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="runsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- LIVE CONTAINMENT MODE (preserves all existing Fireline features inside the 3D view) -->
+    <div id="livePanel" style="display:none; padding:14px 16px; flex-direction:column; gap:2px;">
+      <div class="card">
+        <h3>Live Multi-Agent Simulation</h3>
+        <div class="btn-row" style="margin-bottom:8px;">
+          <button class="btn btn-blue" style="flex:1;" id="btnPlay" onclick="togglePlay()">Start</button>
+          <button class="btn btn-gray" onclick="resetSim()">Reset</button>
+        </div>
+        <div style="margin-bottom:8px;">
+          <select id="strategySelect" onchange="updateControl({strategy: this.value})">
+            <option value="optimised_mas">Optimised MAS (AI + Auction)</option>
+            <option value="greedy">Baseline: Greedy Nearest</option>
+            <option value="none">Baseline: No Intervention</option>
+          </select>
+        </div>
+        <div class="btn-row">
+          <span class="small-note" style="white-space:nowrap;">3D Click Tool:</span>
+          <select id="clickTool">
+            <option value="firebreak">Cut Firebreak</option>
+            <option value="water">Drop Water</option>
+            <option value="ignite">Ignite Spark</option>
+          </select>
+        </div>
+        <div class="status-row" style="margin-top:8px;">
+          <span id="simClockBadge">T = 0 min (Tick 0)</span>
+          <label style="display:flex;align-items:center;gap:4px;cursor:pointer;">
+            <input type="checkbox" id="chkLiveWind" checked onchange="state.showLiveWind=this.checked"> Wind Arrows
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Live KPI Telemetry (100m = 1 ha)</h3>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="lbl">Burned Area</div><div class="val" id="kpiBurned" style="color:#f87171;">0 ha</div></div>
+          <div class="kpi"><div class="lbl">Assets Protected</div><div class="val" id="kpiAssets" style="color:#4ade80;">100%</div></div>
+          <div class="kpi"><div class="lbl">Max Intensity</div><div class="val" id="kpiInt" style="color:#fde047;">0 kW/m</div></div>
+          <div class="kpi"><div class="lbl">Ember Spots</div><div class="val" id="kpiSpots" style="color:#fb923c;">0 (0m)</div></div>
+          <div class="kpi"><div class="lbl">Unit Travel</div><div class="val" id="kpiDist" style="color:#38bdf8;">0.0 km</div></div>
+          <div class="kpi"><div class="lbl">Water / Lines</div><div class="val" id="kpiRes" style="color:#e5e7eb;">0 L / 0</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Dynamic Weather &amp; 12th-Hr Fog Twist</h3>
+        <div class="slider-row" style="margin-bottom:6px;">
+          <label><span>Wind Speed</span><span id="lblWind">8.5 m/s</span></label>
+          <input type="range" id="lWindSpd" min="0" max="25" step="0.5" value="8.5" oninput="syncWeather({wind_speed_ms:+this.value}, true)">
+        </div>
+        <div class="slider-row" style="margin-bottom:6px;">
+          <label><span>Wind Direction</span><span id="lblDir">45°</span></label>
+          <input type="range" id="lWindDir" min="0" max="360" step="5" value="45" oninput="syncWeather({wind_dir_deg:+this.value}, true)">
+        </div>
+        <div class="slider-row" style="margin-bottom:6px;">
+          <label><span>Temperature</span><span id="lblTemp">31°C</span></label>
+          <input type="range" id="lTemp" min="10" max="45" step="1" value="31" oninput="syncWeather({temp_c:+this.value}, true)">
+        </div>
+        <div class="slider-row">
+          <label><span>Fog / Visibility Loss</span><span id="lblFog">0%</span></label>
+          <input type="range" id="lFog" min="0" max="1" step="0.05" value="0" oninput="document.getElementById('lblFog').textContent=Math.round(this.value*100)+'%'; updateControl({fog_level:+this.value})">
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Baseline vs Optimised Benchmark</h3>
+        <button class="btn btn-blue" style="width:100%;" onclick="runBenchmarkUI()">Run Identical-Seed Comparison</button>
+        <div id="benchBox" class="small-note" style="margin-top:6px;">Compare None, Greedy, and Optimised MAS under identical conditions.</div>
+      </div>
+
+      <div class="card">
+        <h3>Dataset Upload &amp; Retrain</h3>
+        <input type="file" id="datasetFile" accept=".csv,.json,.parquet" style="margin-bottom:6px;">
+        <input type="text" id="targetColInput" placeholder="Target column (optional — auto-detected)" style="margin-bottom:6px;">
+        <button class="btn btn-gray" style="width:100%;" onclick="uploadDataset()">Upload &amp; Retrain Model</button>
+        <div id="mlStatus" class="small-note" style="margin-top:6px;"></div>
+      </div>
+    </div>
+
+    <!-- THE BLACKOUT OFFICIAL BONUS MISSION PANEL -->
+    <div id="blackoutPanel" style="display:none; padding:14px 16px; flex-direction:column; gap:2px;">
+      <div class="card">
+        <h3>Partial Observability Checkpoint</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+          <div>
+            <label class="sb-label" style="font-size:10.5px;">Scenario</label>
+            <select id="boScenario" onchange="loadBlackoutState()">
+              <option value="BLIND01" selected>BLIND01 (Blind)</option>
+              <option value="BLIND02">BLIND02 (Blind)</option>
+              <option value="CAL01">CAL01 (Labeled)</option>
+            </select>
+          </div>
+          <div>
+            <label class="sb-label" style="font-size:10.5px;">Checkpoint (step)</label>
+            <select id="boCutoff" onchange="loadBlackoutState()">
+              <option value="18">t=18 (180 min)</option>
+              <option value="30" selected>t=30 (300 min)</option>
+              <option value="42">t=42 (420 min)</option>
+              <option value="54">t=54 (540 min)</option>
+              <option value="66">t=66 (660 min)</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-bottom:8px;">
+          <label class="sb-label" style="font-size:10.5px;">Simulation Engine Mode</label>
+          <select id="boEngineMode" onchange="loadBlackoutState()">
+            <option value="legacy">Historical Sensor Fusion Cache</option>
+            <option value="sensor_assimilated_hybrid" selected>Mode D: Sensor-Assimilated Hybrid</option>
+            <option value="hybrid_physics_ml">Mode C: Hybrid Physics + ML</option>
+            <option value="physics_only">Mode A: Physics Only (Logistic CA)</option>
+            <option value="ml_only">Mode B: Predictive AI Only</option>
+          </select>
+        </div>
+        <label class="sb-label" style="font-size:10.5px;">Probability Layer (3D Overlay)</label>
+        <select id="boLayer" onchange="renderBlackoutLayer()">
+          <option value="p_burning_now">Active Burning (p_burning_now)</option>
+          <option value="p_affected_now">Cumulative Affected (p_affected_now)</option>
+          <option value="p_new_affected_3">New Spread 30m (p_new_affected_3)</option>
+          <option value="p_new_affected_6" selected>New Spread 60m (p_new_affected_6)</option>
+          <option value="ml_burning_now">Predictive AI: Burning Now</option>
+          <option value="ml_affected_now">Predictive AI: Affected Now</option>
+          <option value="ml_new_affected_3">Predictive AI: New Spread 30m</option>
+          <option value="ml_new_affected_6">Predictive AI: New Spread 60m</option>
+          <option value="uncertainty">Sensor Blackout Uncertainty</option>
+          <option value="sensor_disagreement">Sensor Disagreement (Std Dev)</option>
+          <option value="obs_coverage">Sensor Observation Coverage</option>
+          <option value="truth_burning">CAL01 Truth: Burning Now</option>
+        </select>
+        <div class="status-row" style="margin-top:8px;">
+          <span id="boWindBadge">Wind: —</span>
+          <span class="pill-status" id="boObsBadge">Obs: —</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Checkpoint Forecast Summary</h3>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="lbl">Exp. Burning</div><div class="val" id="boBurn" style="color:#fde047;">—</div></div>
+          <div class="kpi"><div class="lbl">Exp. Affected</div><div class="val" id="boAff" style="color:#f87171;">—</div></div>
+          <div class="kpi"><div class="lbl">New 30 min</div><div class="val" id="boNew3" style="color:#fb923c;">—</div></div>
+          <div class="kpi"><div class="lbl">New 60 min</div><div class="val" id="boNew6" style="color:#f43f5e;">—</div></div>
+          <div class="kpi"><div class="lbl">Mean Uncertainty</div><div class="val" id="boUncert" style="color:#38bdf8;font-size:13px;">—</div></div>
+          <div class="kpi"><div class="lbl">Conflict (σ&gt;0.20)</div><div class="val" id="boConflict" style="color:#c084fc;font-size:13px;">—</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Causal Wind-Shift Trajectory</h3>
+        <div id="boWindChart" style="background:#151619;border:1px solid #2c2e35;border-radius:5px;padding:6px;"></div>
+      </div>
+
+      <div class="card">
+        <h3>CAL01 Validation (Hybrid vs Physics)</h3>
+        <div id="boMetricsBox" class="small-note">Loading validation scorecard...</div>
+      </div>
+
+      <div class="card">
+        <h3>6-Unit Containment (U1–U6)</h3>
+        <div id="boContainBox" class="small-note">Loading official unit benchmark...</div>
+      </div>
+
+      <div class="card">
+        <h3>Official Deliverable Exports</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+          <a class="btn btn-blue btn-sm" style="text-decoration:none;" href="/api/blackout/download/blind">Blind CSV (40,960)</a>
+          <a class="btn btn-yellow btn-sm" style="text-decoration:none;" href="/api/blackout/download/report">Report JSON</a>
+          <a class="btn btn-gray btn-sm" style="text-decoration:none;" href="/api/blackout/download/stage8_blind">Forecast Blind CSV</a>
+          <a class="btn btn-gray btn-sm" style="text-decoration:none;" href="/api/blackout/download/stage8_cal01">Forecast CAL01 CSV</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPERATIONS CONSOLE (OVERVIEW, FORECAST, RESOURCES U1-U6, COMPARE J & AUDIT) -->
+    <div id="missionPanel" style="display:none; padding:12px 14px; flex-direction:column; overflow-y:auto;">
+      <div class="sub-tabs">
+        <button class="sub-tab active" id="subOv" onclick="switchMissionView('overview')">Overview</button>
+        <button class="sub-tab" id="subAi" onclick="switchMissionView('ai')">Hybrid AI</button>
+        <button class="sub-tab" id="subRes" onclick="switchMissionView('resources')">Resources U1–U6</button>
+        <button class="sub-tab" id="subCmp" onclick="switchMissionView('compare')">Compare J</button>
+      </div>
+
+      <!-- View 1: Platform Overview & Health -->
+      <div id="mViewOverview">
+        <div class="hero-card">
+          <div class="hero-title">FIRELINE Simulation &amp; Sensor Fusion</div>
+          <div class="hero-copy">View terrain, weather, delayed thermal packets, predicted 30/60-minute fire spread, and six-unit resource assignments on the official 64×64 grid.</div>
+          <div class="hero-actions">
+            <button class="btn-grad" onclick="switchMode('blackout')">Open BLACKOUT View</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>FIRELINE Platform Overview (Offline)</h3>
+          <div id="mcHealthBox" class="small-note">Loading system status...</div>
+        </div>
+        <div class="card">
+          <h3>Official Grid &amp; Simulation Contract</h3>
+          <div class="kpi-grid">
+            <div class="kpi"><div class="lbl">Spatial Grid</div><div class="val" style="font-size:13px;">64 × 64 (100 m)</div></div>
+            <div class="kpi"><div class="lbl">Time Interval</div><div class="val" style="font-size:13px;">10 min / step</div></div>
+            <div class="kpi"><div class="lbl">Burnable / Rock</div><div class="val" style="font-size:13px;">3,890 / 206</div></div>
+            <div class="kpi"><div class="lbl">Ignition Cell</div><div class="val" style="font-size:13px;color:#fde047;">C2015 (31,31)</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Quick Mode Runner (renders to 3D Grid)</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+            <select id="mcScenario">
+              <option value="BLIND01" selected>BLIND01 (Blind)</option>
+              <option value="BLIND02">BLIND02 (Blind)</option>
+              <option value="CAL01">CAL01 (Labeled)</option>
+            </select>
+            <select id="mcCutoff">
+              <option value="18">t=18 (180m)</option>
+              <option value="30" selected>t=30 (300m)</option>
+              <option value="42">t=42 (420m)</option>
+              <option value="54">t=54 (540m)</option>
+              <option value="66">t=66 (660m)</option>
+            </select>
+          </div>
+          <select id="mcSimMode" style="margin-bottom:6px;">
+            <option value="sensor_assimilated_hybrid" selected>Mode D: Sensor-Assimilated Hybrid</option>
+            <option value="hybrid_physics_ml">Mode C: Hybrid Physics + ML</option>
+            <option value="physics_only">Mode A: Physics Only</option>
+            <option value="ml_only">Mode B: ML Only</option>
+          </select>
+          <button class="btn btn-blue" style="width:100%;" onclick="runMissionStage5Forecast()">Run Hybrid Forecast on 3D Map</button>
+          <div id="mcS5QuickStats" class="small-note" style="margin-top:6px;">Select scenario &amp; mode to render causal predictions.</div>
+        </div>
+      </div>
+
+      <!-- View 2: Predictive AI & Hybrid Calibration -->
+      <div id="mViewAi" style="display:none;">
+        <div class="card">
+          <h3>Exported BLACKOUT Forecast — CAL01 Holdout [54, 66]</h3>
+          <div id="mcStage8MetricsBox" class="small-note">Loading exported model metrics...</div>
+        </div>
+        <div class="card">
+          <h3>Causal Holdout [54, 66] — 4 Modes</h3>
+          <div id="mcS5ScoreBox" class="small-note">Loading hybrid comparison metrics...</div>
+        </div>
+        <div class="card">
+          <h3>Hybrid Coupling &amp; Runtime</h3>
+          <div id="mcS5RuntimeBox" class="small-note">Loading runtime benchmarks...</div>
+        </div>
+      </div>
+
+      <!-- View 3: Resources (U1..U6) Live Containment -->
+      <div id="mViewResources" style="display:none;">
+        <div class="card">
+          <h3>Six-Unit Dispatch Controller (U1–U6)</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+            <select id="mcResScenario">
+              <option value="BLIND01" selected>BLIND01</option>
+              <option value="BLIND02">BLIND02</option>
+              <option value="CAL01">CAL01</option>
+            </select>
+            <select id="mcResPolicy">
+              <option value="hungarian_optimised" selected>Hungarian Optimal (J)</option>
+              <option value="greedy_risk_aware">Priority Risk-Aware</option>
+              <option value="baseline_nearest">Baseline: Nearest Unit</option>
+              <option value="none">Baseline: No Units</option>
+            </select>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px;">
+            <select id="mcResStart">
+              <option value="18" selected>Delay t=18</option>
+              <option value="0">Early t=0</option>
+            </select>
+            <select id="mcResObs">
+              <option value="true" selected>Blackout Obs</option>
+              <option value="false">Full Truth</option>
+            </select>
+            <select id="mcResWeights">
+              <option value="balanced_default" selected>Balanced J</option>
+              <option value="area_first">Area First</option>
+              <option value="travel_conserving">Min Travel</option>
+            </select>
+          </div>
+          <button class="btn btn-blue" style="width:100%;" onclick="runMissionContainment()">Simulate 72-Tick 6-Unit Containment</button>
+          <div id="mcResSummary" class="small-note" style="margin-top:6px;">Run to inspect U1–U6 targets, A* routes &amp; Objective J.</div>
+        </div>
+        <div class="card">
+          <h3>Official Resources State Table (Immutable Specs)</h3>
+          <div id="mcUnitsTable" class="small-note">No run executed yet.</div>
+        </div>
+      </div>
+
+      <!-- View 4: Scenario Comparison J & Audit Gates -->
+      <div id="mViewCompare" style="display:none;">
+        <div class="card">
+          <h3>Multi-Objective J Benchmark</h3>
+          <div id="mcCompareTable" class="small-note">Loading multi-objective comparison report...</div>
+        </div>
+        <div class="card">
+          <h3>Data Quality &amp; Preprocessing (10 Official CSVs)</h3>
+          <div id="mcDataQualityBox" class="small-note" style="overflow-x:auto;">Loading dataset quality summary...</div>
+        </div>
+        <div class="card">
+          <h3>Evaluation Notes &amp; Limitations</h3>
+          <div id="mcAuditBox" class="small-note">Loading evaluation notes...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- METRICS MODAL -->
+<div class="modal-backdrop" id="metricsModal" onclick="if(event.target===this) closeMetrics()">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="metricsTitle">Ember Spread Metrics</h2>
+      <button class="modal-close" onclick="closeMetrics()">×</button>
+    </div>
+    <div class="modal-body" id="metricsBody"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   GLOBAL STATE
+   ============================================================================ */
+const N = 64;
+const ELEV_SCALE = 0.42; // 3D vertical exaggeration relative to [-1,1] footprint
+
+const state = {
+  mode: 'ember',           // 'ember' | 'live'
+  basemap: 'satellite',    // 'satellite' | 'topo' | 'risk'
+  terrain: null,
+  weather: { temp_c: 31, humidity_pct: 28, wind_speed_ms: 8.5, wind_dir_deg: 45, fog_level: 0 },
+  windVectors: [],
+  runs: [],                // summary list from /api/ember/runs
+  runCache: {},            // id -> full run payload
+  expandedRunId: null,
+  activeRunId: null,
+  overlays: {              // toggles for active run
+    emberspread: true,
+    fireperim_0: true,
+    fireperim_1: false,
+    fireperim_2: false,
+    wind_vectors: true,
+  },
+  hotspots: [],
+  viewingArea: null,       // {r0, c0, r1, c1} or null
+  selectingArea: false,
+  areaStartCell: null,
+  pinMode: false,
+  showLiveWind: true,
+  liveSnap: null,
+  isRunning: false,
+  hoverCell: null,
+  processingRow: null,
+  boSummary: null,
+  boTerrain: null,
+  boState: null,
+  boStage4: null,
+  boStage5: null,
+  boStage8: null,
+  boLoaded: false,
+  missionView: 'overview',
+  mcStage5Grid: null,
+  mcContainGrid: null,
+  mcContainRes: null,
+  mcLoaded: false,
+  mainTerrain: null,
+};
+
+// Camera (orbit around target)
+const cam = {
+  yaw: 0.72,
+  pitch: 0.50,
+  dist: 2.02,
+  tx: 0.04,
+  ty: 0.14,
+  tz: 0.02,
+  targetYaw: 0.72,
+  targetPitch: 0.50,
+  targetDist: 2.02,
+};
+
+let gl = null;
+let useFallback = false;
+let animTime = 0;
+
+/* ============================================================================
+   CLOCK & UI HELPERS
+   ============================================================================ */
+function startClock() {
+  const el = document.getElementById('liveClock');
+  const tick = () => {
+    const d = new Date();
+    el.textContent = d.toTimeString().slice(0, 8);
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+
+function showToast(msg, ms = 2600) {
+  const t = document.getElementById('mapToast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => { t.style.display = 'none'; }, ms);
+}
+
+function toggleHelp() {
+  document.getElementById('helpPop').classList.toggle('open');
+}
+
+function toggleFullscreen() {
+  const el = document.getElementById('viewportWrap');
+  if (!document.fullscreenElement) el.requestFullscreen?.();
+  else document.exitFullscreen?.();
+}
+
+async function apiFetch(url, options = {}) {
+  const key = sessionStorage.getItem('fireline_api_key');
+  const headers = { ...(options.headers || {}) };
+  if (key) headers['X-API-Key'] = key;
+  let res = await fetch(url, { ...options, headers });
+  if (res.status === 401) {
+    const entered = window.prompt('Server requires FIRELINE_API_KEY (X-API-Key):');
+    if (entered !== null && entered.trim()) {
+      sessionStorage.setItem('fireline_api_key', entered.trim());
+      headers['X-API-Key'] = entered.trim();
+      res = await fetch(url, { ...options, headers });
+    }
+  }
+  return res;
+}
+
+function switchMode(mode) {
+  state.mode = mode;
+  document.getElementById('tabEmber').classList.toggle('active', mode === 'ember');
+  document.getElementById('tabLive').classList.toggle('active', mode === 'live');
+  document.getElementById('tabBlackout').classList.toggle('active', mode === 'blackout');
+  document.getElementById('tabMission')?.classList.toggle('active', mode === 'mission');
+  document.getElementById('railEmber')?.classList.toggle('active', mode === 'ember');
+  document.getElementById('railLive')?.classList.toggle('active', mode === 'live');
+  document.getElementById('railBlackout')?.classList.toggle('active', mode === 'blackout');
+  document.getElementById('railMission')?.classList.toggle('active', mode === 'mission');
+  document.getElementById('emberPanel').style.display = mode === 'ember' ? 'flex' : 'none';
+  document.getElementById('livePanel').style.display = mode === 'live' ? 'flex' : 'none';
+  document.getElementById('blackoutPanel').style.display = mode === 'blackout' ? 'flex' : 'none';
+  const mp = document.getElementById('missionPanel');
+  if (mp) mp.style.display = mode === 'mission' ? 'flex' : 'none';
+  state.selectingArea = false;
+  state.pinMode = false;
+  updateCanvasCursor();
+  if (mode === 'blackout' || mode === 'mission') {
+    // Clear stale overlays from previous mode immediately while async terrain/data load
+    colorCounts.wind = 0;
+    colorCounts.embers = 0;
+    colorCounts.lines = 0;
+    const eo = document.getElementById('engineOriginLine');
+    if (eo) eo.textContent = 'Engine B (Official Benchmark) • 64×64 • C2015 (31,31) • 10 Official CSVs • Semi-Empirical CA';
+    resetCamera();
+    ensureBlackoutLoaded().then(() => {
+      if (mode === 'mission') loadMissionControlData();
+    });
+  } else if (state.mainTerrain) {
+    colorCounts.wind = 0;
+    colorCounts.embers = 0;
+    colorCounts.lines = 0;
+    const eo = document.getElementById('engineOriginLine');
+    if (eo) eo.textContent = 'Engine A (Interactive) • 64×64 DEM • Default (34,24) • Semi-Empirical Wind & Ember Proxy (Unvalidated Physics)';
+    state.terrain = state.mainTerrain;
+    buildTerrainMesh();
+    rebuildDynamicGeometry();
+  }
+}
+
+function cycleBasemap() {
+  const order = ['satellite', 'topo', 'risk', 'moisture'];
+  const labels = { satellite: 'Satellite', topo: 'Topographic', risk: 'Fuel Risk', moisture: 'Moisture' };
+  const idx = (order.indexOf(state.basemap) + 1) % order.length;
+  state.basemap = order[idx];
+  document.getElementById('basemapLbl').textContent = labels[state.basemap];
+  rebuildTerrainTexture();
+}
+
+function resetCamera() {
+  cam.targetYaw = 0.72;
+  cam.targetPitch = 0.50;
+  cam.targetDist = 2.02;
+  cam.tx = 0.04; cam.ty = 0.14; cam.tz = 0.02;
+}
+
+function focusHotspot() {
+  let r = 34, c = 24;
+  if (state.mode === 'live' && state.liveSnap) {
+    let cnt = 0, sr = 0, sc = 0;
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+      if (state.liveSnap.state_grid[i][j] === 2) { sr += i; sc += j; cnt++; }
+    }
+    if (cnt > 0) { r = sr / cnt; c = sc / cnt; }
+  } else if (state.hotspots.length > 0) {
+    r = state.hotspots[0].r; c = state.hotspots[0].c;
+  } else if (state.activeRunId && state.runCache[state.activeRunId]?.hotspots?.length) {
+    r = state.runCache[state.activeRunId].hotspots[0].r;
+    c = state.runCache[state.activeRunId].hotspots[0].c;
+  }
+  const wp = gridToWorld(r, c);
+  cam.tx = wp[0]; cam.tz = wp[2]; cam.ty = wp[1] + 0.04;
+  cam.targetDist = 1.25;
+  cam.targetPitch = 0.52;
+  showToast(`Focused hotspot (${Math.round(r)}, ${Math.round(c)})`);
+}
+
+function updateCanvasCursor() {
+  const cv = document.getElementById('glCanvas');
+  cv.classList.toggle('picking', state.selectingArea || state.pinMode || state.mode === 'live');
+}
+
+/* ============================================================================
+   COORDINATE & MATRIX MATH
+   ============================================================================ */
+let minElev = 0, maxElev = 1;
+
+function elevNormAt(r, c) {
+  if (!state.terrain) return 0;
+  const rr = Math.max(0, Math.min(N - 1, r));
+  const cc = Math.max(0, Math.min(N - 1, c));
+  const r0 = Math.floor(rr), r1 = Math.min(N - 1, r0 + 1);
+  const c0 = Math.floor(cc), c1 = Math.min(N - 1, c0 + 1);
+  const fr = rr - r0, fc = cc - c0;
+  const e = state.terrain.elevation;
+  const top = e[r0][c0] * (1 - fc) + e[r0][c1] * fc;
+  const bot = e[r1][c0] * (1 - fc) + e[r1][c1] * fc;
+  return ((top * (1 - fr) + bot * fr) - minElev) / Math.max(maxElev - minElev, 1);
+}
+
+function gridToWorld(r, c, yOffset = 0) {
+  const x = (c / (N - 1)) * 2.0 - 1.0;
+  const z = (r / (N - 1)) * 2.0 - 1.0;
+  const y = elevNormAt(r, c) * ELEV_SCALE + yOffset;
+  return [x, y, z];
+}
+
+function worldToGrid(x, z) {
+  const c = ((x + 1.0) * 0.5) * (N - 1);
+  const r = ((z + 1.0) * 0.5) * (N - 1);
+  return [r, c];
+}
+
+function mat4Perspective(fovy, aspect, near, far) {
+  const f = 1.0 / Math.tan(fovy * 0.5);
+  const nf = 1.0 / (near - far);
+  return new Float32Array([
+    f / aspect, 0, 0, 0,
+    0, f, 0, 0,
+    0, 0, (far + near) * nf, -1,
+    0, 0, 2 * far * near * nf, 0,
+  ]);
+}
+
+function mat4LookAt(eye, target, up) {
+  let zx = eye[0] - target[0], zy = eye[1] - target[1], zz = eye[2] - target[2];
+  let zl = Math.hypot(zx, zy, zz) || 1; zx /= zl; zy /= zl; zz /= zl;
+  let xx = up[1] * zz - up[2] * zy;
+  let xy = up[2] * zx - up[0] * zz;
+  let xz = up[0] * zy - up[1] * zx;
+  let xl = Math.hypot(xx, xy, xz) || 1; xx /= xl; xy /= xl; xz /= xl;
+  const yx = zy * xz - zz * xy;
+  const yy = zz * xx - zx * xz;
+  const yz = zx * xy - zy * xx;
+  return new Float32Array([
+    xx, yx, zx, 0,
+    xy, yy, zy, 0,
+    xz, yz, zz, 0,
+    -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+    -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+    -(zx * eye[0] + zy * eye[1] + zz * eye[2]),
+    1,
+  ]);
+}
+
+function mat4Mul(a, b) {
+  const out = new Float32Array(16);
+  for (let col = 0; col < 4; col++) {
+    for (let row = 0; row < 4; row++) {
+      out[col * 4 + row] =
+        a[row] * b[col * 4] +
+        a[4 + row] * b[col * 4 + 1] +
+        a[8 + row] * b[col * 4 + 2] +
+        a[12 + row] * b[col * 4 + 3];
+    }
+  }
+  return out;
+}
+
+function mat4Invert(m) {
+  const inv = new Float32Array(16);
+  inv[0] = m[5]*m[10]*m[15] - m[5]*m[11]*m[14] - m[9]*m[6]*m[15] + m[9]*m[7]*m[14] + m[13]*m[6]*m[11] - m[13]*m[7]*m[10];
+  inv[4] = -m[4]*m[10]*m[15] + m[4]*m[11]*m[14] + m[8]*m[6]*m[15] - m[8]*m[7]*m[14] - m[12]*m[6]*m[11] + m[12]*m[7]*m[10];
+  inv[8] = m[4]*m[9]*m[15] - m[4]*m[11]*m[13] - m[8]*m[5]*m[15] + m[8]*m[7]*m[13] + m[12]*m[5]*m[11] - m[12]*m[7]*m[9];
+  inv[12] = -m[4]*m[9]*m[14] + m[4]*m[10]*m[13] + m[8]*m[5]*m[14] - m[8]*m[6]*m[13] - m[12]*m[5]*m[10] + m[12]*m[6]*m[9];
+  inv[1] = -m[1]*m[10]*m[15] + m[1]*m[11]*m[14] + m[9]*m[2]*m[15] - m[9]*m[3]*m[14] - m[13]*m[2]*m[11] + m[13]*m[3]*m[10];
+  inv[5] = m[0]*m[10]*m[15] - m[0]*m[11]*m[14] - m[8]*m[2]*m[15] + m[8]*m[3]*m[14] + m[12]*m[2]*m[11] - m[12]*m[3]*m[10];
+  inv[9] = -m[0]*m[9]*m[15] + m[0]*m[11]*m[13] + m[8]*m[1]*m[15] - m[8]*m[3]*m[13] - m[12]*m[1]*m[11] + m[12]*m[3]*m[9];
+  inv[13] = m[0]*m[9]*m[14] - m[0]*m[10]*m[13] - m[8]*m[1]*m[14] + m[8]*m[2]*m[13] + m[12]*m[1]*m[10] - m[12]*m[2]*m[9];
+  inv[2] = m[1]*m[6]*m[15] - m[1]*m[7]*m[14] - m[5]*m[2]*m[15] + m[5]*m[3]*m[14] + m[13]*m[2]*m[7] - m[13]*m[3]*m[6];
+  inv[6] = -m[0]*m[6]*m[15] + m[0]*m[7]*m[14] + m[4]*m[2]*m[15] - m[4]*m[3]*m[14] - m[12]*m[2]*m[7] + m[12]*m[3]*m[6];
+  inv[10] = m[0]*m[5]*m[15] - m[0]*m[7]*m[13] - m[4]*m[1]*m[15] + m[4]*m[3]*m[13] + m[12]*m[1]*m[7] - m[12]*m[3]*m[5];
+  inv[14] = -m[0]*m[5]*m[14] + m[0]*m[6]*m[13] + m[4]*m[1]*m[14] - m[4]*m[2]*m[13] - m[12]*m[1]*m[6] + m[12]*m[2]*m[5];
+  inv[3] = -m[1]*m[6]*m[11] + m[1]*m[7]*m[10] + m[5]*m[2]*m[11] - m[5]*m[3]*m[10] - m[9]*m[2]*m[7] + m[9]*m[3]*m[6];
+  inv[7] = m[0]*m[6]*m[11] - m[0]*m[7]*m[10] - m[4]*m[2]*m[11] + m[4]*m[3]*m[10] + m[8]*m[2]*m[7] - m[8]*m[3]*m[6];
+  inv[11] = -m[0]*m[5]*m[11] + m[0]*m[7]*m[9] + m[4]*m[1]*m[11] - m[4]*m[3]*m[9] - m[8]*m[1]*m[7] + m[8]*m[3]*m[5];
+  inv[15] = m[0]*m[5]*m[10] - m[0]*m[6]*m[9] - m[4]*m[1]*m[10] + m[4]*m[2]*m[9] + m[8]*m[1]*m[6] - m[8]*m[2]*m[5];
+  let det = m[0]*inv[0] + m[1]*inv[4] + m[2]*inv[8] + m[3]*inv[12];
+  if (!det) return null;
+  det = 1.0 / det;
+  for (let i = 0; i < 16; i++) inv[i] *= det;
+  return inv;
+}
+
+function getEye() {
+  const cp = Math.cos(cam.pitch);
+  return [
+    cam.tx + cam.dist * cp * Math.sin(cam.yaw),
+    cam.ty + cam.dist * Math.sin(cam.pitch),
+    cam.tz + cam.dist * cp * Math.cos(cam.yaw),
+  ];
+}
+
+let lastVP = null;
+function pickTerrainCell(clientX, clientY) {
+  if (!state.terrain || !lastVP) return null;
+  const cv = document.getElementById('glCanvas');
+  const rect = cv.getBoundingClientRect();
+  const ndcX = ((clientX - rect.left) / rect.width) * 2 - 1;
+  const ndcY = 1 - ((clientY - rect.top) / rect.height) * 2;
+  const inv = mat4Invert(lastVP);
+  if (!inv) return null;
+
+  const unproj = (z) => {
+    const x = inv[0]*ndcX + inv[4]*ndcY + inv[8]*z + inv[12];
+    const y = inv[1]*ndcX + inv[5]*ndcY + inv[9]*z + inv[13];
+    const w = inv[2]*ndcX + inv[6]*ndcY + inv[10]*z + inv[14];
+    const d = inv[3]*ndcX + inv[7]*ndcY + inv[11]*z + inv[15];
+    return [x / d, y / d, w / d];
+  };
+  const p0 = unproj(-1), p1 = unproj(1);
+  const dx = p1[0] - p0[0], dy = p1[1] - p0[1], dz = p1[2] - p0[2];
+  const len = Math.hypot(dx, dy, dz) || 1;
+  const rdx = dx / len, rdy = dy / len, rdz = dz / len;
+
+  // March along ray to intersect terrain heightfield
+  for (let t = 0.05; t < 6.0; t += 0.015) {
+    const px = p0[0] + rdx * t;
+    const py = p0[1] + rdy * t;
+    const pz = p0[2] + rdz * t;
+    if (px < -1 || px > 1 || pz < -1 || pz > 1) continue;
+    const [r, c] = worldToGrid(px, pz);
+    const ty = elevNormAt(r, c) * ELEV_SCALE;
+    if (py <= ty) {
+      return { r: Math.max(0, Math.min(N - 1, Math.round(r))), c: Math.max(0, Math.min(N - 1, Math.round(c))) };
+    }
+  }
+  return null;
+}
+
+/* ============================================================================
+   WEBGL 1.0 PURE SHADER ENGINE (100% OFFLINE / ZERO CDN)
+   ============================================================================ */
+let progTerrain, progColor, progPoints;
+let terrainVBO = null, terrainIBO = null, terrainIndexCount = 0, terrainTex = null;
+let colorBuffers = { wind: null, embers: null, perims: null, lines: null };
+let colorCounts = { wind: 0, embers: 0, perims: 0, lines: 0 };
+let particleVBO = null;
+
+const VS_TERRAIN = `
+  attribute vec3 aPos;
+  attribute vec3 aNorm;
+  attribute vec2 aUV;
+  uniform mat4 uVP;
+  varying vec3 vNorm;
+  varying vec2 vUV;
+  varying vec3 vPos;
+  void main() {
+    vNorm = aNorm;
+    vUV = aUV;
+    vPos = aPos;
+    gl_Position = uVP * vec4(aPos, 1.0);
+  }
+`;
+const FS_TERRAIN = `
+  precision mediump float;
+  varying vec3 vNorm;
+  varying vec2 vUV;
+  varying vec3 vPos;
+  uniform sampler2D uTex;
+  uniform vec3 uEye;
+  uniform float uFogAmt;
+  void main() {
+    vec3 albedo = texture2D(uTex, vUV).rgb;
+    vec3 n = normalize(vNorm);
+    vec3 sun = normalize(vec3(0.55, 0.78, 0.35));
+    float diff = max(dot(n, sun), 0.0);
+    float rim = max(dot(n, normalize(vec3(-0.6, 0.5, -0.5))), 0.0);
+    vec3 lit = albedo * (0.42 + 0.68 * diff + 0.14 * rim);
+    // Subtle sunlit ridge warmth & atmospheric haze
+    float dist = length(uEye - vPos);
+    float haze = clamp((dist - 1.9) * 0.24, 0.0, 0.55);
+    vec3 skyCol = vec3(0.08, 0.10, 0.12);
+    lit = mix(lit, skyCol, haze);
+    lit = mix(lit, vec3(0.76, 0.80, 0.86), uFogAmt * 0.45);
+    gl_FragColor = vec4(lit, 1.0);
+  }
+`;
+
+const VS_COLOR = `
+  attribute vec3 aPos;
+  attribute vec4 aCol;
+  uniform mat4 uVP;
+  varying vec4 vCol;
+  void main() {
+    vCol = aCol;
+    gl_Position = uVP * vec4(aPos, 1.0);
+  }
+`;
+const FS_COLOR = `
+  precision mediump float;
+  varying vec4 vCol;
+  void main() {
+    gl_FragColor = vCol;
+  }
+`;
+
+const VS_POINTS = `
+  attribute vec3 aPos;
+  attribute vec4 aCol;
+  attribute float aSize;
+  uniform mat4 uVP;
+  varying vec4 vCol;
+  void main() {
+    vCol = aCol;
+    vec4 mv = uVP * vec4(aPos, 1.0);
+    gl_Position = mv;
+    gl_PointSize = clamp(aSize / max(mv.w, 0.4), 2.0, 26.0);
+  }
+`;
+const FS_POINTS = `
+  precision mediump float;
+  varying vec4 vCol;
+  void main() {
+    vec2 d = gl_PointCoord - vec2(0.5);
+    float r = length(d) * 2.0;
+    if (r > 1.0) discard;
+    float glow = pow(1.0 - r, 1.85);
+    gl_FragColor = vec4(vCol.rgb, vCol.a * glow);
+  }
+`;
+
+function compileShader(type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+    console.error('Shader error:', gl.getShaderInfoLog(s));
+  }
+  return s;
+}
+
+function linkProgram(vs, fs) {
+  const p = gl.createProgram();
+  gl.attachShader(p, compileShader(gl.VERTEX_SHADER, vs));
+  gl.attachShader(p, compileShader(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+    console.error('Program link error:', gl.getProgramInfoLog(p));
+  }
+  return p;
+}
+
+function initWebGL() {
+  const cv = document.getElementById('glCanvas');
+  gl = cv.getContext('webgl', { antialias: true, alpha: false, preserveDrawingBuffer: false });
+  if (!gl) {
+    useFallback = true;
+    cv.style.display = 'none';
+    document.getElementById('fallbackCanvas').style.display = 'block';
+    return;
+  }
+  progTerrain = linkProgram(VS_TERRAIN, FS_TERRAIN);
+  progColor = linkProgram(VS_COLOR, FS_COLOR);
+  progPoints = linkProgram(VS_POINTS, FS_POINTS);
+
+  colorBuffers.wind = gl.createBuffer();
+  colorBuffers.embers = gl.createBuffer();
+  colorBuffers.perims = gl.createBuffer();
+  colorBuffers.lines = gl.createBuffer();
+  particleVBO = gl.createBuffer();
+  terrainTex = gl.createTexture();
+
+  gl.enable(gl.DEPTH_TEST);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  resizeCanvas();
+}
+
+function resizeCanvas() {
+  const wrap = document.getElementById('viewportWrap');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.max(100, wrap.clientWidth);
+  const h = Math.max(100, wrap.clientHeight);
+  const cv = document.getElementById(useFallback ? 'fallbackCanvas' : 'glCanvas');
+  cv.width = Math.round(w * dpr);
+  cv.height = Math.round(h * dpr);
+  if (gl) gl.viewport(0, 0, cv.width, cv.height);
+}
+window.addEventListener('resize', resizeCanvas);
+
+/* Build smooth high-resolution terrain mesh (96x96 bilinear from 64x64 DEM) */
+function buildTerrainMesh() {
+  if (!gl || !state.terrain) return;
+  const e = state.terrain.elevation;
+  minElev = 99999; maxElev = -99999;
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    if (e[r][c] < minElev) minElev = e[r][c];
+    if (e[r][c] > maxElev) maxElev = e[r][c];
+  }
+
+  const M = 96;
+  const verts = new Float32Array(M * M * 8);
+  const step = 2.0 / (M - 1);
+  for (let i = 0; i < M; i++) {
+    const r = (i / (M - 1)) * (N - 1);
+    const v = i / (M - 1);
+    const z = v * 2.0 - 1.0;
+    for (let j = 0; j < M; j++) {
+      const c = (j / (M - 1)) * (N - 1);
+      const u = j / (M - 1);
+      const x = u * 2.0 - 1.0;
+      const y = elevNormAt(r, c) * ELEV_SCALE;
+
+      // Central difference normal
+      const hL = elevNormAt(r, c - 0.8) * ELEV_SCALE;
+      const hR = elevNormAt(r, c + 0.8) * ELEV_SCALE;
+      const hD = elevNormAt(r - 0.8, c) * ELEV_SCALE;
+      const hU = elevNormAt(r + 0.8, c) * ELEV_SCALE;
+      let nx = hL - hR, ny = 2.0 * step * 1.15, nz = hD - hU;
+      const nl = Math.hypot(nx, ny, nz) || 1;
+      nx /= nl; ny /= nl; nz /= nl;
+
+      const idx = (i * M + j) * 8;
+      verts[idx] = x; verts[idx + 1] = y; verts[idx + 2] = z;
+      verts[idx + 3] = nx; verts[idx + 4] = ny; verts[idx + 5] = nz;
+      verts[idx + 6] = u; verts[idx + 7] = v;
+    }
+  }
+
+  const indices = new Uint16Array((M - 1) * (M - 1) * 6);
+  let k = 0;
+  for (let i = 0; i < M - 1; i++) {
+    for (let j = 0; j < M - 1; j++) {
+      const a = i * M + j;
+      const b = a + 1;
+      const c = a + M;
+      const d = c + 1;
+      indices[k++] = a; indices[k++] = c; indices[k++] = b;
+      indices[k++] = b; indices[k++] = c; indices[k++] = d;
+    }
+  }
+  terrainIndexCount = indices.length;
+
+  if (terrainVBO) gl.deleteBuffer(terrainVBO);
+  if (terrainIBO) gl.deleteBuffer(terrainIBO);
+  terrainVBO = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, terrainVBO);
+  gl.bufferData(gl.ARRAY_BUFFER, verts, gl.STATIC_DRAW);
+
+  terrainIBO = gl.createBuffer();
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, terrainIBO);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
+
+  rebuildTerrainTexture();
+  rebuildDynamicGeometry();
+}
+
+/* Deterministic pseudo-random for rich satellite aerial foliage grain */
+function hash2(x, y) {
+  const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+  return s - Math.floor(s);
+}
+
+/* Bake procedural 512x512 satellite/topographic aerial texture matching screenshot aesthetics */
+function rebuildTerrainTexture() {
+  if (!gl || !state.terrain) return;
+  const S = 512;
+  const off = document.createElement('canvas');
+  off.width = S; off.height = S;
+  const c2 = off.getContext('2d');
+  const img = c2.createImageData(S, S);
+  const d = img.data;
+
+  const elev = state.terrain.elevation;
+  const slope = state.terrain.slope;
+  const fuel = state.terrain.fuel;
+  const moisture = state.terrain.moisture;
+  const water = state.terrain.water;
+  const roads = state.terrain.roads;
+  const assets = state.terrain.asset_value;
+
+  const runObj = state.mode === 'ember' && state.activeRunId ? state.runCache[state.activeRunId] : null;
+  const emberGrid = (runObj && state.overlays.emberspread) ? runObj.overlays.emberspread : null;
+  const liveState = state.mode === 'live' && state.liveSnap ? state.liveSnap.state_grid : null;
+  const liveCone = state.mode === 'live' && state.liveSnap ? state.liveSnap.risk_cone : null;
+  const liveEmber = state.mode === 'live' && state.liveSnap ? state.liveSnap.ember_field : null;
+  const boLayerKey = document.getElementById('boLayer')?.value || 'p_new_affected_6';
+  const boGrid = (state.mode === 'blackout') ? getBlackoutLayerGrid(boLayerKey) : (state.mode === 'mission' && !state.mcContainGrid ? state.mcStage5Grid : null);
+  const mcStateGrid = (state.mode === 'mission') ? state.mcContainGrid : null;
+
+  for (let py = 0; py < S; py++) {
+    const r = (py / (S - 1)) * (N - 1);
+    const r0 = Math.min(N - 1, Math.floor(r)), r1 = Math.min(N - 1, r0 + 1);
+    const fr = r - r0;
+    for (let px = 0; px < S; px++) {
+      const c = (px / (S - 1)) * (N - 1);
+      const c0 = Math.min(N - 1, Math.floor(c)), c1 = Math.min(N - 1, c0 + 1);
+      const fc = c - c0;
+
+      // Bilinear elevation + nearest discrete features
+      const eTop = elev[r0][c0] * (1 - fc) + elev[r0][c1] * fc;
+      const eBot = elev[r1][c0] * (1 - fc) + elev[r1][c1] * fc;
+      const eVal = eTop * (1 - fr) + eBot * fr;
+      const eN = (eVal - minElev) / Math.max(maxElev - minElev, 1);
+
+      const sVal = slope[r0][c0] * (1 - fc) + slope[r0][c1] * fc;
+      const fVal = fuel[r0][c0] * (1 - fc) + fuel[r0][c1] * fc;
+      const ri = Math.round(r), ci = Math.round(c);
+
+      // Multi-scale foliage canopy grain
+      const n1 = hash2(Math.floor(px * 0.25), Math.floor(py * 0.25));
+      const n2 = hash2(px * 0.85, py * 0.85);
+      const canopy = (n1 * 0.65 + n2 * 0.35 - 0.5) * 28;
+
+      let R, G, B;
+      if (state.basemap === 'satellite') {
+        // Rich dark forest greens + dry rocky mountain ridges matching screenshot
+        const rockMix = Math.max(0, Math.min(1, (sVal - 14) / 28 + (eN - 0.68) * 0.9));
+        // Forest canopy palette
+        const fR = 30 + eN * 26 + (1 - fVal) * 26 + canopy * 0.6;
+        const fG = 48 + eN * 30 + fVal * 16 + canopy * 0.7;
+        const fB = 26 + eN * 14 + canopy * 0.35;
+        // Exposed granite / dry scrub ridges
+        const kR = 132 + eN * 48 + canopy * 0.9;
+        const kG = 118 + eN * 38 + canopy * 0.8;
+        const kB = 90 + eN * 26 + canopy * 0.65;
+        R = fR * (1 - rockMix) + kR * rockMix;
+        G = fG * (1 - rockMix) + kG * rockMix;
+        B = fB * (1 - rockMix) + kB * rockMix;
+        // Slight sunlit meadow streaks
+        if (Math.abs(Math.sin(r * 0.45 + c * 0.32)) > 0.93 && rockMix < 0.5) {
+          R += 24; G += 18; B += 6;
+        }
+      } else if (state.basemap === 'topo') {
+        R = 36 + eN * 155;
+        G = 62 + eN * 112;
+        B = 42 + (1 - eN) * 40;
+        const contour = Math.abs((eVal % 60) - 30);
+        if (contour < 2.2) { R *= 0.55; G *= 0.55; B *= 0.55; }
+      } else if (state.basemap === 'moisture' && moisture) {
+        const mVal = moisture[r0][c0] * (1 - fc) + moisture[r0][c1] * fc;
+        const mN = Math.max(0, Math.min(1, mVal / 0.45));
+        R = 195 * (1 - mN) + 18 * mN;
+        G = 85 * (1 - mN) + 150 * mN;
+        B = 38 * (1 - mN) + 215 * mN;
+      } else {
+        // Fuel / Risk thermal base
+        R = 25 + fVal * 195;
+        G = 45 + (1 - Math.abs(fVal - 0.5) * 2) * 110;
+        B = 60 + (1 - fVal) * 140;
+      }
+
+      if (roads[ri][ci] > 0.5) { R = 148; G = 138; B = 122; }
+      if (water[ri][ci] > 0.5) { R = 24; G = 68; B = 116; }
+      if (assets[ri][ci] >= 50) { R = R * 0.5 + 110; G = G * 0.5 + 45; B = B * 0.5 + 150; }
+
+      // Ember Spread crimson/orange heat scorch directly on terrain (just like screenshot!)
+      if (emberGrid) {
+        const eb = emberGrid[r0][c0] * (1 - fc) + emberGrid[r0][c1] * fc;
+        if (eb > 0.10) {
+          const a = Math.min(0.88, eb * 0.95);
+          const hR = eb > 0.65 ? 255 : (eb > 0.35 ? 235 : 155);
+          const hG = eb > 0.65 ? 195 : (eb > 0.35 ? 72 : 22);
+          const hB = eb > 0.65 ? 40 : 12;
+          R = R * (1 - a) + hR * a;
+          G = G * (1 - a) + hG * a;
+          B = B * (1 - a) + hB * a;
+        }
+      }
+
+      // Live containment overlays
+      if (liveState) {
+        const st = liveState[ri][ci];
+        const em = liveEmber ? liveEmber[ri][ci] : 0;
+        const cn = liveCone ? liveCone[ri][ci] : 0;
+        if (cn > 0.18 && st === 1) {
+          const a = Math.min(0.55, cn * 0.6);
+          R = R * (1 - a) + 235 * a; G = G * (1 - a) + 125 * a; B = B * (1 - a) + 18 * a;
+        }
+        if (em > 0.18 && st === 1) {
+          const a = Math.min(0.7, em * 0.72);
+          R = R * (1 - a) + 245 * a; G = G * (1 - a) + 60 * a; B = B * (1 - a) + 15 * a;
+        }
+        if (st === 2) { R = 255; G = 165; B = 28; }
+        else if (st === 3) { R = 26; G = 24; B = 28; }
+        else if (st === 4) { R = 0; G = 225; B = 255; }
+      }
+
+      // Operations Console discrete containment grid (0=UNBURNED, 1=BURNING, 2=BURNED, 3=FIREBREAK, 4=SUPPRESSED)
+      if (mcStateGrid) {
+        const ms = mcStateGrid[ri][ci];
+        if (ms === 1) { R = 255; G = 175; B = 32; }
+        else if (ms === 2) { R = R * 0.28 + 145 * 0.72; G = G * 0.28 + 38 * 0.72; B = B * 0.28 + 18 * 0.72; }
+        else if (ms === 3) { R = 24; G = 22; B = 28; }
+        else if (ms === 4) { R = 0; G = 225; B = 255; }
+      }
+
+      // THE BLACKOUT probability heatmap overlay
+      if (boGrid) {
+        const bv = boGrid[r0][c0] * (1 - fc) + boGrid[r0][c1] * fc;
+        if (bv > 0.06) {
+          const a = Math.min(0.88, bv * 0.95);
+          let bR = 230, bG = 40, bB = 20;
+          if (boLayerKey === 'uncertainty') { bR = 56; bG = 189; bB = 248; }
+          else if (boLayerKey === 'sensor_disagreement') { bR = 192; bG = 132; bB = 252; }
+          else if (boLayerKey === 'obs_coverage') { bR = 34; bG = 197; bB = 94; }
+          else if (bv > 0.65) { bR = 255; bG = 225; bB = 55; }
+          else if (bv > 0.35) { bR = 249; bG = 115; bB = 22; }
+          else { bR = 185; bG = 28; bB = 28; }
+          R = R * (1 - a) + bR * a;
+          G = G * (1 - a) + bG * a;
+          B = B * (1 - a) + bB * a;
+        }
+      }
+
+      // Viewing area highlight border
+      if (state.viewingArea) {
+        const va = state.viewingArea;
+        const onEdge =
+          ((Math.abs(ri - va.r0) <= 0 || Math.abs(ri - va.r1) <= 0) && ci >= va.c0 && ci <= va.c1) ||
+          ((Math.abs(ci - va.c0) <= 0 || Math.abs(ci - va.c1) <= 0) && ri >= va.r0 && ri <= va.r1);
+        if (onEdge) { R = 56; G = 189; B = 248; }
+      }
+
+      const o = (py * S + px) * 4;
+      d[o] = Math.max(0, Math.min(255, R));
+      d[o + 1] = Math.max(0, Math.min(255, G));
+      d[o + 2] = Math.max(0, Math.min(255, B));
+      d[o + 3] = 255;
+    }
+  }
+  c2.putImageData(img, 0, 0);
+
+  gl.bindTexture(gl.TEXTURE_2D, terrainTex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, off);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+}
+
+/* Helper to push a 3D colored vertex (x,y,z,r,g,b,a) */
+function pushV(arr, x, y, z, r, g, b, a) {
+  arr.push(x, y, z, r, g, b, a);
+}
+
+/* Build 3D Wind Vector Arrows floating above terrain — colored green -> orange -> vivid red */
+function buildWindArrowsGeometry() {
+  if (!gl || !state.terrain) return;
+  const runObj = state.mode === 'ember' && state.activeRunId ? state.runCache[state.activeRunId] : null;
+  let vecs = [];
+  if (state.mode === 'ember') {
+    if (runObj && state.overlays.wind_vectors) vecs = runObj.overlays.wind_vectors || [];
+    else if (!runObj && state.overlays.wind_vectors) vecs = state.windVectors || [];
+  } else if (state.showLiveWind && state.liveSnap && state.mode === 'live') {
+    vecs = state.liveSnap.wind_vectors || [];
+  } else if (state.mode === 'blackout' && state.boState) {
+    // Reconstructed causal wind vector field matching verified dataset convention: to=(-sin(f), -cos(f))
+    const w = state.boStage5?.wind_at_cutoff || state.boState.checkpoint.wind_at_cutoff;
+    const rad = (w.wind_from_deg * Math.PI) / 180;
+    const u_dc = -Math.sin(rad), u_dr = -Math.cos(rad);
+    for (let r = 2; r < N - 1; r += 3) {
+      for (let c = 2; c < N - 1; c += 3) {
+        const h0 = elevNormAt(r - u_dr * 0.8, c - u_dc * 0.8);
+        const h1 = elevNormAt(r + u_dr * 0.8, c + u_dc * 0.8);
+        const wUp = Math.max(-0.35, Math.min(0.45, (h1 - h0) * 12.0));
+        vecs.push([r, c, u_dr, u_dc, wUp, w.speed_ms]);
+      }
+    }
+  }
+
+  const out = [];
+  if (vecs.length > 0) {
+    for (let i = 0; i < vecs.length; i++) {
+      const [r, c, u_dr, u_dc, w_up, spd] = vecs[i];
+      const base = gridToWorld(r, c, 0.022);
+      // Scale arrow length slightly with speed
+      const spNorm = Math.max(0, Math.min(1, (spd - 4.0) / 14.0));
+      const len = 0.044 + spNorm * 0.022;
+      const headLen = len * 0.42;
+      const halfW = 0.0085 + spNorm * 0.003;
+
+      // Forward vector in world XZ + slope lift
+      let fx = u_dc, fz = u_dr, fy = w_up * 0.35;
+      const fl = Math.hypot(fx, fy, fz) || 1;
+      fx /= fl; fy /= fl; fz /= fl;
+      // Side perpendicular on XZ
+      let sx = -fz, sz = fx;
+      const sl = Math.hypot(sx, sz) || 1; sx /= sl; sz /= sl;
+
+      // Match screenshot color palette: emerald green (low) -> orange/amber -> bright crimson red (high/ridge)
+      let cr, cg, cb;
+      if (spNorm < 0.35) {
+        const t = spNorm / 0.35;
+        cr = 0.22 + t * 0.72; cg = 0.78 - t * 0.22; cb = 0.22 - t * 0.14;
+      } else {
+        const t = (spNorm - 0.35) / 0.65;
+        cr = 0.94 + t * 0.06; cg = 0.56 - t * 0.42; cb = 0.08 - t * 0.04;
+      }
+      const alpha = 0.92;
+
+      // Subtle tail & shaft triangle ribbon + crisp triangular arrowhead
+      const tx = base[0] - fx * len * 0.45;
+      const ty = base[1] - fy * len * 0.45;
+      const tz = base[2] - fz * len * 0.45;
+
+      const hx = base[0] + fx * len * 0.55;
+      const hy = base[1] + fy * len * 0.55;
+      const hz = base[2] + fz * len * 0.55;
+
+      const bx = hx - fx * headLen;
+      const by = hy - fy * headLen;
+      const bz = hz - fz * headLen;
+
+      // Shaft quad (thin)
+      const sw = halfW * 0.30;
+      pushV(out, tx - sx * sw, ty, tz - sz * sw, cr * 0.85, cg * 0.85, cb * 0.85, alpha);
+      pushV(out, tx + sx * sw, ty, tz + sz * sw, cr * 0.85, cg * 0.85, cb * 0.85, alpha);
+      pushV(out, bx + sx * sw, by, bz + sz * sw, cr, cg, cb, alpha);
+
+      pushV(out, tx - sx * sw, ty, tz - sz * sw, cr * 0.85, cg * 0.85, cb * 0.85, alpha);
+      pushV(out, bx + sx * sw, by, bz + sz * sw, cr, cg, cb, alpha);
+      pushV(out, bx - sx * sw, by, bz - sz * sw, cr, cg, cb, alpha);
+
+      // Arrowhead triangle
+      pushV(out, hx, hy + 0.002, hz, Math.min(1, cr + 0.1), Math.min(1, cg + 0.06), cb, alpha);
+      pushV(out, bx - sx * halfW, by, bz - sz * halfW, cr * 0.9, cg * 0.85, cb, alpha);
+      pushV(out, bx + sx * halfW, by, bz + sz * halfW, cr * 0.9, cg * 0.85, cb, alpha);
+    }
+  }
+  colorCounts.wind = out.length / 7;
+  gl.bindBuffer(gl.ARRAY_BUFFER, colorBuffers.wind);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(out), gl.DYNAMIC_DRAW);
+}
+
+/* Push a faceted glowing 3D pillar/diamond cone (yellow core -> orange -> red matching screenshot!) */
+function pushEmberPillar(out, r, c, prob, core) {
+  const base = gridToWorld(r, c, 0.004);
+  const h = 0.022 + prob * 0.038 + core * 0.024;
+  const rad = 0.011 + prob * 0.009;
+  const cx = base[0], cy = base[1], cz = base[2];
+
+  // Bright yellow incandescent core -> vivid orange -> deep crimson red
+  const heat = Math.max(0, Math.min(1, core * 0.85 + prob * 0.35));
+  let cr, cg, cb;
+  if (heat > 0.62) {
+    const t = (heat - 0.62) / 0.38;
+    cr = 1.0; cg = 0.72 + t * 0.25; cb = 0.12 + t * 0.22;
+  } else if (heat > 0.32) {
+    const t = (heat - 0.32) / 0.30;
+    cr = 0.98; cg = 0.22 + t * 0.50; cb = 0.04 + t * 0.08;
+  } else {
+    const t = heat / 0.32;
+    cr = 0.65 + t * 0.33; cg = 0.05 + t * 0.17; cb = 0.04;
+  }
+
+  const sides = 5;
+  const topY = cy + h;
+  const midY = cy + h * 0.48;
+  for (let s = 0; s < sides; s++) {
+    const a0 = (s / sides) * Math.PI * 2;
+    const a1 = ((s + 1) / sides) * Math.PI * 2;
+    const x0 = cx + Math.cos(a0) * rad, z0 = cz + Math.sin(a0) * rad;
+    const x1 = cx + Math.cos(a1) * rad, z1 = cz + Math.sin(a1) * rad;
+    const shade = 0.78 + 0.22 * Math.cos(a0 - 0.6);
+
+    // Lower tapering cone
+    pushV(out, cx, cy, cz, cr * 0.55, cg * 0.22, cb * 0.2, 0.95);
+    pushV(out, x0, midY, z0, cr * shade, cg * shade, cb, 0.96);
+    pushV(out, x1, midY, z1, cr * shade, cg * shade, cb, 0.96);
+
+    // Upper blazing crown cap
+    pushV(out, cx, topY, cz, Math.min(1, cr + 0.12), Math.min(1, cg + 0.22), Math.min(1, cb + 0.14), 0.98);
+    pushV(out, x1, midY, z1, cr * shade, cg * shade, cb, 0.96);
+    pushV(out, x0, midY, z0, cr * shade, cg * shade, cb, 0.96);
+  }
+}
+
+/* Build 3D Glowing Ember Spread Markers & Live Agent Markers */
+function buildEmberAndAgentGeometry() {
+  if (!gl || !state.terrain) return;
+  const out = [];
+
+  if (state.mode === 'ember') {
+    const runObj = state.activeRunId ? state.runCache[state.activeRunId] : null;
+    if (runObj && state.overlays.emberspread) {
+      const markers = runObj.overlays.ember_markers || [];
+      for (let i = 0; i < markers.length; i++) {
+        const [r, c, prob, core] = markers[i];
+        pushEmberPillar(out, r, c, prob, core);
+      }
+    }
+    // Render active pinned / VIIRS hotspots as tall incandescent yellow beacons
+    for (let i = 0; i < state.hotspots.length; i++) {
+      const hs = state.hotspots[i];
+      pushEmberPillar(out, hs.r, hs.c, 0.95, 1.0);
+    }
+  } else if (state.mode === 'blackout' && state.boState) {
+    const lk = document.getElementById('boLayer')?.value || 'p_new_affected_6';
+    const grid = getBlackoutLayerGrid(lk);
+    if (grid) {
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          const v = grid[r][c];
+          if (v >= 0.22) pushEmberPillar(out, r, c, v, Math.min(1, v * 1.1));
+        }
+      }
+    }
+  } else if (state.mode === 'mission') {
+    if (state.mcStage5Grid) {
+      for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+        const v = state.mcStage5Grid[r][c];
+        if (v >= 0.22) pushEmberPillar(out, r, c, v, Math.min(1, v * 1.1));
+      }
+    }
+    const units = state.mcContainRes?.units_final || [];
+    for (const u of units) {
+      const p = gridToWorld(u.r, u.c, 0.045);
+      const col = u.available ? [0.22, 0.88, 1.0] : [0.95, 0.45, 0.22];
+      const rad = 0.025, h = 0.055;
+      for (let s = 0; s < 4; s++) {
+        const a0 = (s / 4) * Math.PI * 2, a1 = ((s + 1) / 4) * Math.PI * 2;
+        pushV(out, p[0], p[1] + h, p[2], col[0], col[1], col[2], 1);
+        pushV(out, p[0] + Math.cos(a0)*rad, p[1], p[2] + Math.sin(a0)*rad, col[0]*0.7, col[1]*0.7, col[2]*0.7, 1);
+        pushV(out, p[0] + Math.cos(a1)*rad, p[1], p[2] + Math.sin(a1)*rad, col[0]*0.7, col[1]*0.7, col[2]*0.7, 1);
+      }
+    }
+  } else if (state.mode === 'live' && state.liveSnap) {
+    const st = state.liveSnap.state_grid;
+    const bi = state.liveSnap.burn_intensity;
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        if (st[r][c] === 2) {
+          pushEmberPillar(out, r, c, Math.max(0.45, bi[r][c]), bi[r][c]);
+        }
+      }
+    }
+    // 3D Agent markers (Drones elevated high cyan, Crews green, Tankers blue)
+    for (const ag of state.liveSnap.telemetry.agents) {
+      const yOff = ag.role === 'drone' ? 0.14 : 0.032;
+      const p = gridToWorld(ag.r, ag.c, yOff);
+      const col = ag.role === 'drone' ? [0.22, 0.85, 1.0] : (ag.role === 'tanker' ? [0.35, 0.62, 1.0] : [0.20, 0.92, 0.42]);
+      const rad = 0.022;
+      const h = ag.role === 'drone' ? 0.024 : 0.042;
+      for (let s = 0; s < 4; s++) {
+        const a0 = (s / 4) * Math.PI * 2, a1 = ((s + 1) / 4) * Math.PI * 2;
+        pushV(out, p[0], p[1] + h, p[2], col[0], col[1], col[2], 1);
+        pushV(out, p[0] + Math.cos(a0)*rad, p[1], p[2] + Math.sin(a0)*rad, col[0]*0.75, col[1]*0.75, col[2]*0.75, 1);
+        pushV(out, p[0] + Math.cos(a1)*rad, p[1], p[2] + Math.sin(a1)*rad, col[0]*0.75, col[1]*0.75, col[2]*0.75, 1);
+      }
+    }
+  }
+
+  colorCounts.embers = out.length / 7;
+  gl.bindBuffer(gl.ARRAY_BUFFER, colorBuffers.embers);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(out), gl.DYNAMIC_DRAW);
+}
+
+/* Build 3D Perimeter Contour Lines & Live Agent A* Paths */
+function buildPerimetersAndPaths() {
+  if (!gl || !state.terrain) return;
+  const out = [];
+
+  const pushSegs = (segs, r, g, b, yOff) => {
+    if (!segs) return;
+    for (let i = 0; i < segs.length; i++) {
+      const [r0, c0, r1, c1] = segs[i];
+      const p0 = gridToWorld(r0 - 0.5, c0 - 0.5, yOff);
+      const p1 = gridToWorld(r1 - 0.5, c1 - 0.5, yOff);
+      pushV(out, p0[0], p0[1], p0[2], r, g, b, 0.96);
+      pushV(out, p1[0], p1[1], p1[2], r, g, b, 0.96);
+    }
+  };
+
+  if (state.mode === 'ember' && state.activeRunId && state.runCache[state.activeRunId]) {
+    const ov = state.runCache[state.activeRunId].overlays;
+    if (state.overlays.fireperim_0) pushSegs(ov.fireperim_0, 1.0, 0.94, 0.25, 0.014);
+    if (state.overlays.fireperim_1) pushSegs(ov.fireperim_1, 1.0, 0.58, 0.14, 0.016);
+    if (state.overlays.fireperim_2) pushSegs(ov.fireperim_2, 0.98, 0.26, 0.42, 0.018);
+  } else if (state.mode === 'mission' && state.mcStage5Grid) {
+    const hot = [];
+    for (let i = 0; i < N; i += 1) {
+      for (let j = 0; j < N; j += 1) {
+        if (state.mcStage5Grid[i][j] >= 0.45) hot.push([i, j]);
+      }
+    }
+    if (hot.length > 0) {
+      const pick = hot[Math.floor(Math.random() * hot.length)];
+      r = pick[0]; c = pick[1];
+    } else { s.life = 0; s.maxLife = 0.01; return; }
+  } else if (state.mode === 'live' && state.liveSnap) {
+    for (const ag of state.liveSnap.telemetry.agents) {
+      if (!ag.path || ag.path.length < 1) continue;
+      const col = ag.role === 'drone' ? [0.22, 0.85, 1.0] : (ag.role === 'tanker' ? [0.38, 0.65, 1.0] : [0.25, 0.95, 0.45]);
+      const yOff = ag.role === 'drone' ? 0.14 : 0.024;
+      let prev = gridToWorld(ag.r, ag.c, yOff);
+      for (const [pr, pc] of ag.path) {
+        const cur = gridToWorld(pr, pc, yOff);
+        pushV(out, prev[0], prev[1], prev[2], col[0], col[1], col[2], 0.85);
+        pushV(out, cur[0], cur[1], cur[2], col[0], col[1], col[2], 0.85);
+        prev = cur;
+      }
+    }
+  }
+
+  colorCounts.lines = out.length / 7;
+  gl.bindBuffer(gl.ARRAY_BUFFER, colorBuffers.lines);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(out), gl.DYNAMIC_DRAW);
+}
+
+/* Drifting 3D buoyant ember sparks advected by terrain-deflected wind */
+const MAX_SPARKS = 180;
+const sparks = [];
+function resetSpark(s, forceRandom = false) {
+  let r = 34, c = 24;
+  if (state.mode === 'ember' && state.activeRunId && state.runCache[state.activeRunId]) {
+    const ms = state.runCache[state.activeRunId].overlays.ember_markers;
+    if (ms && ms.length > 0) {
+      const pick = ms[Math.floor(Math.random() * ms.length)];
+      r = pick[0]; c = pick[1];
+    }
+  } else if (state.mode === 'mission' && state.mcStage5Grid) {
+    const hot = [];
+    for (let i = 0; i < N; i += 1) {
+      for (let j = 0; j < N; j += 1) {
+        if (state.mcStage5Grid[i][j] >= 0.45) hot.push([i, j]);
+      }
+    }
+    if (hot.length > 0) {
+      const pick = hot[Math.floor(Math.random() * hot.length)];
+      r = pick[0]; c = pick[1];
+    } else { s.life = 0; s.maxLife = 0.01; return; }
+  } else if (state.mode === 'live' && state.liveSnap) {
+    const st = state.liveSnap.state_grid;
+    const burning = [];
+    for (let i = 0; i < N; i += 1) for (let j = 0; j < N; j += 1) if (st[i][j] === 2) burning.push([i, j]);
+    if (burning.length > 0) {
+      const pick = burning[Math.floor(Math.random() * burning.length)];
+      r = pick[0]; c = pick[1];
+    } else { s.life = 0; s.maxLife = 0.01; return; }
+  } else if (state.hotspots.length > 0) {
+    const pick = state.hotspots[Math.floor(Math.random() * state.hotspots.length)];
+    r = pick.r; c = pick.c;
+  } else {
+    s.life = 0; s.maxLife = 0.01; return;
+  }
+  const wp = gridToWorld(r + (Math.random() - 0.5) * 1.4, c + (Math.random() - 0.5) * 1.4, 0.018);
+  s.x = wp[0]; s.y = wp[1]; s.z = wp[2];
+  s.maxLife = 1.4 + Math.random() * 2.2;
+  s.life = forceRandom ? Math.random() * s.maxLife : s.maxLife;
+  s.size = 90 + Math.random() * 140;
+  s.hot = Math.random();
+}
+for (let i = 0; i < MAX_SPARKS; i++) sparks.push({ x: 0, y: -10, z: 0, life: 0, maxLife: 1, size: 100, hot: 0.5 });
+
+function updateAndDrawSparks(vp, dt) {
+  const rad = (state.weather.wind_dir_deg * Math.PI) / 180;
+  const spd = 0.04 + state.weather.wind_speed_ms * 0.011;
+  const vx = Math.cos(rad) * spd;
+  const vz = -Math.sin(rad) * spd;
+
+  const data = new Float32Array(MAX_SPARKS * 8);
+  let active = 0;
+  for (let i = 0; i < MAX_SPARKS; i++) {
+    const s = sparks[i];
+    s.life -= dt;
+    if (s.life <= 0) {
+      resetSpark(s, false);
+      if (s.life <= 0) continue;
+    }
+    const age = 1.0 - s.life / s.maxLife;
+    s.x += (vx + Math.sin(animTime * 3.0 + i) * 0.018) * dt;
+    s.z += (vz + Math.cos(animTime * 2.7 + i) * 0.018) * dt;
+    s.y += (0.055 * (1.0 - age * 1.35)) * dt;
+
+    const a = Math.sin(age * Math.PI) * 0.92;
+    const o = active * 8;
+    data[o] = s.x; data[o + 1] = s.y; data[o + 2] = s.z;
+    data[o + 3] = 1.0;
+    data[o + 4] = 0.35 + s.hot * 0.62;
+    data[o + 5] = 0.06 + s.hot * 0.25;
+    data[o + 6] = a;
+    data[o + 7] = s.size * (0.7 + (1 - age) * 0.5);
+    active++;
+  }
+  if (active === 0) return;
+
+  gl.useProgram(progPoints);
+  gl.uniformMatrix4fv(gl.getUniformLocation(progPoints, 'uVP'), false, vp);
+  gl.bindBuffer(gl.ARRAY_BUFFER, particleVBO);
+  gl.bufferData(gl.ARRAY_BUFFER, data.subarray(0, active * 8), gl.DYNAMIC_DRAW);
+
+  const stride = 8 * 4;
+  const locP = gl.getAttribLocation(progPoints, 'aPos');
+  const locC = gl.getAttribLocation(progPoints, 'aCol');
+  const locS = gl.getAttribLocation(progPoints, 'aSize');
+  gl.enableVertexAttribArray(locP); gl.vertexAttribPointer(locP, 3, gl.FLOAT, false, stride, 0);
+  gl.enableVertexAttribArray(locC); gl.vertexAttribPointer(locC, 4, gl.FLOAT, false, stride, 12);
+  gl.enableVertexAttribArray(locS); gl.vertexAttribPointer(locS, 1, gl.FLOAT, false, stride, 28);
+
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+  gl.depthMask(false);
+  gl.drawArrays(gl.POINTS, 0, active);
+  gl.depthMask(true);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+}
+
+function drawColorBuffer(buf, count, mode, vp) {
+  if (count <= 0) return;
+  gl.useProgram(progColor);
+  gl.uniformMatrix4fv(gl.getUniformLocation(progColor, 'uVP'), false, vp);
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  const stride = 7 * 4;
+  const locP = gl.getAttribLocation(progColor, 'aPos');
+  const locC = gl.getAttribLocation(progColor, 'aCol');
+  gl.enableVertexAttribArray(locP); gl.vertexAttribPointer(locP, 3, gl.FLOAT, false, stride, 0);
+  gl.enableVertexAttribArray(locC); gl.vertexAttribPointer(locC, 4, gl.FLOAT, false, stride, 12);
+  gl.drawArrays(mode, 0, count);
+}
+
+function rebuildDynamicGeometry() {
+  buildWindArrowsGeometry();
+  buildEmberAndAgentGeometry();
+  buildPerimetersAndPaths();
+}
+
+/* Main 60 FPS Render Loop */
+let lastFrame = performance.now();
+function renderLoop(now) {
+  const dt = Math.min(0.05, (now - lastFrame) * 0.001);
+  lastFrame = now;
+  animTime += dt;
+
+  if (gl && terrainVBO) {
+    // Smooth camera inertia
+    cam.yaw += (cam.targetYaw - cam.yaw) * Math.min(1, dt * 10);
+    cam.pitch += (cam.targetPitch - cam.pitch) * Math.min(1, dt * 10);
+    cam.dist += (cam.targetDist - cam.dist) * Math.min(1, dt * 10);
+
+    const cv = document.getElementById('glCanvas');
+    const aspect = cv.width / Math.max(1, cv.height);
+    const eye = getEye();
+    const proj = mat4Perspective(0.76, aspect, 0.05, 18.0);
+    const view = mat4LookAt(eye, [cam.tx, cam.ty, cam.tz], [0, 1, 0]);
+    const vp = mat4Mul(proj, view);
+    lastVP = vp;
+
+    gl.clearColor(0.06, 0.08, 0.10, 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+    // 1. Terrain mesh
+    gl.useProgram(progTerrain);
+    gl.uniformMatrix4fv(gl.getUniformLocation(progTerrain, 'uVP'), false, vp);
+    gl.uniform3fv(gl.getUniformLocation(progTerrain, 'uEye'), eye);
+    gl.uniform1f(gl.getUniformLocation(progTerrain, 'uFogAmt'), state.mode === 'live' ? state.weather.fog_level : 0.0);
+
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, terrainTex);
+    gl.uniform1i(gl.getUniformLocation(progTerrain, 'uTex'), 0);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, terrainVBO);
+    const stride = 8 * 4;
+    const lp = gl.getAttribLocation(progTerrain, 'aPos');
+    const ln = gl.getAttribLocation(progTerrain, 'aNorm');
+    const lu = gl.getAttribLocation(progTerrain, 'aUV');
+    gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 3, gl.FLOAT, false, stride, 0);
+    gl.enableVertexAttribArray(ln); gl.vertexAttribPointer(ln, 3, gl.FLOAT, false, stride, 12);
+    gl.enableVertexAttribArray(lu); gl.vertexAttribPointer(lu, 2, gl.FLOAT, false, stride, 24);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, terrainIBO);
+    gl.drawElements(gl.TRIANGLES, terrainIndexCount, gl.UNSIGNED_SHORT, 0);
+
+    // 2. Wind arrows
+    drawColorBuffer(colorBuffers.wind, colorCounts.wind, gl.TRIANGLES, vp);
+    // 3. Perimeters & A* paths
+    gl.lineWidth(2.0);
+    drawColorBuffer(colorBuffers.lines, colorCounts.lines, gl.LINES, vp);
+    // 4. 3D glowing ember pillars & agent markers
+    drawColorBuffer(colorBuffers.embers, colorCounts.embers, gl.TRIANGLES, vp);
+    // 5. Drifting animated embers with additive bloom
+    updateAndDrawSparks(vp, dt);
+  } else if (useFallback) {
+    renderFallback2D();
+  }
+  requestAnimationFrame(renderLoop);
+}
+
+/* Minimal graceful 2D fallback if WebGL context is unavailable */
+function renderFallback2D() {
+  if (!state.terrain) return;
+  const cv = document.getElementById('fallbackCanvas');
+  const ctx = cv.getContext('2d');
+  const w = cv.width, h = cv.height;
+  const cw = w / N, ch = h / N;
+  const e = state.terrain.elevation;
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const en = (e[r][c] - minElev) / Math.max(maxElev - minElev, 1);
+    ctx.fillStyle = `rgb(${28 + en*45},${44 + en*55},${28 + en*20})`;
+    ctx.fillRect(c * cw, r * ch, cw + 0.5, ch + 0.5);
+  }
+  const runObj = state.activeRunId ? state.runCache[state.activeRunId] : null;
+  if (runObj && state.overlays.emberspread) {
+    for (const [r, c, prob, core] of runObj.overlays.ember_markers) {
+      ctx.fillStyle = core > 0.6 ? '#fde047' : (prob > 0.4 ? '#f97316' : '#dc2626');
+      ctx.fillRect(c * cw, r * ch, cw, ch);
+    }
+  }
+}
+
+/* ============================================================================
+   MOUSE / POINTER INTERACTION (ORBIT, PAN, ZOOM, HOVER, CLICK TOOLS)
+   ============================================================================ */
+function setupPointerControls() {
+  const cv = document.getElementById('glCanvas');
+  let dragging = false, btn = 0, lx = 0, ly = 0, moved = 0;
+
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+  cv.addEventListener('mousedown', (e) => {
+    dragging = true; btn = e.button; lx = e.clientX; ly = e.clientY; moved = 0;
+  });
+  window.addEventListener('mouseup', async (e) => {
+    if (!dragging) return;
+    dragging = false;
+    if (moved < 6) {
+      const cell = pickTerrainCell(e.clientX, e.clientY);
+      if (cell) await handleTerrainClick(cell, e);
+    }
+  });
+  window.addEventListener('mousemove', (e) => {
+    if (dragging) {
+      const dx = e.clientX - lx, dy = e.clientY - ly;
+      moved += Math.hypot(dx, dy);
+      lx = e.clientX; ly = e.clientY;
+      if (btn === 2 || e.shiftKey) {
+        const pan = cam.dist * 0.0014;
+        const rx = Math.cos(cam.yaw), rz = -Math.sin(cam.yaw);
+        const fx = -Math.sin(cam.yaw), fz = -Math.cos(cam.yaw);
+        cam.tx = Math.max(-0.9, Math.min(0.9, cam.tx - (dx * rx - dy * fx) * pan));
+        cam.tz = Math.max(-0.9, Math.min(0.9, cam.tz - (dx * rz - dy * fz) * pan));
+      } else {
+        cam.targetYaw -= dx * 0.0065;
+        cam.targetPitch = Math.max(0.28, Math.min(1.42, cam.targetPitch + dy * 0.006));
+      }
+      return;
+    }
+    // Live terrain hover tooltip
+    const cell = pickTerrainCell(e.clientX, e.clientY);
+    const tip = document.getElementById('hoverTip');
+    if (cell && state.terrain) {
+      const { r, c } = cell;
+      const elevM = state.terrain.elevation[r][c];
+      const slp = state.terrain.slope[r][c];
+      const fl = state.terrain.fuel[r][c];
+      const runObj = state.mode === 'ember' && state.activeRunId ? state.runCache[state.activeRunId] : null;
+      const eProb = runObj ? runObj.overlays.emberspread[r][c] : 0;
+      const rect = cv.getBoundingClientRect();
+      tip.style.left = Math.min(rect.width - 170, e.clientX - rect.left + 14) + 'px';
+      tip.style.top = Math.min(rect.height - 95, e.clientY - rect.top + 12) + 'px';
+      tip.style.display = 'block';
+      tip.innerHTML = `
+        <b>Cell [${r}, ${c}]</b><br>
+        Elev: ${elevM.toFixed(0)} m | Slope: ${slp.toFixed(1)}°<br>
+        Fuel: ${(fl * 100).toFixed(0)}% | Wind: ${state.weather.wind_speed_ms} m/s
+        ${runObj ? `<br>Ember Prob: <span style="color:#fde047;">${(eProb * 100).toFixed(0)}%</span>` : ''}
+      `;
+    } else {
+      tip.style.display = 'none';
+    }
+  });
+  cv.addEventListener('mouseleave', () => { document.getElementById('hoverTip').style.display = 'none'; });
+  cv.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    cam.targetDist = Math.max(0.75, Math.min(3.6, cam.targetDist + e.deltaY * 0.0014));
+  }, { passive: false });
+}
+
+async function handleTerrainClick(cell, e) {
+  if (state.mode === 'live') {
+    const action = document.getElementById('clickTool').value;
+    await apiFetch('/api/intervene', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action, r: cell.r, c: cell.c }),
+    });
+    showToast(`Applied ${action} at (${cell.r}, ${cell.c})`, 1400);
+    return;
+  }
+
+  if (state.selectingArea) {
+    if (!state.areaStartCell) {
+      state.areaStartCell = cell;
+      showToast(`Corner 1 set at (${cell.r}, ${cell.c}) — click opposite corner`, 3200);
+    } else {
+      const r0 = Math.min(state.areaStartCell.r, cell.r);
+      const r1 = Math.max(state.areaStartCell.r, cell.r);
+      const c0 = Math.min(state.areaStartCell.c, cell.c);
+      const c1 = Math.max(state.areaStartCell.c, cell.c);
+      state.viewingArea = { r0, r1, c0, c1 };
+      state.selectingArea = false;
+      state.areaStartCell = null;
+      document.getElementById('btnArea').textContent = 'Set Viewing Area';
+      document.getElementById('areaStatus').textContent = `Viewing Area: [${r0}-${r1}, ${c0}-${c1}]`;
+      updateCanvasCursor();
+      rebuildTerrainTexture();
+      showToast('Viewing area locked!');
+    }
+    return;
+  }
+
+  if (state.pinMode || e.shiftKey) {
+    const b = state.terrain.bbox;
+    const lat = b.lat_max - (cell.r / (N - 1)) * (b.lat_max - b.lat_min);
+    const lon = b.lon_min + (cell.c / (N - 1)) * (b.lon_max - b.lon_min);
+    state.hotspots.push({
+      r: cell.r, c: cell.c,
+      lat: +lat.toFixed(5), lon: +lon.toFixed(5),
+      frp_mw: 95.0, brightness_k: 355.0, confidence: 'high', sensor: 'MANUAL_PIN',
+    });
+    document.getElementById('hotspotBadge').textContent = `${state.hotspots.length} hotspot(s) ready`;
+    rebuildDynamicGeometry();
+    showToast(`Pinned hotspot (${cell.r}, ${cell.c})`, 1600);
+  }
+}
+
+/* ============================================================================
+   EMBER SPREAD MODEL API & OUTPUTS TABLE
+   ============================================================================ */
+function toggleViewingAreaMode() {
+  state.selectingArea = !state.selectingArea;
+  state.pinMode = false;
+  state.areaStartCell = null;
+  document.getElementById('btnArea').textContent = state.selectingArea ? 'Click Corner 1...' : 'Set Viewing Area';
+  document.getElementById('btnPin').textContent = '+ Pin Hotspot';
+  updateCanvasCursor();
+  if (state.selectingArea) showToast('Click two opposite corners on the 3D terrain', 3500);
+}
+
+function togglePinMode() {
+  state.pinMode = !state.pinMode;
+  state.selectingArea = false;
+  document.getElementById('btnPin').textContent = state.pinMode ? 'Done Pinning' : '+ Pin Hotspot';
+  document.getElementById('btnArea').textContent = 'Set Viewing Area';
+  updateCanvasCursor();
+  if (state.pinMode) showToast('Click on 3D terrain to pin ignition hotspots', 3000);
+}
+
+async function getViirsHotspots() {
+  const dateVal = document.getElementById('startDate').value;
+  document.getElementById('btnViirs').disabled = true;
+  showToast('Querying VIIRS thermal anomalies...', 2000);
+  try {
+    const res = await apiFetch('/api/ember/viirs', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ date: dateVal, count: 5 }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+    state.hotspots = data.hotspots || [];
+    document.getElementById('hotspotBadge').textContent = `${state.hotspots.length} simulated hotspots`;
+    rebuildDynamicGeometry();
+    focusHotspot();
+    showToast(`Generated ${state.hotspots.length} offline simulated hotspots (not live NASA FIRMS)`, 3500);
+  } catch (err) {
+    showToast(`Hotspot error: ${err.message}`, 3500);
+  } finally {
+    document.getElementById('btnViirs').disabled = false;
+  }
+}
+
+function clearMap() {
+  state.activeRunId = null;
+  state.expandedRunId = null;
+  state.hotspots = [];
+  state.viewingArea = null;
+  state.selectingArea = false;
+  state.pinMode = false;
+  document.getElementById('hotspotBadge').textContent = '';
+  document.getElementById('areaStatus').textContent = 'Viewing Area: Full 6.4×6.4 km';
+  document.getElementById('btnArea').textContent = 'Set Viewing Area';
+  document.getElementById('btnPin').textContent = '+ Pin Hotspot';
+  updateCanvasCursor();
+  rebuildTerrainTexture();
+  rebuildDynamicGeometry();
+  renderRunsTable();
+  showToast('Map cleared');
+}
+
+async function runEmberAnalysisUI() {
+  const dateVal = document.getElementById('startDate').value || '2026-12-20';
+  const tempName = `nilgiris_${dateVal.replaceAll('-', '')}_${new Date().toTimeString().slice(0,5).replace(':','')}`;
+  state.processingRow = { id: '__proc__', name: tempName, status: 'processing' };
+  renderRunsTable();
+  document.getElementById('btnRun').disabled = true;
+  showToast('Running Ember Spread ensemble & terrain wind deflection...', 4000);
+
+  try {
+    const res = await apiFetch('/api/ember/analyze', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: tempName,
+        date: dateVal,
+        hotspots: state.hotspots,
+        viewing_area: state.viewingArea,
+        temp_c: state.weather.temp_c,
+        humidity_pct: state.weather.humidity_pct,
+        wind_speed_ms: state.weather.wind_speed_ms,
+        wind_dir_deg: state.weather.wind_dir_deg,
+        runs: 10,
+        horizon_ticks: 18,
+      }),
+    });
+    const record = await res.json();
+    if (!res.ok) throw new Error(record.detail || `HTTP ${res.status}`);
+    state.processingRow = null;
+    state.runCache[record.id] = record;
+    state.hotspots = [];
+    document.getElementById('hotspotBadge').textContent = '';
+    await loadRunsList();
+    // Auto-select and expand the newly created run with Results overlays active
+    await selectRunResults(record.id, true);
+    showToast(`Analysis complete: ${record.metrics.total_area_ha} ha predicted`);
+  } catch (err) {
+    state.processingRow = null;
+    renderRunsTable();
+    showToast('Analysis failed: ' + err.message, 4000);
+  } finally {
+    document.getElementById('btnRun').disabled = false;
+  }
+}
+
+async function loadRunsList() {
+  const res = await fetch('/api/ember/runs');
+  const data = await res.json();
+  state.runs = data.runs || [];
+  document.getElementById('runsCount').textContent = `${state.runs.length} runs`;
+  renderRunsTable();
+}
+
+async function ensureRunLoaded(id) {
+  if (!state.runCache[id]) {
+    const res = await fetch(`/api/ember/runs/${id}`);
+    if (res.ok) state.runCache[id] = await res.json();
+  }
+  return state.runCache[id];
+}
+
+async function selectRunResults(id, forceOpen = false) {
+  if (!forceOpen && state.expandedRunId === id) {
+    state.expandedRunId = null;
+    renderRunsTable();
+    return;
+  }
+  const run = await ensureRunLoaded(id);
+  if (!run) return;
+  state.activeRunId = id;
+  state.expandedRunId = id;
+  state.overlays = {
+    emberspread: true,
+    fireperim_0: true,
+    fireperim_1: false,
+    fireperim_2: false,
+    wind_vectors: true,
+  };
+  renderRunsTable();
+  rebuildTerrainTexture();
+  rebuildDynamicGeometry();
+  // Gently center on the fire cluster
+  if (run.hotspots && run.hotspots.length > 0) {
+    const wp = gridToWorld(run.hotspots[0].r, run.hotspots[0].c);
+    cam.tx = wp[0] * 0.45; cam.tz = wp[2] * 0.45; cam.ty = wp[1] * 0.6 + 0.08;
+  }
+}
+
+function toggleOverlay(key, checked) {
+  state.overlays[key] = checked;
+  if (key === 'emberspread') rebuildTerrainTexture();
+  rebuildDynamicGeometry();
+}
+
+async function deleteRun(id) {
+  if (!window.confirm('Delete this simulation run from history?')) return;
+  const res = await apiFetch(`/api/ember/runs/${id}`, { method: 'DELETE' });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    showToast(`Delete failed: ${err.detail || res.status}`, 3200);
+    return;
+  }
+  delete state.runCache[id];
+  if (state.activeRunId === id) state.activeRunId = null;
+  if (state.expandedRunId === id) state.expandedRunId = null;
+  await loadRunsList();
+  rebuildTerrainTexture();
+  rebuildDynamicGeometry();
+}
+
+function renderRunsTable() {
+  const tb = document.getElementById('runsTableBody');
+  const rows = [];
+  if (state.processingRow) {
+    rows.push(`
+      <tr class="run-row">
+        <td class="fire-name" title="${state.processingRow.name}">${state.processingRow.name}</td>
+        <td><span class="processing-txt">Processing...</span></td>
+        <td><button class="btn btn-yellow btn-sm" disabled>Metrics</button></td>
+        <td><button class="btn btn-red btn-sm" disabled>Delete</button></td>
+      </tr>
+    `);
+  }
+  for (const r of state.runs) {
+    const isExp = state.expandedRunId === r.id;
+    rows.push(`
+      <tr class="run-row" style="${state.activeRunId === r.id ? 'background:rgba(37,99,235,0.10);' : ''}">
+        <td class="fire-name" title="${r.name}">${r.name}</td>
+        <td><button class="btn btn-blue btn-sm" onclick="selectRunResults('${r.id}')">Results</button></td>
+        <td><button class="btn btn-yellow btn-sm" onclick="openMetrics('${r.id}')">Metrics</button></td>
+        <td><button class="btn-del-ghost" onclick="deleteRun('${r.id}')" title="Delete this run">Delete</button></td>
+      </tr>
+    `);
+    if (isExp) {
+      const windName = r.wind_layer_name || `wind_vectors_${r.date_tag}_60_meters_agl`;
+      rows.push(`
+        <tr class="overlay-row">
+          <td colspan="4">
+            <div class="overlay-list">
+              <label class="overlay-item">
+                <input type="checkbox" ${state.overlays.emberspread ? 'checked' : ''} onchange="toggleOverlay('emberspread', this.checked)">
+                <span class="ov-swatch" style="background:linear-gradient(90deg,#dc2626,#f97316,#fde047);"></span>
+                <span class="ov-label">Ember Spread Heatmap</span>
+              </label>
+              <label class="overlay-item">
+                <input type="checkbox" ${state.overlays.fireperim_0 ? 'checked' : ''} onchange="toggleOverlay('fireperim_0', this.checked)">
+                <span class="ov-swatch" style="background:#fde047;"></span>
+                <span class="ov-label">Perimeter — Early (T+60m)</span>
+              </label>
+              <label class="overlay-item">
+                <input type="checkbox" ${state.overlays.fireperim_1 ? 'checked' : ''} onchange="toggleOverlay('fireperim_1', this.checked)">
+                <span class="ov-swatch" style="background:#fb923c;"></span>
+                <span class="ov-label">Perimeter — Mid (T+120m)</span>
+              </label>
+              <label class="overlay-item">
+                <input type="checkbox" ${state.overlays.fireperim_2 ? 'checked' : ''} onchange="toggleOverlay('fireperim_2', this.checked)">
+                <span class="ov-swatch" style="background:#f43f5e;"></span>
+                <span class="ov-label">Perimeter — Full (T+180m)</span>
+              </label>
+              <label class="overlay-item">
+                <input type="checkbox" ${state.overlays.wind_vectors ? 'checked' : ''} onchange="toggleOverlay('wind_vectors', this.checked)">
+                <span class="ov-swatch" style="background:linear-gradient(90deg,#22c55e,#ef4444);"></span>
+                <span class="ov-label">Wind Vectors (60m AGL)</span>
+              </label>
+            </div>
+          </td>
+        </tr>
+      `);
+    }
+  }
+  if (rows.length === 0) {
+    rows.push(`<tr><td colspan="4" style="padding:18px;text-align:center;color:#9ca3af;">No analysis runs stored yet. Pin hotspots (or Sim Hotspots) and click <b>Run Analysis</b>.</td></tr>`);
+  }
+  tb.innerHTML = rows.join('');
+}
+
+/* Metrics Modal with inline SVG Progression Chart */
+async function openMetrics(id) {
+  const run = await ensureRunLoaded(id);
+  if (!run) return;
+  const m = run.metrics;
+  document.getElementById('metricsTitle').textContent = `Metrics — ${run.name}`;
+  const curve = m.area_curve || [];
+  const maxA = Math.max(10, ...curve.map(p => p.area_ha));
+  const maxT = Math.max(30, ...curve.map(p => p.t_min));
+  const W = 480, H = 120, pad = 28;
+  const pts = curve.map(p => {
+    const x = pad + (p.t_min / maxT) * (W - pad * 1.5);
+    const y = (H - pad) - (p.area_ha / maxA) * (H - pad * 1.5);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+  const areaPts = `${pad},${H - pad} ${pts} ${W - pad * 0.5},${H - pad}`;
+
+  document.getElementById('metricsBody').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:11.5px;color:#cbd5e1;">
+      <span>Horizon: <b>${m.horizon_min} min</b> (${m.ensemble_runs} ensemble runs) • Hotspots: <b>${m.hotspot_count}</b></span>
+      <span class="diff-badge diff-${m.containment_difficulty}">${m.containment_difficulty} Difficulty</span>
+    </div>
+    <div class="metric-grid">
+      <div class="m-tile"><div class="k">Projected Area</div><div class="v" style="color:#fb923c;">${m.total_area_ha} ha</div><div class="k">${m.total_area_acres} ac</div></div>
+      <div class="m-tile"><div class="k">Peak Intensity</div><div class="v" style="color:#fde047;">${Math.round(m.peak_intensity_kwm)} kW/m</div><div class="k">Byram Fireline</div></div>
+      <div class="m-tile"><div class="k">Max Spot Dist</div><div class="v" style="color:#f87171;">${m.max_spot_dist_m} m</div><div class="k">${m.avg_spot_events_per_run} spots/run</div></div>
+      <div class="m-tile"><div class="k">Rate of Spread</div><div class="v">${m.rate_of_spread_m_min} m/min</div><div class="k">60m: ${m.area_60m_ha} ha</div></div>
+      <div class="m-tile"><div class="k">Ridge Wind</div><div class="v" style="color:#38bdf8;">${m.max_ridge_wind_ms} m/s</div><div class="k">Avg: ${m.avg_wind_ms} m/s @ ${m.wind_dir_deg}°</div></div>
+      <div class="m-tile"><div class="k">Assets at Risk</div><div class="v" style="color:#c084fc;">${m.assets_at_risk_ha} ha</div><div class="k">T=${m.temp_c}°C / RH=${m.humidity_pct}%</div></div>
+    </div>
+    <div class="chart-box">
+      <div style="font-size:10.5px;color:#9ca3af;margin-bottom:4px;">Projected Burned Area Progression (ha vs min)</div>
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
+        <defs>
+          <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f97316" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#dc2626" stop-opacity="0.06"/>
+          </linearGradient>
+        </defs>
+        <line x1="${pad}" y1="${H - pad}" x2="${W - 14}" y2="${H - pad}" stroke="#3f434d" stroke-width="1"/>
+        <line x1="${pad}" y1="10" x2="${pad}" y2="${H - pad}" stroke="#3f434d" stroke-width="1"/>
+        <polygon points="${areaPts}" fill="url(#areaGrad)"/>
+        <polyline points="${pts}" fill="none" stroke="#fde047" stroke-width="2.2"/>
+        <text x="${pad}" y="12" fill="#9ca3af" font-size="9">${maxA.toFixed(0)} ha</text>
+        <text x="${pad}" y="${H - 10}" fill="#9ca3af" font-size="9">0 min</text>
+        <text x="${W - 50}" y="${H - 10}" fill="#9ca3af" font-size="9">${maxT} min</text>
+      </svg>
+    </div>
+  `;
+  document.getElementById('metricsModal').classList.add('open');
+}
+function closeMetrics() { document.getElementById('metricsModal').classList.remove('open'); }
+
+/* ============================================================================
+   WEATHER SYNC, LIVE CONTAINMENT & EXISTING FEATURES
+   ============================================================================ */
+function syncWeather(patch, pushNow = true) {
+  Object.assign(state.weather, patch);
+  document.getElementById('eLblWind').textContent = state.weather.wind_speed_ms + ' m/s';
+  document.getElementById('eLblDir').textContent = state.weather.wind_dir_deg + '°';
+  document.getElementById('eLblTemp').textContent = state.weather.temp_c + '°C';
+  document.getElementById('eLblHum').textContent = state.weather.humidity_pct + '%';
+  document.getElementById('lblWind').textContent = state.weather.wind_speed_ms + ' m/s';
+  document.getElementById('lblDir').textContent = state.weather.wind_dir_deg + '°';
+  document.getElementById('lblTemp').textContent = state.weather.temp_c + '°C';
+  document.getElementById('eWindSpd').value = state.weather.wind_speed_ms;
+  document.getElementById('lWindSpd').value = state.weather.wind_speed_ms;
+  document.getElementById('eWindDir').value = state.weather.wind_dir_deg;
+  document.getElementById('lWindDir').value = state.weather.wind_dir_deg;
+  document.getElementById('eTemp').value = state.weather.temp_c;
+  document.getElementById('lTemp').value = state.weather.temp_c;
+  document.getElementById('windLiveReadout').textContent = `Wind: ${state.weather.wind_speed_ms} m/s @ ${state.weather.wind_dir_deg}°`;
+  if (pushNow) updateControl(patch);
+}
+
+async function updateControl(obj) {
+  await apiFetch('/api/control', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(obj),
+  });
+}
+
+function togglePlay() { updateControl({ running: !state.isRunning }); }
+async function resetSim() {
+  const strat = document.getElementById('strategySelect').value;
+  await apiFetch(`/api/reset?strategy=${strat}`, { method: 'POST' });
+}
+
+function connectWS() {
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  const ws = new WebSocket(`${proto}://${location.host}/ws/sim`);
+  ws.onmessage = (ev) => {
+    const snap = JSON.parse(ev.data);
+    state.liveSnap = snap;
+    state.isRunning = snap.running;
+    if (snap.wind_vectors) state.windVectors = snap.wind_vectors;
+    document.getElementById('btnPlay').textContent = snap.running ? 'Pause' : 'Start';
+    document.getElementById('simClockBadge').textContent = `T = ${snap.stats.elapsed_min} min (Tick ${snap.tick})`;
+    document.getElementById('kpiBurned').textContent = `${snap.stats.total_burned_ha} ha`;
+    document.getElementById('kpiAssets').textContent = `${snap.stats.assets_protected_pct}%`;
+    document.getElementById('kpiInt').textContent = `${Math.round(snap.stats.max_intensity_kwm || 0)} kW/m`;
+    document.getElementById('kpiSpots').textContent = `${snap.stats.spot_events || 0} (${Math.round(snap.stats.max_spot_dist_m || 0)}m)`;
+    document.getElementById('kpiDist').textContent = `${snap.telemetry.total_distance_km} km`;
+    document.getElementById('kpiRes').textContent = `${Math.round(snap.telemetry.total_water_litres)} L / ${snap.stats.firebreak_cells}`;
+    if (state.mode === 'live') {
+      rebuildTerrainTexture();
+      rebuildDynamicGeometry();
+    }
+  };
+  ws.onclose = () => setTimeout(connectWS, 1500);
+}
+
+async function runBenchmarkUI() {
+  document.getElementById('benchBox').textContent = 'Running identical-seed benchmark...';
+  const res = await apiFetch('/api/benchmark', { method: 'POST' });
+  const data = await res.json();
+  renderBenchmark(data);
+}
+
+function renderBenchmark(data) {
+  if (!data || !data.strategies) return;
+  const s = data.strategies;
+  const imp = data.improvements;
+  document.getElementById('benchBox').innerHTML = `
+    <table class="bench-table">
+      <tr><th>Strategy</th><th>Burned</th><th>Time</th><th>Assets</th><th>Dist</th></tr>
+      <tr><td>None</td><td>${s.none.burned_area_ha} ha</td><td>${s.none.containment_time_min}m</td><td>${s.none.assets_protected_pct}%</td><td>0 km</td></tr>
+      <tr><td>Greedy</td><td>${s.greedy.burned_area_ha} ha</td><td>${s.greedy.containment_time_min}m</td><td>${s.greedy.assets_protected_pct}%</td><td>${s.greedy.unit_travel_distance_km} km</td></tr>
+      <tr style="color:#4ade80;font-weight:700;"><td>Optimised</td><td>${s.optimised_mas.burned_area_ha} ha</td><td>${s.optimised_mas.containment_time_min}m</td><td>${s.optimised_mas.assets_protected_pct}%</td><td>${s.optimised_mas.unit_travel_distance_km} km</td></tr>
+    </table>
+    <div style="margin-top:5px;color:#38bdf8;">Burned Area Reduction vs None: <b>${imp.burned_area_reduction_vs_none_pct}%</b> (${imp.hectares_saved_vs_none} ha saved)</div>
+  `;
+}
+
+async function loadMetrics() {
+  const res = await fetch('/api/metrics');
+  const m = await res.json();
+  if (m.benchmark && m.benchmark.strategies) renderBenchmark(m.benchmark);
+  if (m.model && m.model.best_model) {
+    document.getElementById('mlStatus').innerHTML = `Active ML: <b>${m.model.best_model}</b> (${m.model.engine})`;
+  }
+}
+
+async function uploadDataset() {
+  const f = document.getElementById('datasetFile').files[0];
+  if (!f) { alert('Select a CSV/JSON/Parquet file first.'); return; }
+  const fd = new FormData();
+  fd.append('file', f);
+  fd.append('target_col', document.getElementById('targetColInput').value.trim());
+  document.getElementById('mlStatus').textContent = 'Harmonizing schema & retraining...';
+  const res = await apiFetch('/api/upload_dataset', { method: 'POST', body: fd });
+  const data = await res.json();
+  if (res.ok) {
+    document.getElementById('mlStatus').innerHTML = `<span style="color:#4ade80;">Hot-reloaded!</span> Best: <b>${data.metadata.best_model}</b>`;
+  } else {
+    document.getElementById('mlStatus').innerHTML = `<span style="color:#f87171;">Error: ${data.detail}</span>`;
+  }
+}
+
+/* ============================================================================
+   THE BLACKOUT (OFFICIAL PS 01 BONUS MISSION) CONTROLLER
+   ============================================================================ */
+async function ensureBlackoutLoaded() {
+  if (!state.boLoaded) {
+    showToast('Loading official THE BLACKOUT datasets...', 2200);
+    const [sumRes, terRes] = await Promise.all([
+      fetch('/api/blackout/summary'),
+      fetch('/api/blackout/terrain'),
+    ]);
+    if (!sumRes.ok || !terRes.ok) {
+      showToast('BLACKOUT scenario data is currently unavailable.', 3500);
+      return;
+    }
+    state.boSummary = await sumRes.json();
+    const bt = await terRes.json();
+    state.boTerrain = {
+      rows: N, cols: N, bbox: state.mainTerrain.bbox,
+      elevation: bt.elevation,
+      slope: bt.slope_deg,
+      fuel: bt.fuel,
+      moisture: bt.moisture,
+      water: Array.from({ length: N }, () => Array(N).fill(0)),
+      roads: Array.from({ length: N }, () => Array(N).fill(0)),
+      asset_value: Array.from({ length: N }, () => Array(N).fill(1)),
+    };
+    state.boLoaded = true;
+    renderBlackoutReportBoxes();
+  }
+  state.terrain = state.boTerrain;
+  buildTerrainMesh();
+  await loadBlackoutState();
+}
+
+function getBlackoutLayerGrid(lk) {
+  if (lk && lk.startsWith('ml_')) {
+    if (state.boStage4 && state.boStage4.ml_layers && state.boStage4.ml_layers[lk]) {
+      return state.boStage4.ml_layers[lk];
+    }
+    return null;
+  }
+  const em = document.getElementById('boEngineMode')?.value || 'legacy';
+  if (em !== 'legacy' && state.boStage5?.grids?.[lk]) {
+    return state.boStage5.grids[lk];
+  }
+  if (state.boState && state.boState.checkpoint) {
+    return state.boState.checkpoint[lk] || null;
+  }
+  return null;
+}
+
+async function loadBlackoutState() {
+  const scen = document.getElementById('boScenario').value;
+  const cut = document.getElementById('boCutoff').value;
+  const em = document.getElementById('boEngineMode')?.value || 'sensor_assimilated_hybrid';
+  const [res, s4Res, s5Res] = await Promise.all([
+    fetch(`/api/blackout/state?scenario=${scen}&cutoff=${cut}`),
+    fetch(`/api/stage4/predict?scenario=${scen}&cutoff=${cut}`).catch(() => null),
+    em !== 'legacy' ? fetch(`/api/stage5/simulate?scenario=${scen}&cutoff=${cut}&mode=${em}&n_ensemble=16`).catch(() => null) : Promise.resolve(null),
+  ]);
+  if (!res.ok) return;
+  state.boState = await res.json();
+  state.boStage4 = (s4Res && s4Res.ok) ? await s4Res.json() : null;
+  state.boStage5 = (s5Res && s5Res.ok) ? await s5Res.json() : null;
+  const cp = state.boState.checkpoint;
+  const w = (state.boStage5?.wind_at_cutoff) || cp.wind_at_cutoff;
+  document.getElementById('boWindBadge').textContent = `Wind: ${w.speed_ms} m/s from ${w.wind_from_deg}°`;
+  renderBlackoutWindChart(state.boState.wind_timeline, +cut);
+  renderBlackoutLayer();
+}
+
+function renderBlackoutLayer() {
+  if (state.mode !== 'blackout') return;
+  const lk = document.getElementById('boLayer')?.value || 'p_new_affected_6';
+  const isML = lk.startsWith('ml_');
+  const em = document.getElementById('boEngineMode')?.value || 'legacy';
+  const cp = state.boState?.checkpoint;
+  if (isML) {
+    if (!state.boStage4 || !state.boStage4.ml_layers?.[lk]) {
+      showToast('Predictive forecast layer is currently unavailable.', 3000);
+    } else {
+      const ec = state.boStage4.expected_counts;
+      document.getElementById('boBurn').textContent = `${ec.burning_now} ha`;
+      document.getElementById('boAff').textContent = `${ec.affected_now} ha`;
+      document.getElementById('boNew3').textContent = `${ec.new_affected_3} ha`;
+      document.getElementById('boNew6').textContent = `${ec.new_affected_6} ha`;
+      document.getElementById('boObsBadge').textContent = 'Source: Predictive AI';
+    }
+  } else if (em !== 'legacy' && state.boStage5 && state.boStage5.grids?.[lk]) {
+    const s5 = state.boStage5;
+    document.getElementById('boBurn').textContent = `${s5.expected_burning_cells} ha`;
+    document.getElementById('boAff').textContent = `${s5.expected_burned_area_ha} ha`;
+    document.getElementById('boNew3').textContent = `${s5.expected_new3_cells} ha`;
+    document.getElementById('boNew6').textContent = `${s5.expected_new6_cells} ha`;
+    const uEl = document.getElementById('boUncert');
+    const cEl = document.getElementById('boConflict');
+    if (uEl) uEl.textContent = s5.mean_state_uncertainty != null ? `${Number(s5.mean_state_uncertainty).toFixed(3)} (${s5.obs_coverage_pct ?? '—'}% cov)` : '—';
+    if (cEl) cEl.textContent = s5.high_conflict_cells_gt_0_20 != null ? `${s5.high_conflict_cells_gt_0_20} cells` : '—';
+    document.getElementById('boObsBadge').textContent = `Engine B: ${s5.mode}`;
+  } else if (cp) {
+    document.getElementById('boBurn').textContent = `${cp.expected_burning_cells} ha`;
+    document.getElementById('boAff').textContent = `${cp.expected_affected_cells} ha`;
+    document.getElementById('boNew3').textContent = `${cp.expected_new3_cells} ha`;
+    document.getElementById('boNew6').textContent = `${cp.expected_new6_cells} ha`;
+    const uEl = document.getElementById('boUncert');
+    const cEl = document.getElementById('boConflict');
+    if (uEl) uEl.textContent = cp.obs_coverage_pct != null ? `${cp.obs_coverage_pct}% cov` : '—';
+    if (cEl) cEl.textContent = 'Fusion cache';
+    document.getElementById('boObsBadge').textContent = cp.truth_counts
+      ? `Truth: ${cp.truth_counts.burning} burn / ${cp.truth_counts.affected} aff`
+      : `Obs cov: ${cp.obs_coverage_pct}%`;
+  }
+  rebuildTerrainTexture();
+  rebuildDynamicGeometry();
+}
+
+/* ============================================================================
+   MISSION CONTROL (STAGES 5-10) CONTROLLER
+   ============================================================================ */
+function switchMissionView(v) {
+  state.missionView = v;
+  const map = { overview: 'mViewOverview', ai: 'mViewAi', resources: 'mViewResources', compare: 'mViewCompare' };
+  const btn = { overview: 'subOv', ai: 'subAi', resources: 'subRes', compare: 'subCmp' };
+  for (const k of Object.keys(map)) {
+    document.getElementById(map[k]).style.display = k === v ? 'block' : 'none';
+    document.getElementById(btn[k]).classList.toggle('active', k === v);
+  }
+}
+
+async function loadMissionControlData() {
+  if (state.mcLoaded) return;
+  const [hRes, s5Res, s7Res, s10Res] = await Promise.all([
+    fetch('/api/health').catch(() => null),
+    fetch('/api/stage5/summary').catch(() => null),
+    fetch('/api/stage7/summary').catch(() => null),
+    fetch('/api/stage10/summary').catch(() => null),
+  ]);
+  if (hRes && hRes.ok) {
+    const h = await hRes.json();
+    const ok = (v) => v ? '<span style="color:#4ade80;">READY</span>' : '<span style="color:#fbbf24;">PENDING</span>';
+    document.getElementById('mcHealthBox').innerHTML = `
+      <div>System: <b style="color:#4ade80;">${h.status.toUpperCase()}</b> • Data Store: ${ok(h.database?.db_ok)}</div>
+      <div style="margin-top:4px;">Predictive Models: ${ok(h.stage4_predictive_models_ready)} • Hybrid Engine: ${ok(h.stage5_hybrid_simulation_ready)}</div>
+      <div>Six-Unit Dispatch: ${ok(h.stage6_mas_ready)} • Optimiser J: ${ok(h.stage7_optimisation_ready)} • BLACKOUT: ${ok(h.stage8_blackout_ready)}</div>
+    `;
+  }
+  if (s5Res && s5Res.ok) {
+    const s5 = await s5Res.json();
+    const ho = s5.model_comparison?.cal01_holdout_54_66;
+    if (ho) {
+      const mrow = (tgt, lbl) => `<tr><td>${lbl}</td><td>${ho.physics_only[tgt].roc_auc}</td><td>${ho.hybrid_physics_ml[tgt].roc_auc}</td><td style="color:#4ade80;font-weight:700;">${ho.sensor_assimilated_hybrid[tgt].roc_auc}</td><td>${ho.sensor_assimilated_hybrid[tgt].brier}</td></tr>`;
+      document.getElementById('mcS5ScoreBox').innerHTML = `
+        <table class="bench-table">
+          <tr><th>Target</th><th>Phys AUC</th><th>Hyb+ML</th><th>Mode D</th><th>Brier</th></tr>
+          ${mrow('burning_now', 'Burning')}${mrow('affected_now', 'Affected')}${mrow('new_affected_3', 'New 30m')}${mrow('new_affected_6', 'New 60m')}
+        </table>
+      `;
+    }
+    const rt = s5.runtime;
+    if (rt) {
+      document.getElementById('mcS5RuntimeBox').innerHTML = `
+        Single CA step: <b>${rt.single_ca_step_ms} ms</b> • 100 steps Physics: <b>${rt.full_100_step_physics_only_ms} ms</b> / Hybrid: <b>${rt.full_100_step_hybrid_physics_ml_ms} ms</b> • Offline CPU
+      `;
+    }
+  }
+  if (s7Res && s7Res.ok) {
+    const s7 = await s7Res.json();
+    const b1 = s7.benchmarks?.full_obs_t18?.BLIND01;
+    const po = s7.benchmarks?.blackout_partial_obs_t18?.CAL01;
+    if (b1 && po) {
+      const crow = (src, pol, lbl) => `<tr><td>${lbl}</td><td>${src[pol].burned_area_ha}</td><td>${src[pol].cells_suppressed}</td><td>${src[pol].total_travel_km} km</td><td><b>${src[pol].objective_J}</b></td></tr>`;
+      document.getElementById('mcCompareTable').innerHTML = `
+        <div style="color:#93c5fd;margin-bottom:4px;">BLIND01 Mid-Fire t=18 (Full Obs, Causal inference)</div>
+        <table class="bench-table" style="margin-bottom:8px;">
+          <tr><th>Policy</th><th>Area (ha)</th><th>Supp</th><th>Dist</th><th>Obj J</th></tr>
+          ${crow(b1, 'none', 'None')}${crow(b1, 'baseline_nearest', 'Nearest')}${crow(b1, 'greedy_risk_aware', 'Priority')}${crow(b1, 'hungarian_optimised', 'Hungarian')}
+        </table>
+        <div style="color:#fbbf24;margin-bottom:4px;">CAL01 t=18 Under BLACKOUT Partial Observability</div>
+        <table class="bench-table">
+          <tr><th>Policy</th><th>Area (ha)</th><th>Supp</th><th>Dist</th><th>Obj J</th></tr>
+          ${crow(po, 'none', 'None')}${crow(po, 'baseline_nearest', 'Nearest')}${crow(po, 'greedy_risk_aware', 'Priority')}${crow(po, 'hungarian_optimised', 'Hungarian')}
+        </table>
+      `;
+    }
+  }
+  if (s10Res && s10Res.ok) {
+    const s10 = await s10Res.json();
+    const s8Cur = s10.evaluation_areas?.['1_current_state_classification_cal01_holdout_stage8_csv'];
+    const s8Fut = s10.evaluation_areas?.['2_forecast_classification_and_calibration_stage8_csv'];
+    const s8Box = document.getElementById('mcStage8MetricsBox');
+    if (s8Box && s8Cur && s8Fut) {
+      const m = (lbl, obj) => `<tr><td>${lbl}</td><td>${obj.threshold}</td><td>${obj.roc_auc.toFixed(3)}</td><td>${obj.pr_auc.toFixed(3)}</td><td>${obj.precision.toFixed(3)}</td><td>${obj.recall.toFixed(3)}</td><td>${obj.f1.toFixed(3)}</td><td>${obj.brier.toFixed(4)}</td></tr>`;
+      s8Box.innerHTML = `
+        <div style="font-size:9.5px;color:#9AA9B8;margin-bottom:4px;">Direct CAL01 [54, 66] evaluation (n = 8,192). Thresholds fitted on [18, 30, 42] only.</div>
+        <table class="bench-table">
+          <tr><th>Target</th><th>Thr</th><th>AUC</th><th>PR</th><th>P</th><th>R</th><th>F1</th><th>Brier</th></tr>
+          ${m('Burning', s8Cur.burning_now)}${m('Affected', s8Cur.affected_now)}${m('New 30m', s8Fut.new_affected_3)}${m('New 60m', s8Fut.new_affected_6)}
+        </table>
+      `;
+    }
+    const dqRows = s10.evaluation_areas?.['8_data_quality'];
+    const dqBox = document.getElementById('mcDataQualityBox');
+    if (dqBox && Array.isArray(dqRows)) {
+      const dr = dqRows.map(d => `<tr>
+        <td style="font-size:9.5px;">${String(d.data_source || '').replace('.csv','')}</td>
+        <td>${d.total_rows}</td>
+        <td>${d.duplicate_rows}</td>
+        <td>${d.missing_values}</td>
+        <td>${d.unit_conversions}</td>
+        <td>${d.rejected_observations}</td>
+        <td>${d.valid_observations}</td>
+      </tr>`).join('');
+      dqBox.innerHTML = `
+        <table class="bench-table">
+          <tr><th>Source</th><th>Rows</th><th>Dup</th><th>Miss</th><th>Conv</th><th>Rej</th><th>Valid</th></tr>
+          ${dr}
+        </table>
+      `;
+    }
+    const cmp = s10.evaluation_areas?.['5_to_7_containment_resources_movement']?.stage7_baseline_vs_hungarian_summary;
+    if (cmp && Array.isArray(cmp.rows)) {
+      const rHtml = cmp.rows.map(row => {
+        const dColor = row.hungarian_minus_nearest_area_ha < 0 ? '#00E664' : (row.hungarian_minus_nearest_area_ha > 0 ? '#FF3B4D' : '#A7B2C2');
+        const sign = row.hungarian_minus_nearest_area_ha > 0 ? '+' : '';
+        return `<tr>
+          <td>${row.obs_mode === 'full_obs_t18' ? 'Full' : 'Partial'}</td>
+          <td><b>${row.scenario_id}</b></td>
+          <td>${row.nearest_area_ha}</td>
+          <td>${row.hungarian_area_ha}</td>
+          <td style="color:${dColor};font-weight:700;">${sign}${row.hungarian_minus_nearest_area_ha}</td>
+          <td>${row.hungarian_minus_nearest_travel_km > 0 ? '+' : ''}${row.hungarian_minus_nearest_travel_km.toFixed(1)}k</td>
+          <td>${row.contained_within_720m ? 'Yes' : 'No'}</td>
+        </tr>`;
+      }).join('');
+      document.getElementById('mcCompareTable').innerHTML = `
+        <div style="color:#A7B2C2;margin-bottom:5px;font-size:10px;">${cmp.honest_assessment}</div>
+        <table class="bench-table">
+          <tr><th>Obs</th><th>Scen</th><th>Near</th><th>Hung</th><th>Δha</th><th>Δkm</th><th>Cont</th></tr>
+          ${rHtml}
+        </table>
+      `;
+    }
+    document.getElementById('mcAuditBox').innerHTML = `
+      <div>Unit Constraints (U1–U6): <b>Official immutable specifications</b></div>
+      <div style="margin-top:4px;color:#A7B2C2;">Physics: Semi-empirical simulation approximation (not empirically field-validated).</div>
+      <div style="margin-top:4px;color:#A7B2C2;">${s10.blind_disclaimer}</div>
+    `;
+  }
+  state.mcLoaded = true;
+}
+
+async function runMissionStage5Forecast() {
+  const scen = document.getElementById('mcScenario').value;
+  const cut = document.getElementById('mcCutoff').value;
+  const mode = document.getElementById('mcSimMode').value;
+  showToast(`Running hybrid simulation (${mode}) on ${scen} t=${cut}...`, 2200);
+  const res = await apiFetch(`/api/stage5/simulate?scenario=${scen}&cutoff=${cut}&mode=${mode}&n_ensemble=16`);
+  if (!res.ok) { showToast('Hybrid simulation failed', 3000); return; }
+  const data = await res.json();
+  state.mcContainGrid = null;
+  state.mcStage5Grid = data.grids.p_new_affected_6;
+  document.getElementById('mcS5QuickStats').innerHTML = `
+    <b>${data.scenario_id} t=${data.cutoff_step}</b> (${data.mode})<br>
+    Burning: <b>${data.expected_burning_cells}</b> | Affected: <b>${data.expected_burned_area_ha} ha</b> | +30m: <b>${data.expected_new3_cells}</b> | +60m: <b>${data.expected_new6_cells}</b><br>
+    Extent: <b>${data.downwind_extent_m} m</b> | Speed: <b>${data.spread_rate_m_per_min} m/min</b> | Mode: <b>${data.is_complete_physical_simulation ? 'CA Simulation' : 'Direct Forecast'}</b>
+  `;
+  rebuildTerrainTexture();
+  rebuildDynamicGeometry();
+}
+
+async function runMissionContainment() {
+  const scen = document.getElementById('mcResScenario').value;
+  const pol = document.getElementById('mcResPolicy').value;
+  const start = document.getElementById('mcResStart').value;
+  const po = document.getElementById('mcResObs').value;
+  const wp = document.getElementById('mcResWeights').value;
+  showToast(`Simulating U1..U6 (${pol})...`, 2400);
+  const res = await apiFetch(`/api/stage7/run?scenario=${scen}&policy=${pol}&start_step=${start}&partial_obs=${po}&weight_profile=${wp}`);
+  if (!res.ok) { showToast('Containment simulation error', 3000); return; }
+  const d = await res.json();
+  state.mcContainRes = d;
+  if (d.final_state_grid) {
+    state.mcContainGrid = d.final_state_grid;
+    state.mcStage5Grid = d.final_state_grid.map(row => row.map(v => (v === 1 ? 1.0 : (v === 2 ? 0.45 : 0.0))));
+  }
+  const statusBadge = d.contained
+    ? '<b style="color:#4ade80;">CONTAINED</b>'
+    : `<b style="color:#fbbf24;">UNCONTAINED</b> (720m limit — area reduced only)`;
+  document.getElementById('mcResSummary').innerHTML = `
+    <b>${d.scenario_id} — ${d.policy}</b> (${d.partial_observability ? 'Partial Obs' : 'Full Obs'}) • ${statusBadge}<br>
+    Burned Area: <b style="color:#f87171;">${d.burned_area_ha} ha</b> | Horizon: <b>${d.containment_time_min} min</b> | Suppressed: <b>${d.cells_suppressed}</b> | Travel: <b>${d.total_travel_km} km</b> | <b>J = ${d.objective_J}</b>
+  `;
+  const rows = (d.units_final || []).map(u => `
+    <tr>
+      <td><b>${u.unit_id}</b></td>
+      <td>${u.cell_id}</td>
+      <td>${u.speed_m_per_min}</td>
+      <td>${u.remaining_capacity}/${u.capacity_cells}</td>
+      <td>${u.cooldown_remaining_min}m</td>
+      <td>${u.assigned_target_cell_id || '—'}</td>
+      <td>${u.distance_km}</td>
+      <td>${u.cells_suppressed}</td>
+    </tr>
+  `).join('');
+  document.getElementById('mcUnitsTable').innerHTML = `
+    <table class="bench-table">
+      <tr><th>ID</th><th>Cell</th><th>m/m</th><th>Cap</th><th>CD</th><th>Target</th><th>km</th><th>Sup</th></tr>
+      ${rows}
+    </table>
+  `;
+  rebuildTerrainTexture();
+  rebuildDynamicGeometry();
+}
+
+function renderBlackoutWindChart(tl, cutoff) {
+  if (!tl || !tl.length) return;
+  const W = 340, H = 76, pad = 18;
+  const pts = tl.map((d, i) => {
+    const x = pad + (i / Math.max(tl.length - 1, 1)) * (W - pad * 1.6);
+    const y = (H - pad) - (d.wind_from_deg / 360) * (H - pad * 1.5);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+  const cx = pad + (cutoff / Math.max(tl.length - 1, 1)) * (W - pad * 1.6);
+  document.getElementById('boWindChart').innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
+      <line x1="${pad}" y1="${H - pad}" x2="${W - 10}" y2="${H - pad}" stroke="#3f434d"/>
+      <line x1="${cx}" y1="6" x2="${cx}" y2="${H - pad}" stroke="#fde047" stroke-dasharray="3 2" stroke-width="1.3"/>
+      <polyline points="${pts}" fill="none" stroke="#38bdf8" stroke-width="2"/>
+      <text x="${pad}" y="11" fill="#9ca3af" font-size="8.5">360° Wind Shift (from_deg)</text>
+      <text x="${pad}" y="${H - 5}" fill="#9ca3af" font-size="8">t=0</text>
+      <text x="${cx - 10}" y="${H - 5}" fill="#fde047" font-size="8">t=${cutoff}</text>
+      <text x="${W - 28}" y="${H - 5}" fill="#9ca3af" font-size="8">t=72</text>
+    </svg>
+  `;
+}
+
+function renderBlackoutReportBoxes() {
+  const rep = state.boSummary?.report;
+  if (!rep) return;
+  const ho = rep.cal01_holdout_54_66 || rep.cal01_aggregate;
+  const hyb = ho.hybrid_assimilated;
+  const phy = ho.physics_only;
+  const row = (lbl, k) => `<tr><td>${lbl}</td><td>${phy[k].roc_auc.toFixed(3)}</td><td style="color:#4ade80;font-weight:700;">${hyb[k].roc_auc.toFixed(3)}</td><td>${hyb[k].brier.toFixed(4)}</td></tr>`;
+  document.getElementById('boMetricsBox').innerHTML = `
+    <div style="font-size:10px;color:#93c5fd;margin-bottom:3px;">Strict Holdout [t=54, 66] (Fit strictly on [18, 30, 42])</div>
+    <table class="bench-table">
+      <tr><th>Target</th><th>Phys AUC</th><th>Hybrid AUC</th><th>Brier</th></tr>
+      ${row('Burning', 'burning_now')}
+      ${row('Affected', 'affected_now')}
+      ${row('New 30m', 'new_affected_3')}
+      ${row('New 60m', 'new_affected_6')}
+    </table>
+    <div style="margin-top:4px;color:#38bdf8;">Out-of-sample holdout beats physics-only on all 4 targets (AUC &amp; Brier).</div>
+  `;
+  const c = rep.six_unit_containment;
+  const cm = rep.six_unit_containment_midfire_t18_causal;
+  const crow = (src, sid) => `<tr><td>${sid}</td><td>${src[sid].strategies.none.burned_area_ha} ha</td><td>${src[sid].strategies.greedy.burned_area_ha} ha</td><td style="color:#4ade80;font-weight:700;">${src[sid].strategies.optimised_mas.burned_area_ha} ha</td></tr>`;
+  document.getElementById('boContainBox').innerHTML = `
+    <div style="font-size:10px;color:#9ca3af;margin-bottom:3px;">Initial Response (t=0, before wind shift)</div>
+    <table class="bench-table" style="margin-bottom:8px;">
+      <tr><th>Scenario</th><th>None</th><th>Greedy</th><th>Optimised MAS</th></tr>
+      ${crow(c, 'CAL01')}${crow(c, 'BLIND01')}${crow(c, 'BLIND02')}
+    </table>
+    ${cm ? `
+    <div style="font-size:10px;color:#fbbf24;margin-bottom:3px;">Delayed Causal Stress Test (t=18 mid-fire; area reduced, not full containment)</div>
+    <table class="bench-table">
+      <tr><th>Scenario</th><th>None</th><th>Greedy</th><th>Optimised MAS</th></tr>
+      ${crow(cm, 'CAL01')}${crow(cm, 'BLIND01')}${crow(cm, 'BLIND02')}
+    </table>` : ''}
+  `;
+}
+
+/* ============================================================================
+   BOOT
+   ============================================================================ */
+async function init() {
+  startClock();
+  initWebGL();
+  setupPointerControls();
+
+  const res = await fetch('/api/terrain');
+  state.terrain = await res.json();
+  state.mainTerrain = state.terrain;
+  state.windVectors = state.terrain.wind_vectors || [];
+  document.getElementById('dataOriginBadge').textContent = 'DEM: ' + state.terrain.data_origin;
+
+  buildTerrainMesh();
+  await loadRunsList();
+  // Auto-open the first real user-executed run if present in SQLite
+  if (state.runs.length > 0) {
+    await selectRunResults(state.runs[0].id, true);
+  } else {
+    rebuildDynamicGeometry();
+  }
+  loadMetrics();
+  connectWS();
+  requestAnimationFrame(renderLoop);
+}
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "version": "stage5_hybrid_v1.0.0",
+  "fit_cutoffs_only": [
+    18,
+    30,
+    42
+  ],
+  "holdout_cutoffs_excluded": [
+    54,
+    66
+  ],
+  "burn_life_ticks": 7,
+  "spread_prob_scale": 0.88,
+  "mode_c_alpha_ml": {
+    "burning_now": 0.2,
+    "affected_now": 0.2,
+    "new_affected_3": 0.25,
+    "new_affected_6": 0.25
+  },
+  "mode_c_step_beta_ml": 0.15,
+  "mode_d_w_lik_in_footprint": 0.34,
+  "mode_d_w_lik_outside_footprint": 0.14,
+  "mode_d_alpha_ml_unobserved": {
+    "burning_now": 0.2,
+    "affected_now": 0.18,
+    "new_affected_3": 0.22,
+    "new_affected_6": 0.22
+  },
+  "mode_d_observed_ml_overlap_discount": 0.65,
+  "mode_d_step_beta_ml": 0.15,
+  "mode_d_unobs_state_neighbor_cap": 0.12,
+  "frozen_at_utc": "2026-12-22T07:47:04+00:00"
+}

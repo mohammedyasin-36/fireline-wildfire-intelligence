@@ -1,0 +1,825 @@
+{
+  "calibrated_params": {
+    "burn_life_ticks": 7,
+    "spread_prob_scale": 0.88,
+    "wind_formula": "to=(-sin(from_deg), -cos(from_deg))",
+    "cal01_fit_cutoffs": [
+      18,
+      30,
+      42
+    ],
+    "cal01_holdout_cutoffs": [
+      54,
+      66
+    ],
+    "thermal_upper_bound": 1.0
+  },
+  "data_audit": {
+    "terrain": {
+      "raw_rows": 4186,
+      "clean_cells": 4096,
+      "duplicates_removed": 90,
+      "elevation_ft_converted": 186,
+      "fuel_sentinels_cleaned": 71,
+      "moisture_sentinels_cleaned": 0,
+      "fuel_nans_imputed": 70,
+      "moisture_nans_imputed": 130,
+      "burnable_cells": 3890,
+      "non_burnable_rock_cells": 206
+    },
+    "weather_packets": {
+      "raw_rows": 4087,
+      "duplicates_removed": 171,
+      "kmh_converted_to_ms": 1972,
+      "invalid_wind_speed_rejected": 351,
+      "invalid_wind_dir_rejected": 343,
+      "invalid_temp_rejected": 248,
+      "invalid_humidity_rejected": 315,
+      "valid_wind_vector_rows": 3255
+    },
+    "thermal_packets": {
+      "raw_rows": 60533,
+      "duplicates_removed": 1354,
+      "pct_converted_to_fraction": 27162,
+      "invalid_or_missing_values_rejected": 5012,
+      "valid_packets": 54167,
+      "mean_latency_steps": 2.59,
+      "max_latency_steps": 12
+    }
+  },
+  "transition_model": {
+    "raw_rows": 12120,
+    "duplicates_removed": 120,
+    "dedup_rows": 12000,
+    "moisture_nans_imputed": 300,
+    "raw_group_cv": {
+      "rows": 12120,
+      "positive_rate": 0.19686,
+      "cv_method": "GroupKFold(n_splits=5, group=scenario_id)",
+      "cv_roc_auc": 0.8318,
+      "cv_brier": 0.1166,
+      "cv_log_loss": 0.3713
+    },
+    "dedup_group_cv": {
+      "rows": 12000,
+      "positive_rate": 0.19667,
+      "cv_method": "GroupKFold(n_splits=5, group=scenario_id)",
+      "cv_roc_auc": 0.8323,
+      "cv_brier": 0.1165,
+      "cv_log_loss": 0.371
+    },
+    "cv_roc_auc": 0.8323,
+    "cv_brier": 0.1165,
+    "cv_log_loss": 0.371,
+    "intercept": -1.1863,
+    "coefficients": {
+      "fuel_density": 3.0655,
+      "moisture": -4.9203,
+      "slope_deg": 0.0452,
+      "wind_toward_target_ms": 0.1215,
+      "distance_m": -0.0088
+    }
+  },
+  "sensor_reliability": {
+    "DRONE_A": {
+      "n_matched": 281,
+      "burn_mean": 0.8006,
+      "burn_std": 0.14,
+      "out_mean": 0.2707,
+      "out_std": 0.1674,
+      "unb_mean": 0.1937,
+      "unb_std": 0.225,
+      "mean_quality_hint": 0.781,
+      "snr": 2.697
+    },
+    "DRONE_B": {
+      "n_matched": 322,
+      "burn_mean": 0.7738,
+      "burn_std": 0.2891,
+      "out_mean": 0.3557,
+      "out_std": 0.2654,
+      "unb_mean": 0.2466,
+      "unb_std": 0.2407,
+      "mean_quality_hint": 0.708,
+      "snr": 2.19
+    },
+    "GROUND_A": {
+      "n_matched": 230,
+      "burn_mean": 0.768,
+      "burn_std": 0.161,
+      "out_mean": 0.2206,
+      "out_std": 0.2134,
+      "unb_mean": 0.172,
+      "unb_std": 0.2092,
+      "mean_quality_hint": 0.766,
+      "snr": 2.849
+    },
+    "SAT_A": {
+      "n_matched": 444,
+      "burn_mean": 0.7036,
+      "burn_std": 0.2185,
+      "out_mean": 0.2938,
+      "out_std": 0.2583,
+      "unb_mean": 0.1944,
+      "unb_std": 0.2186,
+      "mean_quality_hint": 0.788,
+      "snr": 2.33
+    }
+  },
+  "cal01_aggregate": {
+    "physics_only": {
+      "burning_now": {
+        "brier": 0.05188,
+        "log_loss": 0.16301,
+        "roc_auc": 0.91694,
+        "area_mae_cells": 71.74
+      },
+      "affected_now": {
+        "brier": 0.04524,
+        "log_loss": 0.14796,
+        "roc_auc": 0.98106,
+        "area_mae_cells": 78.36
+      },
+      "new_affected_3": {
+        "brier": 0.03823,
+        "log_loss": 0.14248,
+        "roc_auc": 0.8812,
+        "area_mae_cells": 33.52
+      },
+      "new_affected_6": {
+        "brier": 0.06098,
+        "log_loss": 0.19675,
+        "roc_auc": 0.89644,
+        "area_mae_cells": 50.92
+      }
+    },
+    "hybrid_assimilated": {
+      "burning_now": {
+        "brier": 0.05081,
+        "log_loss": 0.15768,
+        "roc_auc": 0.9224,
+        "area_mae_cells": 66.34
+      },
+      "affected_now": {
+        "brier": 0.04383,
+        "log_loss": 0.14348,
+        "roc_auc": 0.98182,
+        "area_mae_cells": 68.62
+      },
+      "new_affected_3": {
+        "brier": 0.03781,
+        "log_loss": 0.13436,
+        "roc_auc": 0.8875,
+        "area_mae_cells": 30.92
+      },
+      "new_affected_6": {
+        "brier": 0.06068,
+        "log_loss": 0.19095,
+        "roc_auc": 0.89978,
+        "area_mae_cells": 49.56
+      }
+    }
+  },
+  "cal01_fit_18_30_42": {
+    "physics_only": {
+      "burning_now": {
+        "brier": 0.0354,
+        "log_loss": 0.11173,
+        "roc_auc": 0.953,
+        "area_mae_cells": 67.83333
+      },
+      "affected_now": {
+        "brier": 0.02985,
+        "log_loss": 0.09696,
+        "roc_auc": 0.9901,
+        "area_mae_cells": 62.9
+      },
+      "new_affected_3": {
+        "brier": 0.02968,
+        "log_loss": 0.10604,
+        "roc_auc": 0.91513,
+        "area_mae_cells": 17.1
+      },
+      "new_affected_6": {
+        "brier": 0.05037,
+        "log_loss": 0.16076,
+        "roc_auc": 0.91757,
+        "area_mae_cells": 24.0
+      }
+    },
+    "hybrid_assimilated": {
+      "burning_now": {
+        "brier": 0.03482,
+        "log_loss": 0.10906,
+        "roc_auc": 0.95477,
+        "area_mae_cells": 55.2
+      },
+      "affected_now": {
+        "brier": 0.02887,
+        "log_loss": 0.09413,
+        "roc_auc": 0.99043,
+        "area_mae_cells": 50.66667
+      },
+      "new_affected_3": {
+        "brier": 0.02948,
+        "log_loss": 0.10172,
+        "roc_auc": 0.91943,
+        "area_mae_cells": 13.86667
+      },
+      "new_affected_6": {
+        "brier": 0.05034,
+        "log_loss": 0.15695,
+        "roc_auc": 0.91967,
+        "area_mae_cells": 21.16667
+      }
+    }
+  },
+  "cal01_holdout_54_66": {
+    "physics_only": {
+      "burning_now": {
+        "brier": 0.07662,
+        "log_loss": 0.23993,
+        "roc_auc": 0.86285,
+        "area_mae_cells": 77.6
+      },
+      "affected_now": {
+        "brier": 0.06834,
+        "log_loss": 0.22447,
+        "roc_auc": 0.9675,
+        "area_mae_cells": 101.55
+      },
+      "new_affected_3": {
+        "brier": 0.05105,
+        "log_loss": 0.19712,
+        "roc_auc": 0.8303,
+        "area_mae_cells": 58.15
+      },
+      "new_affected_6": {
+        "brier": 0.07691,
+        "log_loss": 0.25072,
+        "roc_auc": 0.86475,
+        "area_mae_cells": 91.3
+      }
+    },
+    "hybrid_assimilated": {
+      "burning_now": {
+        "brier": 0.0748,
+        "log_loss": 0.23062,
+        "roc_auc": 0.87385,
+        "area_mae_cells": 83.05
+      },
+      "affected_now": {
+        "brier": 0.06627,
+        "log_loss": 0.21751,
+        "roc_auc": 0.9689,
+        "area_mae_cells": 95.55
+      },
+      "new_affected_3": {
+        "brier": 0.05029,
+        "log_loss": 0.18333,
+        "roc_auc": 0.8396,
+        "area_mae_cells": 56.5
+      },
+      "new_affected_6": {
+        "brier": 0.07617,
+        "log_loss": 0.24194,
+        "roc_auc": 0.86995,
+        "area_mae_cells": 92.15
+      }
+    }
+  },
+  "cal01_by_checkpoint": {
+    "physics_only": {
+      "18": {
+        "burning_now": {
+          "brier": 0.01293,
+          "log_loss": 0.04124,
+          "roc_auc": 0.9895,
+          "area_mae_cells": 32.3
+        },
+        "affected_now": {
+          "brier": 0.01011,
+          "log_loss": 0.03395,
+          "roc_auc": 0.9968,
+          "area_mae_cells": 22.1
+        },
+        "new_affected_3": {
+          "brier": 0.0136,
+          "log_loss": 0.04517,
+          "roc_auc": 0.974,
+          "area_mae_cells": 7.4
+        },
+        "new_affected_6": {
+          "brier": 0.02204,
+          "log_loss": 0.06858,
+          "roc_auc": 0.9825,
+          "area_mae_cells": 4.5
+        }
+      },
+      "30": {
+        "burning_now": {
+          "brier": 0.03545,
+          "log_loss": 0.10803,
+          "roc_auc": 0.9587,
+          "area_mae_cells": 86.4
+        },
+        "affected_now": {
+          "brier": 0.02757,
+          "log_loss": 0.08774,
+          "roc_auc": 0.9933,
+          "area_mae_cells": 99.3
+        },
+        "new_affected_3": {
+          "brier": 0.02685,
+          "log_loss": 0.09238,
+          "roc_auc": 0.9253,
+          "area_mae_cells": 27.8
+        },
+        "new_affected_6": {
+          "brier": 0.04868,
+          "log_loss": 0.1469,
+          "roc_auc": 0.9304,
+          "area_mae_cells": 48.6
+        }
+      },
+      "42": {
+        "burning_now": {
+          "brier": 0.05781,
+          "log_loss": 0.18592,
+          "roc_auc": 0.9108,
+          "area_mae_cells": 84.8
+        },
+        "affected_now": {
+          "brier": 0.05186,
+          "log_loss": 0.16918,
+          "roc_auc": 0.9802,
+          "area_mae_cells": 67.3
+        },
+        "new_affected_3": {
+          "brier": 0.04859,
+          "log_loss": 0.18058,
+          "roc_auc": 0.8461,
+          "area_mae_cells": 16.1
+        },
+        "new_affected_6": {
+          "brier": 0.08038,
+          "log_loss": 0.2668,
+          "roc_auc": 0.8398,
+          "area_mae_cells": 18.9
+        }
+      },
+      "54": {
+        "burning_now": {
+          "brier": 0.07741,
+          "log_loss": 0.2384,
+          "roc_auc": 0.8677,
+          "area_mae_cells": 131.5
+        },
+        "affected_now": {
+          "brier": 0.07199,
+          "log_loss": 0.23473,
+          "roc_auc": 0.9686,
+          "area_mae_cells": 93.8
+        },
+        "new_affected_3": {
+          "brier": 0.05069,
+          "log_loss": 0.19714,
+          "roc_auc": 0.8007,
+          "area_mae_cells": 14.9
+        },
+        "new_affected_6": {
+          "brier": 0.08111,
+          "log_loss": 0.26603,
+          "roc_auc": 0.8345,
+          "area_mae_cells": 34.7
+        }
+      },
+      "66": {
+        "burning_now": {
+          "brier": 0.07582,
+          "log_loss": 0.24146,
+          "roc_auc": 0.858,
+          "area_mae_cells": 23.7
+        },
+        "affected_now": {
+          "brier": 0.06469,
+          "log_loss": 0.21422,
+          "roc_auc": 0.9664,
+          "area_mae_cells": 109.3
+        },
+        "new_affected_3": {
+          "brier": 0.05141,
+          "log_loss": 0.19711,
+          "roc_auc": 0.8599,
+          "area_mae_cells": 101.4
+        },
+        "new_affected_6": {
+          "brier": 0.0727,
+          "log_loss": 0.23542,
+          "roc_auc": 0.895,
+          "area_mae_cells": 147.9
+        }
+      }
+    },
+    "hybrid_assimilated": {
+      "18": {
+        "burning_now": {
+          "brier": 0.01243,
+          "log_loss": 0.03971,
+          "roc_auc": 0.9899,
+          "area_mae_cells": 21.8
+        },
+        "affected_now": {
+          "brier": 0.00981,
+          "log_loss": 0.03326,
+          "roc_auc": 0.9968,
+          "area_mae_cells": 3.7
+        },
+        "new_affected_3": {
+          "brier": 0.01313,
+          "log_loss": 0.04323,
+          "roc_auc": 0.9778,
+          "area_mae_cells": 4.2
+        },
+        "new_affected_6": {
+          "brier": 0.02129,
+          "log_loss": 0.06657,
+          "roc_auc": 0.9849,
+          "area_mae_cells": 0.6
+        }
+      },
+      "30": {
+        "burning_now": {
+          "brier": 0.03324,
+          "log_loss": 0.10318,
+          "roc_auc": 0.963,
+          "area_mae_cells": 71.4
+        },
+        "affected_now": {
+          "brier": 0.02535,
+          "log_loss": 0.08299,
+          "roc_auc": 0.9935,
+          "area_mae_cells": 60.9
+        },
+        "new_affected_3": {
+          "brier": 0.02623,
+          "log_loss": 0.089,
+          "roc_auc": 0.931,
+          "area_mae_cells": 22.7
+        },
+        "new_affected_6": {
+          "brier": 0.04656,
+          "log_loss": 0.14148,
+          "roc_auc": 0.9371,
+          "area_mae_cells": 41.1
+        }
+      },
+      "42": {
+        "burning_now": {
+          "brier": 0.0588,
+          "log_loss": 0.18428,
+          "roc_auc": 0.9114,
+          "area_mae_cells": 72.4
+        },
+        "affected_now": {
+          "brier": 0.05146,
+          "log_loss": 0.16615,
+          "roc_auc": 0.981,
+          "area_mae_cells": 87.4
+        },
+        "new_affected_3": {
+          "brier": 0.04909,
+          "log_loss": 0.17294,
+          "roc_auc": 0.8495,
+          "area_mae_cells": 14.7
+        },
+        "new_affected_6": {
+          "brier": 0.08318,
+          "log_loss": 0.26281,
+          "roc_auc": 0.837,
+          "area_mae_cells": 21.8
+        }
+      },
+      "54": {
+        "burning_now": {
+          "brier": 0.0759,
+          "log_loss": 0.23298,
+          "roc_auc": 0.8786,
+          "area_mae_cells": 142.5
+        },
+        "affected_now": {
+          "brier": 0.06882,
+          "log_loss": 0.22498,
+          "roc_auc": 0.9704,
+          "area_mae_cells": 88.8
+        },
+        "new_affected_3": {
+          "brier": 0.04978,
+          "log_loss": 0.18246,
+          "roc_auc": 0.8138,
+          "area_mae_cells": 11.5
+        },
+        "new_affected_6": {
+          "brier": 0.08055,
+          "log_loss": 0.25909,
+          "roc_auc": 0.8413,
+          "area_mae_cells": 37.4
+        }
+      },
+      "66": {
+        "burning_now": {
+          "brier": 0.07369,
+          "log_loss": 0.22826,
+          "roc_auc": 0.8691,
+          "area_mae_cells": 23.6
+        },
+        "affected_now": {
+          "brier": 0.06371,
+          "log_loss": 0.21004,
+          "roc_auc": 0.9674,
+          "area_mae_cells": 102.3
+        },
+        "new_affected_3": {
+          "brier": 0.0508,
+          "log_loss": 0.18419,
+          "roc_auc": 0.8654,
+          "area_mae_cells": 101.5
+        },
+        "new_affected_6": {
+          "brier": 0.0718,
+          "log_loss": 0.2248,
+          "roc_auc": 0.8986,
+          "area_mae_cells": 146.9
+        }
+      }
+    },
+    "naive_thermal": {
+      "18": {
+        "burning_now": {
+          "brier": 0.05763,
+          "log_loss": 0.25943,
+          "roc_auc": 0.6727,
+          "area_mae_cells": 315.9
+        },
+        "affected_now": {
+          "brier": 0.06565,
+          "log_loss": 0.32945,
+          "roc_auc": 0.6836,
+          "area_mae_cells": 239.9
+        }
+      },
+      "30": {
+        "burning_now": {
+          "brier": 0.09363,
+          "log_loss": 0.45463,
+          "roc_auc": 0.6333,
+          "area_mae_cells": 349.6
+        },
+        "affected_now": {
+          "brier": 0.12845,
+          "log_loss": 0.72099,
+          "roc_auc": 0.6831,
+          "area_mae_cells": 10.4
+        }
+      },
+      "42": {
+        "burning_now": {
+          "brier": 0.1319,
+          "log_loss": 0.69215,
+          "roc_auc": 0.59,
+          "area_mae_cells": 349.6
+        },
+        "affected_now": {
+          "brier": 0.21095,
+          "log_loss": 1.24835,
+          "roc_auc": 0.7008,
+          "area_mae_cells": 523.4
+        }
+      },
+      "54": {
+        "burning_now": {
+          "brier": 0.16623,
+          "log_loss": 0.92013,
+          "roc_auc": 0.5154,
+          "area_mae_cells": 417.7
+        },
+        "affected_now": {
+          "brier": 0.33511,
+          "log_loss": 2.09502,
+          "roc_auc": 0.6811,
+          "area_mae_cells": 1238.3
+        }
+      },
+      "66": {
+        "burning_now": {
+          "brier": 0.18462,
+          "log_loss": 1.03301,
+          "roc_auc": 0.4157,
+          "area_mae_cells": 526.5
+        },
+        "affected_now": {
+          "brier": 0.45183,
+          "log_loss": 2.8547,
+          "roc_auc": 0.6858,
+          "area_mae_cells": 1995.5
+        }
+      }
+    }
+  },
+  "six_unit_containment": {
+    "CAL01": {
+      "scenario_id": "CAL01",
+      "strategies": {
+        "none": {
+          "burned_area_ha": 3519,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 0.0,
+          "cells_suppressed": 0
+        },
+        "greedy": {
+          "burned_area_ha": 14,
+          "containment_time_min": 70,
+          "contained": true,
+          "unit_travel_km": 23.51,
+          "cells_suppressed": 14
+        },
+        "optimised_mas": {
+          "burned_area_ha": 8,
+          "containment_time_min": 60,
+          "contained": true,
+          "unit_travel_km": 14.5,
+          "cells_suppressed": 8
+        }
+      },
+      "improvements": {
+        "reduction_vs_none_pct": 99.77,
+        "reduction_vs_greedy_pct": 42.86,
+        "hectares_saved_vs_none": 3511
+      }
+    },
+    "BLIND01": {
+      "scenario_id": "BLIND01",
+      "strategies": {
+        "none": {
+          "burned_area_ha": 3468,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 0.0,
+          "cells_suppressed": 0
+        },
+        "greedy": {
+          "burned_area_ha": 14,
+          "containment_time_min": 70,
+          "contained": true,
+          "unit_travel_km": 23.51,
+          "cells_suppressed": 14
+        },
+        "optimised_mas": {
+          "burned_area_ha": 8,
+          "containment_time_min": 60,
+          "contained": true,
+          "unit_travel_km": 14.5,
+          "cells_suppressed": 8
+        }
+      },
+      "improvements": {
+        "reduction_vs_none_pct": 99.77,
+        "reduction_vs_greedy_pct": 42.86,
+        "hectares_saved_vs_none": 3460
+      }
+    },
+    "BLIND02": {
+      "scenario_id": "BLIND02",
+      "strategies": {
+        "none": {
+          "burned_area_ha": 3507,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 0.0,
+          "cells_suppressed": 0
+        },
+        "greedy": {
+          "burned_area_ha": 14,
+          "containment_time_min": 70,
+          "contained": true,
+          "unit_travel_km": 23.51,
+          "cells_suppressed": 14
+        },
+        "optimised_mas": {
+          "burned_area_ha": 8,
+          "containment_time_min": 60,
+          "contained": true,
+          "unit_travel_km": 14.5,
+          "cells_suppressed": 8
+        }
+      },
+      "improvements": {
+        "reduction_vs_none_pct": 99.77,
+        "reduction_vs_greedy_pct": 42.86,
+        "hectares_saved_vs_none": 3499
+      }
+    }
+  },
+  "six_unit_containment_midfire_t18_causal": {
+    "CAL01": {
+      "scenario_id": "CAL01",
+      "strategies": {
+        "none": {
+          "burned_area_ha": 3519,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 0.0,
+          "cells_suppressed": 0
+        },
+        "greedy": {
+          "burned_area_ha": 2265,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 56.3,
+          "cells_suppressed": 435
+        },
+        "optimised_mas": {
+          "burned_area_ha": 1465,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 77.79,
+          "cells_suppressed": 459
+        }
+      },
+      "improvements": {
+        "reduction_vs_none_pct": 58.37,
+        "reduction_vs_greedy_pct": 35.32,
+        "hectares_saved_vs_none": 2054
+      }
+    },
+    "BLIND01": {
+      "scenario_id": "BLIND01",
+      "strategies": {
+        "none": {
+          "burned_area_ha": 3468,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 0.0,
+          "cells_suppressed": 0
+        },
+        "greedy": {
+          "burned_area_ha": 2990,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 51.94,
+          "cells_suppressed": 453
+        },
+        "optimised_mas": {
+          "burned_area_ha": 2661,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 50.27,
+          "cells_suppressed": 505
+        }
+      },
+      "improvements": {
+        "reduction_vs_none_pct": 23.27,
+        "reduction_vs_greedy_pct": 11.0,
+        "hectares_saved_vs_none": 807
+      }
+    },
+    "BLIND02": {
+      "scenario_id": "BLIND02",
+      "strategies": {
+        "none": {
+          "burned_area_ha": 3507,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 0.0,
+          "cells_suppressed": 0
+        },
+        "greedy": {
+          "burned_area_ha": 2977,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 51.78,
+          "cells_suppressed": 435
+        },
+        "optimised_mas": {
+          "burned_area_ha": 2468,
+          "containment_time_min": 720,
+          "contained": false,
+          "unit_travel_km": 62.2,
+          "cells_suppressed": 464
+        }
+      },
+      "improvements": {
+        "reduction_vs_none_pct": 29.63,
+        "reduction_vs_greedy_pct": 17.1,
+        "hectares_saved_vs_none": 1039
+      }
+    }
+  },
+  "exports": {
+    "blind_predictions_csv": "data\\blackout\\blackout_predictions_blind.csv",
+    "blind_rows": 40960,
+    "cal01_predictions_csv": "data\\blackout\\blackout_predictions_cal01.csv",
+    "containment_plan_csv": "data\\blackout\\blackout_containment_plan.csv"
+  }
+}

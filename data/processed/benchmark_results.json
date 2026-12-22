@@ -1,0 +1,52 @@
+{
+  "seed": 42,
+  "grid": "64x64 (100m/cell, 10min/tick)",
+  "ignition_cell": [
+    34,
+    24
+  ],
+  "weather": {
+    "temp_c": 31.0,
+    "humidity_pct": 28.0,
+    "wind_speed_ms": 8.5,
+    "wind_dir_deg": 45.0,
+    "fog_level": 0.0
+  },
+  "strategies": {
+    "none": {
+      "strategy": "none",
+      "burned_area_ha": 243.0,
+      "containment_time_min": 400.0,
+      "contained": false,
+      "assets_protected_pct": 100.0,
+      "firebreak_cells_cut": 0,
+      "unit_travel_distance_km": 0.0,
+      "water_used_litres": 0.0
+    },
+    "greedy": {
+      "strategy": "greedy",
+      "burned_area_ha": 38.0,
+      "containment_time_min": 280.0,
+      "contained": true,
+      "assets_protected_pct": 100.0,
+      "firebreak_cells_cut": 20,
+      "unit_travel_distance_km": 28.59,
+      "water_used_litres": 10000.0
+    },
+    "optimised_mas": {
+      "strategy": "optimised_mas",
+      "burned_area_ha": 40.0,
+      "containment_time_min": 290.0,
+      "contained": true,
+      "assets_protected_pct": 100.0,
+      "firebreak_cells_cut": 23,
+      "unit_travel_distance_km": 29.6,
+      "water_used_litres": 10000.0
+    }
+  },
+  "improvements": {
+    "burned_area_reduction_vs_none_pct": 83.54,
+    "burned_area_reduction_vs_greedy_pct": -5.26,
+    "hectares_saved_vs_none": 203.0
+  }
+}

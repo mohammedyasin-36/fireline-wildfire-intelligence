@@ -1,0 +1,747 @@
+{
+  "generated_at_utc": "2026-12-21T17:19:56+00:00",
+  "grid_spec": {
+    "rows": 64,
+    "cols": 64,
+    "cell_size_m": 100.0,
+    "interval_min": 10.0
+  },
+  "model_a_dataset": {
+    "source": "calibration_truth.csv",
+    "fit_cutoffs": [
+      18,
+      30,
+      42
+    ],
+    "fit_rows": 12288,
+    "fit_target_prevalence": {
+      "burning_now": {
+        "count": 641,
+        "prevalence": 0.05216
+      },
+      "affected_now": {
+        "count": 1950,
+        "prevalence": 0.15869
+      },
+      "new_affected_3": {
+        "count": 429,
+        "prevalence": 0.03491
+      },
+      "new_affected_6": {
+        "count": 862,
+        "prevalence": 0.07015
+      }
+    },
+    "holdout_cutoffs": [
+      54,
+      66
+    ],
+    "holdout_rows": 8192,
+    "holdout_target_prevalence": {
+      "burning_now": {
+        "count": 802,
+        "prevalence": 0.0979
+      },
+      "affected_now": {
+        "count": 4980,
+        "prevalence": 0.60791
+      },
+      "new_affected_3": {
+        "count": 468,
+        "prevalence": 0.05713
+      },
+      "new_affected_6": {
+        "count": 831,
+        "prevalence": 0.10144
+      }
+    },
+    "target_invariants_verified": {
+      "overlap_affected_now_and_new_affected_3": 0,
+      "overlap_affected_now_and_new_affected_6": 0,
+      "new_affected_3_exceeds_6_violations": 0,
+      "burning_exceeds_affected_violations": 0,
+      "non_burnable_positive_violations": 0
+    },
+    "horizon_ground_truth_validity": {
+      "18": {
+        "cutoff_step": 18,
+        "h3_end_step": 21,
+        "h6_end_step": 24,
+        "last_truth_step": 72,
+        "h3_valid": true,
+        "h6_valid": true
+      },
+      "30": {
+        "cutoff_step": 30,
+        "h3_end_step": 33,
+        "h6_end_step": 36,
+        "last_truth_step": 72,
+        "h3_valid": true,
+        "h6_valid": true
+      },
+      "42": {
+        "cutoff_step": 42,
+        "h3_end_step": 45,
+        "h6_end_step": 48,
+        "last_truth_step": 72,
+        "h3_valid": true,
+        "h6_valid": true
+      },
+      "54": {
+        "cutoff_step": 54,
+        "h3_end_step": 57,
+        "h6_end_step": 60,
+        "last_truth_step": 72,
+        "h3_valid": true,
+        "h6_valid": true
+      },
+      "66": {
+        "cutoff_step": 66,
+        "h3_end_step": 69,
+        "h6_end_step": 72,
+        "last_truth_step": 72,
+        "h3_valid": true,
+        "h6_valid": true
+      }
+    }
+  },
+  "model_b_dataset": {
+    "raw_rows": 12120,
+    "exact_duplicates_removed": 120,
+    "dedup_rows": 12000,
+    "distinct_scenarios": 120,
+    "moisture_missing_count": 300,
+    "positive_count": 2360,
+    "positive_prevalence": 0.19667,
+    "scenario_id_excluded_from_features": true
+  },
+  "anti_leakage_excluded_columns": [
+    "scenario_id",
+    "cutoff_step",
+    "row",
+    "col",
+    "dist_c2015_cells",
+    "raw_observation_age",
+    "global_checkpoint_scalar_weather"
+  ],
+  "stage4_feature_count": 55,
+  "stage4_features": {
+    "thermal_reliability_fused": {
+      "unit": "fraction_0_to_1",
+      "provenance": "Stage3B SNR-weighted source average [t-4..t]",
+      "missing": "NaN_imputed_in_fold",
+      "fit_null_pct": 85.17,
+      "hold_null_pct": 83.03,
+      "fit_min": 0.0,
+      "fit_median": 0.1802,
+      "fit_max": 1.0,
+      "hold_median": 0.2379
+    },
+    "thermal_median": {
+      "unit": "fraction_0_to_1",
+      "provenance": "Stage3A robust median across valid sources",
+      "missing": "NaN_imputed_in_fold",
+      "fit_null_pct": 85.17,
+      "hold_null_pct": 83.03,
+      "fit_min": 0.0,
+      "fit_median": 0.1803,
+      "fit_max": 1.0,
+      "hold_median": 0.2379
+    },
+    "thermal_max": {
+      "unit": "fraction_0_to_1",
+      "provenance": "Stage3A max valid thermal reading [t-4..t]",
+      "missing": "NaN_imputed_in_fold",
+      "fit_null_pct": 85.17,
+      "hold_null_pct": 83.03,
+      "fit_min": 0.0,
+      "fit_median": 0.1892,
+      "fit_max": 1.0,
+      "hold_median": 0.2476
+    },
+    "thermal_spatial_filled": {
+      "unit": "fraction_0_to_1",
+      "provenance": "Stage3A observed or sigma=2 spatial interp",
+      "missing": "finite",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 0.2032,
+      "fit_max": 1.0,
+      "hold_median": 0.2682
+    },
+    "recent_smooth_s4": {
+      "unit": "fraction_0_to_1",
+      "provenance": "Stage3A normalized Gaussian recent thermal sigma=4",
+      "missing": "finite",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0712,
+      "fit_median": 0.2233,
+      "fit_max": 0.5159,
+      "hold_median": 0.2859
+    },
+    "hist_smooth_s4": {
+      "unit": "fraction_0_to_1",
+      "provenance": "Stage3A normalized Gaussian hist peak sigma=4",
+      "missing": "finite",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.1931,
+      "fit_median": 0.3198,
+      "fit_max": 0.5442,
+      "hold_median": 0.4616
+    },
+    "hot_density_s2": {
+      "unit": "fraction_0_to_1",
+      "provenance": "Stage3A local hot-hit density sigma=2",
+      "missing": "finite",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 0.0516,
+      "fit_max": 0.934,
+      "hold_median": 0.0829
+    },
+    "burnout_contrast": {
+      "unit": "fraction_delta",
+      "provenance": "Stage3A hist_smooth_s2 - recent_smooth_s2",
+      "missing": "finite",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": -0.5545,
+      "fit_median": 0.1029,
+      "fit_max": 0.5033,
+      "hold_median": 0.1844
+    },
+    "hist_peak_thermal": {
+      "unit": "fraction_0_to_1",
+      "provenance": "Stage3A max valid thermal [0..cutoff]",
+      "missing": "NaN_imputed_in_fold",
+      "fit_null_pct": 39.08,
+      "hold_null_pct": 22.63,
+      "fit_min": 0.0,
+      "fit_median": 0.2678,
+      "fit_max": 1.0,
+      "hold_median": 0.398
+    },
+    "source_count": {
+      "unit": "count",
+      "provenance": "Stage3A unique active sensors in [t-4..t]",
+      "missing": "0_when_unobserved",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 0.0,
+      "fit_max": 3.0,
+      "hold_median": 0.0
+    },
+    "sensor_disagreement": {
+      "unit": "std_fraction",
+      "provenance": "Stage3A cross-source std (0 if <2 sources)",
+      "missing": "0_when_<2_sources",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 0.0,
+      "fit_max": 0.5838,
+      "hold_median": 0.0
+    },
+    "coverage_flag": {
+      "unit": "binary",
+      "provenance": "Stage3A 1 if cell observed in [t-4..t] else 0",
+      "missing": "0_means_unobserved",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 0.0,
+      "fit_max": 1.0,
+      "hold_median": 0.0
+    },
+    "missing_flag": {
+      "unit": "binary",
+      "provenance": "Stage3A 1 - coverage_flag",
+      "missing": "explicit_indicator",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 1.0,
+      "fit_max": 1.0,
+      "hold_median": 1.0
+    },
+    "nbr3_obs_frac": {
+      "unit": "fraction_0_to_1",
+      "provenance": "Stage3A 3x3 neighborhood observation coverage",
+      "missing": "finite",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 0.1111,
+      "fit_max": 0.8889,
+      "hold_median": 0.1111
+    },
+    "observation_age_capped": {
+      "unit": "steps_0_to_12",
+      "provenance": "Stage3A min(observation_age, 12) preventing cutoff leakage",
+      "missing": "12_when_unobserved",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 12.0,
+      "fit_max": 12.0,
+      "hold_median": 12.0
+    },
+    "obs_recency_weight": {
+      "unit": "weight_0_to_1",
+      "provenance": "exp(-0.28 * age) * coverage_flag",
+      "missing": "0_when_unobserved",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 0.0,
+      "fit_max": 1.0,
+      "hold_median": 0.0
+    },
+    "observation_reliability": {
+      "unit": "score_0_to_1",
+      "provenance": "Stage3B monotonic reliability heuristic",
+      "missing": "low_spatial_proxy",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 0.0133,
+      "fit_max": 0.8532,
+      "hold_median": 0.0133
+    },
+    "observation_uncertainty": {
+      "unit": "score_0_to_1",
+      "provenance": "Stage3B 1 - observation_reliability",
+      "missing": "high_when_unobserved",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.1468,
+      "fit_median": 0.9867,
+      "fit_max": 1.0,
+      "hold_median": 0.9867
+    },
+    "est_burning_prob": {
+      "unit": "prob_0_to_1",
+      "provenance": "Stage3C HiddenStateEstimator burning prob (OOF on fit)",
+      "missing": "0_on_rock",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 0.0043,
+      "fit_max": 0.613,
+      "hold_median": 0.0178
+    },
+    "est_affected_prob": {
+      "unit": "prob_0_to_1",
+      "provenance": "Stage3C HiddenStateEstimator affected prob (OOF on fit)",
+      "missing": "0_on_rock",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 0.0095,
+      "fit_max": 0.9897,
+      "hold_median": 0.6617
+    },
+    "soft_unburned_prob": {
+      "unit": "score_0_to_1",
+      "provenance": "clip(1 - max(0, (est_affected_prob - 0.50)/0.50)) * burnable",
+      "missing": "0_on_rock",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 1.0,
+      "fit_max": 1.0,
+      "hold_median": 0.5445
+    },
+    "state_uncertainty": {
+      "unit": "score_0_to_1",
+      "provenance": "Stage3C entropy + obs_uncertainty blend",
+      "missing": "finite",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0999,
+      "fit_median": 0.4512,
+      "fit_max": 0.9985,
+      "hold_median": 0.4699
+    },
+    "elevation_m": {
+      "unit": "meters",
+      "provenance": "Stage2 terrain.csv (ft converted -> m)",
+      "missing": "finite",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 1482.14,
+      "fit_median": 1968.5551,
+      "fit_max": 2343.3201,
+      "hold_median": 1968.5551
+    },
+    "slope_deg": {
+      "unit": "degrees",
+      "provenance": "Stage2 central-difference gradient over 100m grid",
+      "missing": "finite",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.1563,
+      "fit_median": 10.4509,
+      "fit_max": 34.2191,
+      "hold_median": 10.4509
+    },
+    "fuel_density": {
+      "unit": "fraction_0_to_1",
+      "provenance": "Stage2 terrain.csv (-999 cleaned & imputed)",
+      "missing": "flagged_by_fuel_missing_flag",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.1,
+      "fit_median": 0.543,
+      "fit_max": 1.0,
+      "hold_median": 0.543
+    },
+    "fuel_moisture": {
+      "unit": "fraction_0_to_1",
+      "provenance": "Stage2 terrain.csv (NaN imputed by land_cover)",
+      "missing": "flagged_by_moisture_missing_flag",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.08,
+      "fit_median": 0.2395,
+      "fit_max": 0.4,
+      "hold_median": 0.2395
+    },
+    "fuel_dryness": {
+      "unit": "index",
+      "provenance": "Stage2 fuel_density * (1 - fuel_moisture)",
+      "missing": "finite",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0619,
+      "fit_median": 0.4093,
+      "fit_max": 0.9162,
+      "hold_median": 0.4093
+    },
+    "weather_dryness_index": {
+      "unit": "index",
+      "provenance": "fuel_dryness * temp_factor(T) * humidity_factor(H)",
+      "missing": "finite",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0498,
+      "fit_median": 0.3475,
+      "fit_max": 0.8274,
+      "hold_median": 0.36
+    },
+    "land_cover_code": {
+      "unit": "categorical_0_3",
+      "provenance": "Stage2 rock=0, grass=1, shrub=2, forest=3",
+      "missing": "finite",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 2.0,
+      "fit_max": 3.0,
+      "hold_median": 2.0
+    },
+    "burnable": {
+      "unit": "binary",
+      "provenance": "Stage2 land_cover != rock",
+      "missing": "finite",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 1.0,
+      "fit_max": 1.0,
+      "hold_median": 1.0
+    },
+    "fuel_missing_flag": {
+      "unit": "binary",
+      "provenance": "Stage2 indicator of cleaned -999 fuel sentinel",
+      "missing": "explicit_indicator",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 0.0,
+      "fit_max": 1.0,
+      "hold_median": 0.0
+    },
+    "moisture_missing_flag": {
+      "unit": "binary",
+      "provenance": "Stage2 indicator of imputed missing moisture",
+      "missing": "explicit_indicator",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 0.0,
+      "fit_max": 1.0,
+      "hold_median": 0.0
+    },
+    "wind_slope_align": {
+      "unit": "slope_dot_wind",
+      "provenance": "(dz_dr * wind_to_dr + dz_dc * wind_to_dc) * wind_speed_ms",
+      "missing": "finite",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": -5.1877,
+      "fit_median": -0.0409,
+      "fit_max": 5.0719,
+      "hold_median": 0.2485
+    },
+    "nbr3_fuel_mean": {
+      "unit": "fraction_0_to_1",
+      "provenance": "3x3 neighborhood mean fuel_density",
+      "missing": "finite",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.2632,
+      "fit_median": 0.5436,
+      "fit_max": 0.858,
+      "hold_median": 0.5436
+    },
+    "nbr3_moisture_mean": {
+      "unit": "fraction_0_to_1",
+      "provenance": "3x3 neighborhood mean fuel_moisture",
+      "missing": "finite",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.1286,
+      "fit_median": 0.2399,
+      "fit_max": 0.3477,
+      "hold_median": 0.2399
+    },
+    "nbr3_burn_max": {
+      "unit": "prob_0_to_1",
+      "provenance": "3x3 max of Stage3 est_burning_prob",
+      "missing": "finite",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0001,
+      "fit_median": 0.0162,
+      "fit_max": 0.613,
+      "hold_median": 0.0444
+    },
+    "nbr5_burn_max": {
+      "unit": "prob_0_to_1",
+      "provenance": "5x5 max of Stage3 est_burning_prob",
+      "missing": "finite",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0001,
+      "fit_median": 0.0322,
+      "fit_max": 0.613,
+      "hold_median": 0.0751
+    },
+    "nbr3_aff_mean": {
+      "unit": "prob_0_to_1",
+      "provenance": "3x3 mean of Stage3 est_affected_prob",
+      "missing": "finite",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0002,
+      "fit_median": 0.0126,
+      "fit_max": 0.9686,
+      "hold_median": 0.6328
+    },
+    "upwind_burn_1_3": {
+      "unit": "prob_0_to_1",
+      "provenance": "Max Stage3 est_burning_prob 1-3 cells upwind",
+      "missing": "0_out_of_bounds",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 0.0087,
+      "fit_max": 0.5839,
+      "hold_median": 0.0258
+    },
+    "upwind_burn_4_6": {
+      "unit": "prob_0_to_1",
+      "provenance": "Max Stage3 est_burning_prob 4-6 cells upwind",
+      "missing": "0_out_of_bounds",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 0.0077,
+      "fit_max": 0.5962,
+      "hold_median": 0.0217
+    },
+    "crosswind_burn_1_2": {
+      "unit": "prob_0_to_1",
+      "provenance": "Max Stage3 est_burning_prob 1-2 cells crosswind",
+      "missing": "0_out_of_bounds",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 0.0123,
+      "fit_max": 0.5994,
+      "hold_median": 0.0355
+    },
+    "downwind_burn_1_2": {
+      "unit": "prob_0_to_1",
+      "provenance": "Max Stage3 est_burning_prob 1-2 cells downwind",
+      "missing": "0_out_of_bounds",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 0.0068,
+      "fit_max": 0.5963,
+      "hold_median": 0.0219
+    },
+    "wind_shift_flank_risk": {
+      "unit": "score_0_to_1",
+      "provenance": "(wind_shift_deg_6steps / 180) * crosswind_burn_1_2 * soft_unburned_prob",
+      "missing": "0_on_rock",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 0.0004,
+      "fit_max": 0.0702,
+      "hold_median": 0.0009
+    },
+    "wind_spread_drive": {
+      "unit": "m_per_s_hazard",
+      "provenance": "wind_speed_ms * exp_burn_spread_3",
+      "missing": "0_on_rock",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 0.163,
+      "fit_max": 10.69,
+      "hold_median": 0.1745
+    },
+    "dist_burn_front_cells": {
+      "unit": "cells_100m",
+      "provenance": "Euclidean distance to nearest Stage3 burning front (p>=0.20)",
+      "missing": "90_when_no_fire",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 8.2462,
+      "fit_max": 43.2782,
+      "hold_median": 6.3246
+    },
+    "wind_cos_burn_front": {
+      "unit": "cosine_-1_to_1",
+      "provenance": "Wind alignment from nearest burning front (+1 downwind, -1 upwind)",
+      "missing": "0_at_fire",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": -1.0,
+      "fit_median": 0.0,
+      "fit_max": 1.0,
+      "hold_median": 0.0
+    },
+    "exp_burn_spread_3": {
+      "unit": "score_0_to_1",
+      "provenance": "exp(-0.45 * wind_warped_dist_burn) * soft_unburned_prob",
+      "missing": "0_on_rock",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 0.0163,
+      "fit_max": 1.0,
+      "hold_median": 0.0209
+    },
+    "exp_burn_spread_6": {
+      "unit": "score_0_to_1",
+      "provenance": "exp(-0.28 * wind_warped_dist_burn) * soft_unburned_prob",
+      "missing": "0_on_rock",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 0.0686,
+      "fit_max": 1.0,
+      "hold_median": 0.0649
+    },
+    "dist_aff_front_cells": {
+      "unit": "cells_100m",
+      "provenance": "Euclidean distance to nearest Stage3 affected core (p>=0.55)",
+      "missing": "90_when_no_fire",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 11.7047,
+      "fit_max": 44.5533,
+      "hold_median": 0.0
+    },
+    "exp_aff_spread_3": {
+      "unit": "score_0_to_1",
+      "provenance": "exp(-0.45 * wind_warped_dist_aff) * soft_unburned_prob",
+      "missing": "0_on_rock",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 0.004,
+      "fit_max": 0.8971,
+      "hold_median": 0.273
+    },
+    "exp_aff_spread_6": {
+      "unit": "score_0_to_1",
+      "provenance": "exp(-0.28 * wind_warped_dist_aff) * soft_unburned_prob",
+      "missing": "0_on_rock",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 0.032,
+      "fit_max": 0.8971,
+      "hold_median": 0.316
+    },
+    "hist_transition_base_prob": {
+      "unit": "prob_0_to_1",
+      "provenance": "Stage4B transition_model mean 8-nbr ignition susceptibility",
+      "missing": "0_on_rock",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 0.1717,
+      "fit_max": 0.7275,
+      "hold_median": 0.1703
+    },
+    "causal_arrival_steps": {
+      "unit": "steps_0_to_25",
+      "provenance": "Dijkstra arrival steps across transition_model edge costs",
+      "missing": "25_far_away",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 25.0,
+      "fit_max": 25.0,
+      "hold_median": 22.7893
+    },
+    "causal_arrival_hazard_3": {
+      "unit": "score_0_to_1",
+      "provenance": "exp(-0.50*max(0, t_arr-2.5)) * soft_unburned_prob",
+      "missing": "0_on_rock",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 0.0,
+      "fit_max": 1.0,
+      "hold_median": 0.0
+    },
+    "causal_arrival_hazard_6": {
+      "unit": "score_0_to_1",
+      "provenance": "exp(-0.40*max(0, t_arr-5.5)) * soft_unburned_prob",
+      "missing": "0_on_rock",
+      "fit_null_pct": 0.0,
+      "hold_null_pct": 0.0,
+      "fit_min": 0.0,
+      "fit_median": 0.0004,
+      "fit_max": 1.0,
+      "hold_median": 0.0004
+    }
+  },
+  "official_csv_sha256": {
+    "core_reference/terrain.csv": "8429997840ac8ef97a2fe3c2a8e53d4553e62d5b45076f6bb939e1f9296e73ca",
+    "core_reference/weather.csv": "0754c27a5d2428b8646ae12b848071268e60338eb886f53a8ae46dabf18233ab",
+    "core_reference/historical_transitions.csv": "6d9e1701bd7a789b891dc5e61c5715a72f71d27877876ae40f7bffce459e3744",
+    "core_reference/resources.csv": "97c6b4686413ea65eed007c21b7bf5c688ba43d4c2e9709f4e134b7fab1e3d7b",
+    "scenario_catalog.csv": "540100748f91166cc35e2cc0b4a731c93c2ec1f11d9a56a948f528502fc9f166",
+    "sensor_sources.csv": "89c02ed44e4312fccf2f9d032e92047094d2f8caa26d962314a6f44cbb246975",
+    "checkpoints.csv": "822e009f9234b89cec03f8d5c046615c6830458cf98e1792b0cfb9ce3937db77",
+    "calibration_truth.csv": "714e413e4e30ccad68e75dfad3582c51ed493f14183b1fc38169b50d390a41fa",
+    "thermal_packets.csv": "1ab771d23b1eb62fd5d2da2c8622960797a455d2cf562829a221edbd40bf8071",
+    "weather_packets.csv": "038e5ea616394e53b2ee4a2889aa9b0b0474c5372277e16fe5e4cb5815347464"
+  }
+}

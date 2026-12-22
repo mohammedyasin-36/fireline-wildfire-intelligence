@@ -1,0 +1,117 @@
+{
+  "generated_at_utc": "2026-12-22T12:58:48+00:00",
+  "row_provenance_ledger": "reports/row_provenance_audit.csv",
+  "total_logged_row_events": 39086,
+  "datasets": {
+    "terrain.csv": {
+      "raw_rows": 4186,
+      "exact_duplicate_rows": 90,
+      "key_duplicate_rows": 90,
+      "conflicting_duplicate_keys": 0,
+      "unique_clean_cells": 4096,
+      "elevation_ft_to_m_converted": 186,
+      "fuel_sentinels_neg999": 71,
+      "fuel_moisture_nans_imputed": 134,
+      "retained_without_modification": 3731,
+      "decisions": {
+        "TERRAIN_DUP_CELL_ID": "Aggregated 90 exact duplicate cell_id rows into 4,096 canonical grid cells.",
+        "TERRAIN_ELEV_FT_TO_M": "Converted 186 elevation readings in feet via * 0.3048 prior to aggregation.",
+        "TERRAIN_FUEL_SENTINEL_NEG": "Replaced 71 -999.0 fuel_density sentinels with NaN, then imputed with land_cover median.",
+        "TERRAIN_MOISTURE_NAN": "Imputed 134 missing fuel_moisture entries with land_cover median."
+      }
+    },
+    "weather.csv": {
+      "raw_rows": 1571,
+      "exact_duplicate_rows": 35,
+      "key_duplicate_rows": 35,
+      "conflicting_duplicate_keys": 0,
+      "unique_station_hour_pairs": 1536,
+      "kmh_rows": 815,
+      "wind_speed_nans": 75,
+      "used_by_blackout_pipeline": false,
+      "note": "core_reference/weather.csv is a 64-station x 24-hour diurnal reference climatology; blackout_pipeline.py uses time-indexed weather_packets.csv."
+    },
+    "historical_transitions.csv": {
+      "raw_rows": 12120,
+      "exact_duplicate_rows": 120,
+      "unique_rows": 12000,
+      "positive_labels_raw": 2386,
+      "positive_labels_dedup": 2360,
+      "duplicate_positive_labels": 26,
+      "duplicate_negative_labels": 94,
+      "positive_rate_raw": 0.196865,
+      "positive_rate_dedup": 0.196667,
+      "moisture_nans_imputed": 303,
+      "current_pipeline_deduplicates": false,
+      "decision": "Retained as-is in Stage 02 (no retraining permitted); exact row indices logged for controlled later comparison."
+    },
+    "thermal_packets.csv": {
+      "raw_rows": 60533,
+      "exact_duplicate_rows": 1354,
+      "key_duplicate_packet_ids": 1354,
+      "conflicting_duplicate_packet_ids": 0,
+      "unique_packets": 59179,
+      "rejected_nan": 1923,
+      "rejected_neg999_sentinel": 2049,
+      "rejected_negative_artifact": 356,
+      "rejected_gt_1_0_saturation": 684,
+      "valid_retained_packets": 54167,
+      "pipeline_valid_packets_check": 54167,
+      "multi_sensor_same_cell_step_groups": 1620,
+      "multi_sensor_conflicts_diff_gt_0_35": 329,
+      "threshold_note": "clean_thermal_packets() enforces strict [0.0, 1.0] normalized bounds."
+    },
+    "weather_packets.csv": {
+      "raw_rows": 4087,
+      "exact_duplicate_rows": 171,
+      "key_duplicate_packet_ids": 171,
+      "conflicting_duplicate_packet_ids": 0,
+      "unique_packets": 3916,
+      "same_station_step_multi_groups": 100,
+      "same_station_step_spd_conflicts_gt_1_5ms": 0,
+      "field_rejection_counts": {
+        "WEATHER_SPD_NAN": 177,
+        "WEATHER_SPD_NEG_OR_999": 96,
+        "WEATHER_SPD_GT_35MS": 78,
+        "WEATHER_DIR_NAN": 157,
+        "WEATHER_DIR_NEG_OR_999": 99,
+        "WEATHER_DIR_GT_360": 87,
+        "WEATHER_TEMP_NAN": 192,
+        "WEATHER_TEMP_SENTINEL": 56,
+        "WEATHER_HUM_NAN": 159,
+        "WEATHER_HUM_OUT_OF_0_100": 156
+      },
+      "valid_wind_vector_rows": 3255
+    },
+    "resources.csv": {
+      "raw_rows": 6,
+      "exact_duplicate_rows": 0,
+      "null_values": 0,
+      "anomalies_found": 0
+    },
+    "scenario_catalog.csv": {
+      "raw_rows": 3,
+      "exact_duplicate_rows": 0,
+      "null_values": 0,
+      "anomalies_found": 0
+    },
+    "sensor_sources.csv": {
+      "raw_rows": 4,
+      "exact_duplicate_rows": 0,
+      "null_values": 0,
+      "anomalies_found": 0
+    },
+    "checkpoints.csv": {
+      "raw_rows": 15,
+      "exact_duplicate_rows": 0,
+      "null_values": 0,
+      "anomalies_found": 0
+    },
+    "calibration_truth.csv": {
+      "raw_rows": 20480,
+      "exact_duplicate_rows": 0,
+      "null_values": 0,
+      "anomalies_found": 0
+    }
+  }
+}

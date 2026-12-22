@@ -1,0 +1,136 @@
+{
+  "generated_at_utc": "2026-12-22T07:47:04+00:00",
+  "stage5_config": {
+    "version": "stage5_hybrid_v1.0.0",
+    "fit_cutoffs_only": [
+      18,
+      30,
+      42
+    ],
+    "holdout_cutoffs_excluded": [
+      54,
+      66
+    ],
+    "burn_life_ticks": 7,
+    "spread_prob_scale": 0.88,
+    "mode_c_alpha_ml": {
+      "burning_now": 0.2,
+      "affected_now": 0.2,
+      "new_affected_3": 0.25,
+      "new_affected_6": 0.25
+    },
+    "mode_c_step_beta_ml": 0.15,
+    "mode_d_w_lik_in_footprint": 0.34,
+    "mode_d_w_lik_outside_footprint": 0.14,
+    "mode_d_alpha_ml_unobserved": {
+      "burning_now": 0.2,
+      "affected_now": 0.18,
+      "new_affected_3": 0.22,
+      "new_affected_6": 0.22
+    },
+    "mode_d_observed_ml_overlap_discount": 0.65,
+    "mode_d_step_beta_ml": 0.15,
+    "mode_d_unobs_state_neighbor_cap": 0.12,
+    "frozen_at_utc": "2026-12-22T07:47:04+00:00"
+  },
+  "coupling_formulation": {
+    "operator": "Convex Logarithmic Opinion Pool: logit(p_hyb) = (1 - w) * logit(p_phys) + w * logit(p_ml)",
+    "double_counting_prevention": [
+      "Convex pooling weights sum strictly to 1.0 (never additive log-odds inflation across correlated inputs).",
+      "Mode C (hybrid_physics_ml) uses Stage 4 ML + Physics only (no direct Stage 3 LLR).",
+      "Mode D (sensor_assimilated_hybrid) partitions observed vs unobserved evidence: observed cells receive reliability/disagreement-gated Bayesian thermal LLR while Stage 4 ML weight is discounted by (1 - 0.65 * obs_flag) so observed thermal packets are not counted twice.",
+      "Step-level Mode C/D hazard ml_step_hazard is applied strictly within burnable eligible 5x5 neighborhoods of active burning cells where physics frontier p_phys > 1e-4 (prevents non-physical sparks in isolated or rock cells)."
+    ],
+    "missing_observation_policy": "When obs_flag == 0, sensor_gate == 0.0 strictly. Missing sensor readings emit zero Bayesian log-likelihood shift and never represent evidence of absence of fire.",
+    "non_burnable_and_state_semantics": [
+      "Rock cells (burnable == False) are forced to 0.0 probability on all horizons and cannot ignite in CA steps.",
+      "affected_now >= burning_now enforced.",
+      "new_affected_k <= (1 - affected_now) and new_affected_6 >= new_affected_3 enforced monotonically.",
+      "BURNED_OUT (state=2) cells never transition back to UNBURNED (0) or BURNING (1)."
+    ]
+  },
+  "seven_edge_case_responses": {
+    "1_high_phys_high_ml": "Convex log-odds agrees strongly near 1.0 without overflowing [0, 1].",
+    "2_high_phys_low_ml": "Physics retains primary share (1 - w >= 0.75) while bounded uncertainty-weighted ML pulls extreme confidence slightly inward instead of multiplying to 0.",
+    "3_low_phys_high_ml": "On adjacent front cells, positive ML logit nudges step/frontier ignition probability higher; away from active front/rock, causal constraint blocks non-physical ignition.",
+    "4_conflicting_sensors": "High sensor_disagreement lowers observation_reliability and shrinks qual_mod toward 0.15, dampening noisy LLR spikes.",
+    "5_no_sensor_observations": "obs_flag == 0 sets direct sensor_gate = 0.0 so model relies cleanly on causal physics + non-sensor context without falsely assuming safety.",
+    "6_sudden_wind_shift": "CA recomputes all 8-neighbor projections from reconstruct_causal_wind(wp, cutoff) at every step; hybrid follows shifted spread direction immediately.",
+    "7_non_burnable_terrain": "burnable == False zeros all 4 probabilities, transition susceptibilities, and CA ignition eligibility unconditionally."
+  },
+  "cal01_fit_18_30_42_only_sanity_check": {
+    "physics_only": {
+      "burning_now": {
+        "mean_fit_brier": 0.03435,
+        "mean_fit_log_loss": 0.10722
+      },
+      "affected_now": {
+        "mean_fit_brier": 0.02827,
+        "mean_fit_log_loss": 0.09162
+      },
+      "new_affected_3": {
+        "mean_fit_brier": 0.02936,
+        "mean_fit_log_loss": 0.10126
+      },
+      "new_affected_6": {
+        "mean_fit_brier": 0.04942,
+        "mean_fit_log_loss": 0.15467
+      }
+    },
+    "ml_only": {
+      "burning_now": {
+        "mean_fit_brier": 0.03754,
+        "mean_fit_log_loss": 0.12529
+      },
+      "affected_now": {
+        "mean_fit_brier": 0.02607,
+        "mean_fit_log_loss": 0.09977
+      },
+      "new_affected_3": {
+        "mean_fit_brier": 0.02829,
+        "mean_fit_log_loss": 0.09858
+      },
+      "new_affected_6": {
+        "mean_fit_brier": 0.04434,
+        "mean_fit_log_loss": 0.14419
+      }
+    },
+    "hybrid_physics_ml": {
+      "burning_now": {
+        "mean_fit_brier": 0.03287,
+        "mean_fit_log_loss": 0.10325
+      },
+      "affected_now": {
+        "mean_fit_brier": 0.02513,
+        "mean_fit_log_loss": 0.08396
+      },
+      "new_affected_3": {
+        "mean_fit_brier": 0.02797,
+        "mean_fit_log_loss": 0.09658
+      },
+      "new_affected_6": {
+        "mean_fit_brier": 0.04507,
+        "mean_fit_log_loss": 0.14146
+      }
+    },
+    "sensor_assimilated_hybrid": {
+      "burning_now": {
+        "mean_fit_brier": 0.03279,
+        "mean_fit_log_loss": 0.10295
+      },
+      "affected_now": {
+        "mean_fit_brier": 0.0256,
+        "mean_fit_log_loss": 0.08509
+      },
+      "new_affected_3": {
+        "mean_fit_brier": 0.02795,
+        "mean_fit_log_loss": 0.09759
+      },
+      "new_affected_6": {
+        "mean_fit_brier": 0.04485,
+        "mean_fit_log_loss": 0.14137
+      }
+    }
+  },
+  "holdout_leakage_statement": "CAL01 checkpoints [54, 66] and BLIND01/BLIND02 were strictly excluded when choosing and freezing this architecture."
+}
